@@ -1,5 +1,41 @@
-h1. Welcome to the YASDOE wiki!
+h1. YASDOE HOME:
+
+The *YASDOE*, *Y*et *A*nother *S*imple *D*esktop *O*perating *E*nvironment, project is a simple small Operating Environment / Operating System for 680x0 and ARM based computers.  Intended to be Easy to use, Easy to program for, Easy to understand in full, Fast Small, simple, and extremely well documented, YASDOE is an ongoing passion of its creator.
+
+Inspired by the areas known to be simple in other Operating Systems, as well as the methods known to improve performance, YASDOE has been slowly and carefully being worked on since 2012, with the first notes reaching GitHub in April of 2022.  In that ten years the original creator of YASDOE has rewritten almost every part of the system at least 3 times, each time improving on the design, methods of implementation, and ease to be understood by others.
+
+YASDOE has a primary User Interface of a Graphical Windowing System, that is inspired by the Windowing Systems of the Amiga, RISC OS, and Macintosh System Software.  It is not just a mix (as those tend not to turn out well), instead it is a design intended to work well and efficiently while being very easy to use once learned.  It is quite a bit different from other Windowing Systems you may know, so if you are familiar with others it will take a little time to learn and become accustomed to.  Though from the user experience, there have been a few people that have _never_ used a desktop or laptop computer of any kind that were taught to use YASDOE to verify it is easy to use, and easy to learn (results compared with similar experiments with new to Desktop / Laptop users first time ever learning other Windowing Systems).
+
+The Window manager provides for dynamic focus (window in focus can be anywhere in the stack), multiple virtual screens, full theamabilty, and a very responsive User Interface.
+
+Drag and drop is everywhere in YASDOE, this being mostly inspired by the way RISC OS 3.1 through modern 5.2x versions do drag and drop.  Though Drag and Drop is a little more pervasive than in RISC OS (and that is something if you know RISC OS), as we take the concept of the clipping manager from a well known 1990s version of another system, and integrate that level of Drag and Drop with the existing RISC OS level of Drag and Drop.  Perhaps DnDOE (Drag and Drop Operating Environment) could be an alias of YASDOE (LOL).
+
+There is a very powerful Command Line Interface included in YASDOE, that uses a syntax very similar to that of AmigaDOS, as this has been repeatedly shown to be a fairly easy to learn and use CLI that is very powerful.  There are alternative CLIs included (for compatibility and familiarity), including ones similar to ProDOS, RISC OS, *nix sh, and others.  There are also a good number of common useful command line utilities included by default in YASDOE, as well as some not as common.
+
+There are many features to allow the user to customize there experience.  From Window Decor Theming to backdrop pictures for the main background and filer windows, to easy to customize two state Icons, to the way some things are done, etc, etc.  The ability of the user to setup there own preferences is a very important part of YASDOE, while still keeping everything simple to use.
+
+h2. The API / ABI in brief.
+
+YASDOE provides an easy to understand and program for API and ABI, with much influence from Atari TOS, Amiga OS, and RISC OS.  All YASDOE native system and library calls are made by direct call through tables (thus without the overhead of load time linking).  Memory protection is used to provide for the occasional need of running in system mode, as well as to keep task data protected on a per task basis.
+
+The Binary executable format (for libraries and applications) for 680x0 programs is based on the Atari TOS executable format.  The main executable format of ARM Executables is AIF.  In both libraries are created with a table that is independent of the file format, the format of the table is just a simple jump table (each entry is a branch instruction to the actual code) with each entry taking 8-bytes.
+
+The API is largely modeled after that of RISC OS, up to the point where making it simpler requires some change.  There are also some aspects derived from ideas in Atari MiNT and Amiga OS.  There are many features that make YASDOE much simpler to work with when programming than any of those that inspired the YASDOE API.
+
+The filesystem at its core uses a very ProDOS layout for managing filenames and similar.  Most filesystems are on blcok devices, though this is not a requirement.   There are calls provided for working with files using RISC OS pathnames, Amiga OS Pathnames, Atari TOS Pathnames, and Macintosh System Software pathnames as if they were the native pathname (just slightly different calls, sharing much code).  It is also fairly easy to implement Image Filesystems (like RISC OS does).
+
+Device names are specified in a manner to be consistent with the calls being used to manage the device.  The preferred means is to have the device name prepended with a forward slash and followed by a forward slash (like volume names in ProDOS, though we use it for other kinds of device as well).  This is for any kind of device that may be treated as a file for access.  Using different file calls the device name could be AmigaDOS style (ending in a colon), RISC OS Style, or TOS Style.
+
+The Windowing System has a slightly dual personality.  It is preferred for a task that uses the Windowing System to register callbacks to handle events from the Windowing System, as this allows even a busy task to remain responsive to user events, and helps keep the user happy.  There is the option of using a poll loop (as is common in many Windowing Systems, even on preemptive multitasking systems), this ability is primarily for ease of porting from other systems.
+
+The Windowing System has some neat tricks for dealing with clipping, in ways that work in mixes of applications.  It is possible to have an Window that is irregular in shape partially covering a rectangular window owned by an application that only knows rectangle clipping, and still have it work well and smoothly.  There are also some compositing like abilities, without taking too much RAM.
+
+There is a lot more to the API and ABI, this is just a quick introduction on the YASDOE Home page.
 
 h3. Migrating to new wiki, thank you github for providing wiki.
 
-As the documentation of YASDOE is going be very large, I am going to be continuing it on the WiKi.  I will link from the existing md docs to the wiki as it is migrated over.  This may take some time, though will still try to maintain the schedule of getting enough Documented to be able to start getting source out by May 2nd 2022.  I am also attempting to learn the formal textile, as it differs a little from the propitiatory textile implementation I had used before.  There is also the goal of simplifying some of the documentation in the process.
+As the documentation of YASDOE is going be very large, I am going to be continuing it on the Wiki.  I will link from the existing md docs to the wiki as it is migrated over.  This may take some time, though will still try to maintain the schedule of getting enough Documented to be able to start getting source out by May 2nd 2022.  I am also attempting to learn the formal textile, as it differs a little from the propitiatory textile implementation I had used before.  There is also the goal of simplifying some of the documentation in the process.
+
+Outside this end note on this page I will attempt not to say 'I' and instead write things to be person neutral as much as possible.
+
+As such the online version of the documentation will be on this Wiki, and will be maintained in textile format.  There will be a copy of the wiki in the YASDOE documents in raw textile format.  This also forces me to use Linux a little more, as NetSurf is not able to support editing the wiki here.
