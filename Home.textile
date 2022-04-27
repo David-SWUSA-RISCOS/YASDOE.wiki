@@ -1,0 +1,5 @@
+h1. Welcome to the YASDOE wiki!
+
+h3. Migrating to new wiki, thank you github for providing wiki.
+
+As the documentation of YASDOE is going be very large, I am going to be continuing it on the WiKi.  I will link from the existing md docs to the wiki as it is migrated over.  This may take some time, though will still try to maintain the schedule of getting enough Documented to be able to start getting source out by May 2nd 2022.  I am also attempting to learn the formal textile, as it differs a little from the propitiatory textile implementation I had used before.  There is also the goal of simplifying some of the documentation in the process.
