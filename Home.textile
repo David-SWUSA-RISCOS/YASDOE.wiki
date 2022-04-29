@@ -14,19 +14,27 @@ There is a very powerful Command Line Interface included in YASDOE, that uses a 
 
 There are many features to allow the user to customize there experience.  From Window Decor Theming to backdrop pictures for the main background and filer windows, to easy to customize two state Icons, to the way some things are done, etc, etc.  The ability of the user to setup there own preferences is a very important part of YASDOE, while still keeping everything simple to use.
 
+h2. Why 680x0? :
+
+Because it can be done.  Well there was a lot of talk about Atari and Amiga execution environments for the RPi in the early time of this project, and the author likes 680x0 programming almost as much as ARM.  As such it seemed a good challenge to create a 680x0 emulation layer that is fast and does not emulate any other part of a system, thus allowing a 680x0 system to natively run on the host HW.  The choice was also made to have an API modeled largely after RISC OS, as implementing such an API on a CISC CPU seemed very appropriate an irony.
+
+Then later experimenting lead to the combination of ARM and 680x0 in a way that allows running code native to either CPU.
+
 h2. The API / ABI in brief.
 
 YASDOE provides an easy to understand and program for API and ABI, with much influence from Atari TOS, Amiga OS, and RISC OS.  All YASDOE native system and library calls are made by direct call through tables (thus without the overhead of load time linking).  Memory protection is used to provide for the occasional need of running in system mode, as well as to keep task data protected on a per task basis.
 
 The Binary executable format (for libraries and applications) for 680x0 programs is based on the Atari TOS executable format.  The main executable format of ARM Executables is AIF.  In both libraries are created with a table that is independent of the file format, the format of the table is just a simple jump table (each entry is a branch instruction to the actual code) with each entry taking 8-bytes.
 
-The API is largely modeled after that of RISC OS, up to the point where making it simpler requires some change.  There are also some aspects derived from ideas in Atari MiNT and Amiga OS.  There are many features that make YASDOE much simpler to work with when programming than any of those that inspired the YASDOE API.
+The API is largely modeled after that of RISC OS, up to the point where making it simpler requires some small change.  There are also some aspects derived from ideas in Atari MiNT and Amiga OS.  There are many features that make YASDOE much simpler to work with when programming than any of those that inspired the YASDOE API.
+
+As YASDOE is nearly all library call in nature, and the Microkernel handles opening libraries for tasks, the Microkernel call base is fixed at 0x0004 on the 680x0 side, and at 0x8000 on the ARM side (many will already see the reason for these address choices).  A task should begin by calling the Microkernel libraries init function (thus allocating access to the kernel for that task), and then use the OpenLib call to open and initialize any libraries it uses.
 
 The filesystem at its core uses a very ProDOS layout for managing filenames and similar.  Most filesystems are on blcok devices, though this is not a requirement.   There are calls provided for working with files using RISC OS pathnames, Amiga OS Pathnames, Atari TOS Pathnames, and Macintosh System Software pathnames as if they were the native pathname (just slightly different calls, sharing much code).  It is also fairly easy to implement Image Filesystems (like RISC OS does).
 
 Device names are specified in a manner to be consistent with the calls being used to manage the device.  The preferred means is to have the device name prepended with a forward slash and followed by a forward slash (like volume names in ProDOS, though we use it for other kinds of device as well).  This is for any kind of device that may be treated as a file for access.  Using different file calls the device name could be AmigaDOS style (ending in a colon), RISC OS Style, or TOS Style.
 
-The Windowing System has a slightly dual personality.  It is preferred for a task that uses the Windowing System to register callbacks to handle events from the Windowing System, as this allows even a busy task to remain responsive to user events, and helps keep the user happy.  There is the option of using a poll loop (as is common in many Windowing Systems, even on preemptive multitasking systems), this ability is primarily for ease of porting from other systems.
+The Windowing System has a slightly dual personality.  It is preferred for a task that uses the Windowing System to register callbacks to handle events from the Windowing System, as this allows even a busy task to remain responsive to user events, and helps keep the user happy.  There is the option of using a poll loop (as is common in many Windowing Systems, even on preemptive multitasking systems), this ability is primarily for ease of porting from other systems.  The core API for the Windowing System is very similar to that of the RISC OS WIMP, this is intentional, there are extensions to simplify many things (such as loading menu and other templates, and registering asynchronous event handlers).
 
 The Windowing System has some neat tricks for dealing with clipping, in ways that work in mixes of applications.  It is possible to have an Window that is irregular in shape partially covering a rectangular window owned by an application that only knows rectangle clipping, and still have it work well and smoothly.  There are also some compositing like abilities, without taking too much RAM.
 
@@ -34,7 +42,13 @@ There is a lot more to the API and ABI, this is just a quick introduction on the
 
 There is one component of YASDOE that has to be hosted seperately, do to license issues.  As the USB Stack of YASDOE is based on USPi, it must be hosted in a separate repo, beings that it is licensed under the very restrictive GPL.  Have looked into rewriting the USB Stack, and even created a somewhat working one at one point, though USPi is the better option do to the poor documentation of the HW.  I have considered finding a more reasonable USB Stack, though the best other option is also GPL (Ultibo), I have even considered using a less capable USB-Stack (CSUD) to have a better license.
 
-h3. Migrating to new wiki, thank you github for providing wiki.
+h2. Source :
+
+The source code of YASDOE is in C, ARM Assembly, 680x0 Assembly, and YASBasic.  The 680x0 targeting C code compiles with AHCC or Pure C on Atari TOS and compatible systems.  The ARM targeting C code compiles with Norcroft C (tested with Acorn Desktop C 5).  The ARM Assembly Language is mostly in !Extasm syntax.  The 680x0 Assembly is in Devpac format.
+
+One of the goals of the second release (beyond providing better ARM native support) is to migrate a large part of the source that is in C over to Pascal, as Modern (AKA TP / Extended) Pascal has a number of good advantages over C, and the compiler is easy to write (porting an existing compiler for bootstrap).
+
+h2. Migrating to new wiki, thank you github for providing wiki.
 
 As the documentation of YASDOE is going be very large, I am going to be continuing it on the Wiki.  I will link from the existing md docs to the wiki as it is migrated over.  This may take some time, though will still try to maintain the schedule of getting enough Documented to be able to start getting source out by May 2nd 2022.  I am also attempting to learn the formal textile, as it differs a little from the propitiatory textile implementation I had used before.  There is also the goal of simplifying some of the documentation in the process.
 
