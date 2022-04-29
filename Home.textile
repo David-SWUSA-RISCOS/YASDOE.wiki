@@ -32,7 +32,7 @@ The Windowing System has some neat tricks for dealing with clipping, in ways tha
 
 There is a lot more to the API and ABI, this is just a quick introduction on the YASDOE Home page.
 
-There is one component of YASDOE that has to be hosted seperately, do to license issues.  As the USB Stack of YASDOE is based on USPi, it must be hosted in a separate repo, beings that it is licensed under the very restrictive GPL.  Have looked into rewriting the USB Stack, and even created a somewhat working one at one point, though USPi is the better option do to the poor documentation of the HW.
+There is one component of YASDOE that has to be hosted seperately, do to license issues.  As the USB Stack of YASDOE is based on USPi, it must be hosted in a separate repo, beings that it is licensed under the very restrictive GPL.  Have looked into rewriting the USB Stack, and even created a somewhat working one at one point, though USPi is the better option do to the poor documentation of the HW.  I have considered finding a more reasonable USB Stack, though the best other option is also GPL (Ultibo), I have even considered using a less capable USB-Stack (CSUD) to have a better license.
 
 h3. Migrating to new wiki, thank you github for providing wiki.
 
