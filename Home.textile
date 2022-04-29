@@ -1,6 +1,6 @@
 h1. YASDOE HOME:
 
-The *YASDOE*, *Y*et *A*nother *S*imple *D*esktop *O*perating *E*nvironment, project is a simple small Operating Environment / Operating System for 680x0 and ARM based computers.  Intended to be Easy to use, Easy to program for, Easy to understand in full, Fast Small, simple, and extremely well documented, YASDOE is an ongoing passion of its creator.
+The *YASDOE* (Yet Another Simple Desktop Operating Environment) project is a simple small Operating Environment / Operating System for 680x0 and ARM based computers.  Intended to be Easy to use, Easy to program for, Easy to understand in full, Fast Small, simple, and extremely well documented, YASDOE is an ongoing passion of its creator.
 
 Inspired by the areas known to be simple in other Operating Systems, as well as the methods known to improve performance, YASDOE has been slowly and carefully being worked on since 2012, with the first notes reaching GitHub in April of 2022.  In that ten years the original creator of YASDOE has rewritten almost every part of the system at least 3 times, each time improving on the design, methods of implementation, and ease to be understood by others.
 
@@ -31,6 +31,8 @@ The Windowing System has a slightly dual personality.  It is preferred for a tas
 The Windowing System has some neat tricks for dealing with clipping, in ways that work in mixes of applications.  It is possible to have an Window that is irregular in shape partially covering a rectangular window owned by an application that only knows rectangle clipping, and still have it work well and smoothly.  There are also some compositing like abilities, without taking too much RAM.
 
 There is a lot more to the API and ABI, this is just a quick introduction on the YASDOE Home page.
+
+There is one component of YASDOE that has to be hosted seperately, do to license issues.  As the USB Stack of YASDOE is based on USPi, it must be hosted in a separate repo, beings that it is licensed under the very restrictive GPL.  Have looked into rewriting the USB Stack, and even created a somewhat working one at one point, though USPi is the better option do to the poor documentation of the HW.
 
 h3. Migrating to new wiki, thank you github for providing wiki.
 
