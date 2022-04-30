@@ -4,13 +4,45 @@
 
 h1. ARM Program Executable File Format.
 
-On the ARM Side we have a very simple program format, effectively a flat binary image, with only the two words at offset 0x38 in the file sometimes being used by YASDOE.  The choice of using words at 0x38 is for compatibility with the AIF Header if you use tools that generate such a header (which has the needed instructions within it).
+Essentially we use a form of the AIF Executable format.  Though no relocation code should be present, also no decompression code should be present.  If you produce relocation data it should be in the form specified by Acorn, as the utility to convert the relocation data to YASDOE format relies on it being in the Acorn AIF format.  We also take advantage of the two words at 0x38 and 0x3C for flags.
 
-The first 32-bit word at 0x38 has flags similar to those in the 68K program file:
+YASDOE native tools will be able to directly create the YASDOE native relocation information, thus eliminating the need for the conversion utility.  As such the conversion utility is a RISC OS program because it is only needed when using RISC OS to create programs and libraries.
+
+All YASDOE Applications and Libraries should be 100% position independent code, allowing code to be ran from any address, and still work if relocated.  Data should be accessed through handles that should be locked when the data temporarily can not be relocated.  This rule makes keeping Memory Fragmentation down.
+
+The AIF Header has the format :
+
+| *OFFSET* | *SIZE* | *MEANING* |
+| 00 | 4 | Branch to Decompression Code (should always be a NOP on YASDOE). |
+| 04 | 4 | Branch to Relocation Code, turned to nop for YASDOE. |
+| 08 | 4 | Branch to Zero Init code. |
+| 0C | 4 | Branch to program entry point. |
+| 10 | 4 | Fallback exit, usually *SWI OS_Exit* in RISC OS, we handle this SWI as a safety. |
+| 14 | 4 | Read Only (Code Seg) size in bytes, must be a multiple of 4. |
+| 18 | 4 | Read Write (Data Seg) size in bytes, must be a multiple of 4. |
+| 1C | 4 | Debug (symbol) area Size in bytes, must be a multiple of 4. |
+| 20 | 4 | Size of Zero Init in bytes, must be multiple of 4. |
+| 24 | 4 | In RISC OS Debug Type, ignored in YASDOE. |
+| 28 | 4 | Base Address Program Linked for (always 0 in YASDOE, as always position independent code). |
+| 2C | 4 | Minimum Workspace for Self-Relocation. |
+| 30 | 4 | Program Flags, Low byte = 32 for 32-bit R15 or either 26 or 0 for 26 bit R15 with Status in R15. |
+| 34 | 4 | Linked address for image data, only used to relocate data. |
+| 38 | 4 | Reserved on RISC OS, YASDOE Program flags on YASDOE. |
+| 3C | 4 | Reserved. |
+
+
+
+The 32-bit word at 0x38 has flags similar to those in the 68K program file:
 
 | BIT  |  MEANING |
-| 00-0B | Reserved. |
-| 0C-0F | Protection mode, same as in 68K Program File. |
-| 0F-1D | Used by  Libraries, should be 0 for Applications. |
-| 1E | Fastload, do not clear zero stack or bss. |
+| 00-1B | Used by  Libraries, should be 0 for Applications. |
+| 1C-0E | Protection mode, same as in 68K Program File. |
 | 1F | Shared Code, if set the code segment may be reused for multiple instances of program. |
+
+The Protection Mode may have the values:
+
+| VALUE | MEANING |
+| 0 | Private, only the program and OS can access the programs memory. |
+| 1 | Global, no protection from other tasks at all. |
+| 2 | Super, any processes running in Privileged modes may access the memory. |
+| 3 | Readable, anyone can read this processes memory, though only the owning process and OS may write. |
