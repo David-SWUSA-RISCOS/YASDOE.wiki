@@ -28,10 +28,10 @@ The relocation table if pressent is a series of byte values to next relocation, 
 
 The meanings of the flags are mostly as with the TOS based systems:
 | BIT NUM | MEANING OF BIT |
-|00| FastLoad, do not clear the stack.
-|01| We ignore, originally able to run in "Fast RAM".
-|04-07| Protection Bits, same as on TOS based Systems.
-|08-0B| Reserved in TOS, not yet used in YASDOE.
-|0C| Shared Code, if set the code segment may be reused for multiple instances of program.
-|0E-1B| Reserved on TOS, will be used for Libraries in YASDOE (set to 0 for programs).
-|1C-1F| TOS uses for TPA size, we ignore.
+| 00 | FastLoad, do not clear the stack. |
+| 01 | We ignore, originally able to run in "Fast RAM". |
+| 04-07 | Protection Bits, same as on TOS based Systems. |
+| 08-0B | Reserved in TOS, not yet used in YASDOE. |
+| 0C | Shared Code, if set the code segment may be reused for multiple instances of program. |
+| 0E-1B | Reserved on TOS, will be used for Libraries in YASDOE (set to 0 for programs). |
+| 1C-1F | TOS uses for TPA size, we ignore. |
