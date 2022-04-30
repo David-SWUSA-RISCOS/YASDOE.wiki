@@ -31,8 +31,17 @@ The meanings of the flags are mostly as with the TOS based systems:
 | BIT NUM | MEANING OF BIT |
 | 00 | FastLoad, do not clear the stack. |
 | 01 | We ignore, originally able to run in "Fast RAM". |
-| 04-07 | Protection Bits, same as on TOS based Systems. |
+| 04-07 | Protection Mode, same as on TOS based Systems. |
 | 08-0B | Reserved in TOS, not yet used in YASDOE. |
 | 0C | Shared Code, if set the code segment may be reused for multiple instances of program. |
 | 0E-1B | Reserved on TOS, will be used for Libraries in YASDOE (set to 0 for programs). |
 | 1C-1F | TOS uses for TPA size, we ignore. |
+
+The values of the Protection Mode have the following meanings:
+
+| VALUE | MEANING |
+| 0 | Private, only the program and OS can access the programs memory. |
+| 1 | Global, no protection from other tasks at all. |
+| 2 | Super, any processes running in Privileged modes may access the memory. |
+| 3 | Readable, anyone can read this processes memory, though only the owning process and OS may write. |
+
