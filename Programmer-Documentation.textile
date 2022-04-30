@@ -65,7 +65,7 @@ YASDOE is infinitely extendable, both by adding new libraries as well as being a
 ** Filer Messages:
 ** The Filer and Drag and Drop.
 ** Filer CLI Commands:
-*Sound System, very versatile, very easy to work with:
+* Sound System, very versatile, very easy to work with:
 ** Sound Basics:
 ** Builtin Waveform Creation:
 ** The Sound Buffers and Mixing:
