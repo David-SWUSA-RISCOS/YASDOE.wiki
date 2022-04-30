@@ -10,9 +10,9 @@ YASDOE is infinitely extendable, both by adding new libraries as well as being a
 * The 680x0 Emulation Layer.
 * The MicroKernel:
 ** Using Libraries:
-..* Memory Allocation:
-..* Memory Mapping:
-..* Creating and managing Tasks:
+** Memory Allocation:
+** Memory Mapping:
+** Creating and managing Tasks:
 ..* Services:
 ..* Lists, Lists, and Lists:
 ..* Low Level Messages:
