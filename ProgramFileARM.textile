@@ -36,7 +36,7 @@ The 32-bit word at 0x38 has flags similar to those in the 68K program file:
 
 | BIT  |  MEANING |
 | 00-1B | Used by  Libraries, should be 0 for Applications. |
-| 1C-0E | Protection mode, same as in 68K Program File. |
+| 1C-0E | Protection mode. |
 | 1F | Shared Code, if set the code segment may be reused for multiple instances of program. |
 
 The Protection Mode may have the values:
