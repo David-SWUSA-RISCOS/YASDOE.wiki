@@ -9,7 +9,7 @@ YASDOE is infinitely extendable, both by adding new libraries as well as being a
 * Calling Conventions:
 * The 680x0 Emulation Layer.
 * The MicroKernel:
-..* Using Libraries:
+** Using Libraries:
 ..* Memory Allocation:
 ..* Memory Mapping:
 ..* Creating and managing Tasks:
