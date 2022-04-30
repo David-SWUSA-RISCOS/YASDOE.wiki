@@ -2,6 +2,8 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  To th
 
 YASDOE is infinitely extendable, both by adding new libraries as well as being able to override existing calls (even on a per task or task instance basis).  There are a few rules to follow, though nothing too difficult to work with if you are familiar with other Operating Systems designed for Desktop Computing.
 
+_Note: This documentation will be added in the order listed, so as to make it easy to tell what is done and what is to be done_
+
 * Binary Format 68K:
 * Binary Format ARM:
 * Library Format 68K:
