@@ -4,6 +4,8 @@ h1. 68K Program Executable File Format:
 
 The 68K program binary format used by YASDOE is the same as that used by the Atari TOS GEMDOS (Atari ST series Programs).  This is a fairly simple format, that begins with a header that describes the section start and sizes.  Defined in C it takes the form:
 
+All YASDOE Applications and Libraries should be 100% position independent code, allowing code to be ran from any address, and still work if relocated. Data should be accessed through handles that should be locked when the data temporarily can not be relocated. This rule makes keeping Memory Fragmentation down.  On 68K this is sometimes easier done by using some addressing modes that were introduced with the 68020, and thus many YASDOE applications are not able to be run on 68000 or 68010 systems.
+
 bc.. typedef struct
 {
    UINT16  startcode;      /* Short branch to programs entry point.
