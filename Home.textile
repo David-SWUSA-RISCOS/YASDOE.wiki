@@ -2,6 +2,8 @@ h1. YASDOE HOME:
 
 For news on YASDOE please refer to: "YASDOE News":https://github.com/David-SWUSA-RISCOS/YASDOE/blob/main/docs/md/news.md
 
+Developer Documentation is at: Programming Docs":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation.
+
 The *YASDOE* (Yet Another Simple Desktop Operating Environment) project is a simple small Operating Environment / Operating System for 680x0 and ARM based computers.  Intended to be Easy to use, Easy to program for, Easy to understand in full, Fast Small, simple, and extremely well documented, YASDOE is an ongoing passion of its creator.
 
 Inspired by the areas known to be simple in other Operating Systems, as well as the methods known to improve performance, YASDOE has been slowly and carefully being worked on since 2012, with the first notes reaching GitHub in April of 2022.  In that ten years the original creator of YASDOE has rewritten almost every part of the system at least 3 times, each time improving on the design, methods of implementation, and ease to be understood by others.
