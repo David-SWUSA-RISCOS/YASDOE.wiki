@@ -1,0 +1,16 @@
+"Programming Documentation Index":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation
+
+***
+
+h1. ARM Program Executable File Format.
+
+On the ARM Side we have a very simple program format, effectively a flat binary image, with only the two words at offset 0x38 in the file sometimes being used by YASDOE.  The choice of using words at 0x38 is for compatibility with the AIF Header if you use tools that generate such a header (which has the needed instructions within it).
+
+The first 32-bit word at 0x38 has flags similar to those in the 68K program file:
+
+| BIT  |  MEANING |
+| 00-0B | Reserved. |
+| 0C-0F | Protection mode, same as in 68K Program File. |
+| 0F-1D | Used by  Libraries, should be 0 for Applications. |
+| 1E | Fastload, do not clear zero stack or bss. |
+| 1F | Shared Code, if set the code segment may be reused for multiple instances of program. |
