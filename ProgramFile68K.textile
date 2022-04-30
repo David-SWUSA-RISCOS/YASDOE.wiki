@@ -27,6 +27,7 @@ We do not use the Symbol table at all, so it is ignored if present.
 The relocation table if pressent is a series of byte values to next relocation, with certain rules.  For more on the reloation info see: "TOS.HYP : The Program Format":http://toshyp.atari.org/en/005005.html
 
 The meanings of the flags are mostly as with the TOS based systems:
+
 | BIT NUM | MEANING OF BIT |
 | 00 | FastLoad, do not clear the stack. |
 | 01 | We ignore, originally able to run in "Fast RAM". |
