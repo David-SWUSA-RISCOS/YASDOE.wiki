@@ -20,7 +20,7 @@ bc.. typedef struct
    UINT16  relflag;        /* 0 = has Relocation info   */
 } PH;
 
-.p The code starts after this header and the size includes this header.  The data segment immediately follows the code segment in the file.
+p. The code starts after this header and the size includes this header.  The data segment immediately follows the code segment in the file.
 
 We do not use the Symbol table at all, so it is ignored if present.
 
