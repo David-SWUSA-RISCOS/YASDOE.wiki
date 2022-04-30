@@ -7,7 +7,7 @@ For a library file the bits in the program header may be used to request a high 
 The call to register a library is something like:
 
 bc.. LEA (fntable),A0
-  MOVE.W D0, #FuncCount
+  MOVE.W #FuncCount, D0
   JSR #Kern_RegisterLib  ;Defined in the "sys/yaKern.i" include
   MOVE.L D0, GHandle
   RTS
