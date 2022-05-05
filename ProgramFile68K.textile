@@ -2,48 +2,4 @@
 
 h1. 68K Program Executable File Format:
 
-The 68K program binary format used by YASDOE is the same as that used by the Atari TOS GEMDOS (Atari ST series Programs).  This is a fairly simple format, that begins with a header that describes the section start and sizes.  Defined in C it takes the form:
-
-All YASDOE Applications and Libraries should be 100% position independent code, allowing code to be ran from any address, and still work if relocated. Data should be accessed through handles that should be locked when the data temporarily can not be relocated. This rule makes keeping Memory Fragmentation down.  On 68K this is sometimes easier done by using some addressing modes that were introduced with the 68020, and thus many YASDOE applications are not able to be run on 68000 or 68010 systems.
-
-bc.. typedef struct
-{
-   UINT16  startcode;      /* Short branch to programs entry point.
-                            * Required to be 0x601a. */
-
-   LONG  codelen;          /* Length of CODE (TEXT) seg */
-   LONG  datalen;          /* Length of DATA seg        */
-   LONG  bsslen;           /* Length of BSS segment     */
-   LONG  symlen;           /* Length of symbol table    */
-
-   LONG  res1;             /* Reserved                  */
-
-   LONG  progflags;        /* Prog flags                */
-   UINT16  relflag;        /* 0 = has Relocation info   */
-} PH;
-
-p. The code starts after this header and the size includes this header.  The data segment immediately follows the code segment in the file.
-
-We do not use the Symbol table at all, so it is ignored if present.
-
-The relocation table if pressent is a series of byte values to next relocation, with certain rules.  For more on the reloation info see: "TOS.HYP : The Program Format":http://toshyp.atari.org/en/005005.html
-
-The meanings of the flags are mostly as with the TOS based systems:
-
-| BIT NUM | MEANING OF BIT |
-| 00 | FastLoad, do not clear the stack. |
-| 01 | We ignore, originally able to run in "Fast RAM". |
-| 04-07 | Protection Mode, same as on TOS based Systems. |
-| 08-0B | Reserved in TOS, not yet used in YASDOE. |
-| 0C | Shared Code, if set the code segment may be reused for multiple instances of program. |
-| 0E-1B | Reserved on TOS, will be used for Libraries in YASDOE (set to 0 for programs). |
-| 1C-1F | TOS uses for TPA size, we ignore. |
-
-The values of the Protection Mode have the following meanings:
-
-| VALUE | MEANING |
-| 0 | Private, only the program and OS can access the programs memory. |
-| 1 | Global, no protection from other tasks at all. |
-| 2 | Super, any processes running in Privileged modes may access the memory. |
-| 3 | Readable, anyone can read this processes memory, though only the owning process and OS may write. |
-
+68K executable code is stored in resources of type *CODE* in the programs resource fork.  Each code resource is a executable segment, look at the existing docs for more information.
