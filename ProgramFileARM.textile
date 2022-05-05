@@ -5,3 +5,5 @@
 h1. ARM Program Executable File Format.
 
 As easy as can be, the ARM Executable code is stored in resources of type ARMC, this is flat executable code that must be position independent, as it can be ran from anywhere in memory.  Like with 680x0 code these are stored in the files resource fork.
+
+This also allows for the potential future addition of PowerPC support, as PowerPC lives in a PEF format binary in the Data Fork of an application.
