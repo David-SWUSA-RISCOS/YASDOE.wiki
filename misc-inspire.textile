@@ -1,4 +1,4 @@
-.h1 Inspiration For YASDOE:
+h1. Inspiration For YASDOE:
 
 ***
 
@@ -16,7 +16,7 @@ The inspirations come from:
 Before we get into what inspiration these provided, lets look at some of the prehistory of YASDOE.
 
 ***
-.h2 YASDOE Prehistory:
+h2. YASDOE Prehistory:
 
 From a background of using Amiga and Atari TOS computers at home I learned to program quite young.  At school I was introduced to the Macintosh, as they had 4 to 10 Macintosh computers in every classroom.  Thus in the late 1980s and early 1990s I got a lot of exposure to Macintosh computers, and learned a lot about what they are capable of, how easy they are to program, etc.
 
@@ -31,6 +31,6 @@ The project I was going to call YASDOE before the current YASDOE also helped to 
 And here we are today!!
 
 ***
-## TODO :
+h2. TODO :
 
 Need to add the information on some of what the systems listed as inspiration have contributed to YASDOE in the form it is moving forward.
