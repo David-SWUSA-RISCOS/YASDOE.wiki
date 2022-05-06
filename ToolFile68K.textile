@@ -1,4 +1,4 @@
-h1. 68K YASDOE Shared Library Format:
+h1. 68K YASDOE Toolbox File Format:
 
 The Shared Library on YASDOE is just a program whose startup code just registers the library, and passes the base address of the end of the call table to the Kernel.  The call table must be in the form of 8 byte entries, each entry being an instruction to branch to the actual function / procedure in the shared library.  Shared libraries have separate data areas for each task that uses them, if a shared library requires a shared memory area for all tasks it must explicitly allocate that area separately as shared memory (what RISC OS would call a dynamic Area that is globally read/write).
 
