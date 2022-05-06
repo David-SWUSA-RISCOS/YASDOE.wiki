@@ -1,0 +1,36 @@
+.h1 Inspiration For YASDOE:
+
+***
+
+While it is obvious that YASDOE is inspired by the OS that it partially clones, there are other inspirations that have lead to some features of YASDOE not in the system clones, as well as to some details of low level implementation that are unseen by the YASDOE user.
+
+The inspirations come from:
+* Atari TOS:
+* "Amiga OS:":https://classicwb.abime.net/
+* "RISC OS:":https://www.riscosopen.org/content/
+* "Ancient Unix:":https://minnie.tuhs.org/UnixTree/
+* Zerro-GUI:
+* PlayerKit:
+* "Macintosh System Software:":https://main.system7today.com/
+
+Before we get into what inspiration these provided, lets look at some of the prehistory of YASDOE.
+
+***
+.h2 YASDOE Prehistory:
+
+From a background of using Amiga and Atari TOS computers at home I learned to program quite young.  At school I was introduced to the Macintosh, as they had 4 to 10 Macintosh computers in every classroom.  Thus in the late 1980s and early 1990s I got a lot of exposure to Macintosh computers, and learned a lot about what they are capable of, how easy they are to program, etc.
+
+I ended up adding Macintosh Computers to what I use at home in the early 1990s.  At first second hand Macintosh IIci, later an LC, then a real Macintosh II.  Eventually I did add PowerPC Macintosh's as well, and even a couple Compact Macs (black and white 9 inch display).  I enjoyed learning how to do a lot on these computers, they were never as talked about as the Amiga, Atari, and Acorn computers, though in retrospect I realize that the Macintosh was likely the most used computer line in my home by me, at least through the 1990s.
+
+Then came a time in 1999 that it was very clear that Apple, inc really did intend to replace the Macintosh System Software (by then called Mac OS) with a NeXTSTEP based OS that looked like it would loose much of what made the Macintosh great (and it has).  At that time I reached out to Apple asking permission to write a Clone of the Macintosh System Software using only available documentation, including there documentation of the System.  They granted such permission and even pointed me towards resources I never knew existed, proving further that the real Macintosh System Software was about to come to an end of support.  This also drove home how different a company Apple Inc is from the company that it replaced (Apple Computer Inc), and ever since I have clearly distinguish the two, the great Apple Computer that will be remembered forever, and the do nothing, just remarket other peoples tech at higher price with more flash Apple Inc.
+
+I did start working on writing a replacement for QuickDraw (as that is the core), even made some progress and shared it on a Geocities Web Page.  The OS that I was calling Light OS at the time (no relation to the Light OS that otherwise exists, and I did not know about then) vanished along with GeoCities.  That is OK, as I still had the source of what I had been working on, and that source is now in YASDOE.
+
+The project I was going to call YASDOE before the current YASDOE also helped to evolve the clone of the Macintosh System Software, and gave me a good target of the Raspberry Pi SBC.
+
+And here we are today!!
+
+***
+## TODO :
+
+Need to add the information on some of what the systems listed as inspiration have contributed to YASDOE in the form it is moving forward.
