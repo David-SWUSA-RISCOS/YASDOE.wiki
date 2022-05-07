@@ -6,10 +6,19 @@ The choice of using a toolset based system was initially chosen so that the OS c
 
 For the time being we are using the Resource type TooL for the code of a Toolset, and for on disk files to be loaded as toolsets we are using the filetype TooL (as it is not used that I can find).  In ROM the format of each toolset is the same as the format of the TooL resource.
 
-The Toolset resource has a format very similar to the data fork of the GS/OS equivalent, just a bit extended to handle the differences of system software needs.  As such each Toolset consists of a series of entry points, begining with some standard entry points that all ToolSets are required to provide.
+The Toolset resource has a format very similar to the data fork of the GS/OS equivalent, just a bit extended to handle the differences of system software needs.  As such each Toolset consists of a series of entry points, begining with some standard entry points that all ToolSets are required to provide.  Each Toolset resource may be up to 64KB in size and must start with code that calls the ToolLocator function SetTSPtr (only present in GS/OS and YASDOE) with D0 = ToolSetBase, A0 = CallTbl, A1 = ToolALTbl.  The Toolset base is the Toolset number used for direct calling the Toolset functions.  The CallTbl is a series of offsets into the code for each function in order, with the first 8 having reserved meanings.  ToolALTbl is a a series of A-LINE trap numbers for each of the functions (with an entry of FFFF meaning no A-LINE equivalent for this call).  The first 8 Entries in the CallTbl must be (in order):
+* 00 = BootInit
+* 01 = Startup
+* 02 = ShutDown
+* 03 = Version
+* 04 = Reset
+* 05 = Status
+* 06 = Reserved   (For compatibility with porting from GS/OS).
+* 07 = Reserved   (For compatibility with porting from GS/OS).
 
-All toolsets have there BootInit entry called when the system is booted.  First all RAM based Toolset's are loaded (using the ROM based Boot Volume drivers and related), then each Toolset is called at its BootInit entry point, with RAM based Toolset's taking priority over soft-ROM based Toolset's (simplifying patching).
 
-When an application task requests to use a Toolset it first calls the init for that Toolset, this is where the Toolset should allocate any task specific memory required, and preform any needed initialization needed for the Toolset to run.
+All Toolsets have there BootInit entry called when the system is booted.  First all RAM based Toolset's are loaded (using the ROM based Boot Volume drivers and related), then each Toolset is called at its BootInit entry point, with RAM based Toolset's taking priority over soft-ROM based Toolset's (simplifying patching).
 
-Each toolset has a few calls that are explicitly required by the ToolManager.
+When an application task requests to use a Toolset it first calls the Startup for that Toolset, this is where the Toolset should allocate any task specific memory required, and preform any needed initialization needed for the Toolset to run.
+
+Each Toolset has a few calls that are explicitly required by the ToolManager.
