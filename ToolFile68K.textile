@@ -1,37 +1,7 @@
-h1. 68K YASDOE Toolbox File Format:
+h1. 68K YASDOE Toolset File Format:
 
-The Shared Library on YASDOE is just a program whose startup code just registers the library, and passes the base address of the end of the call table to the Kernel.  The call table must be in the form of 8 byte entries, each entry being an instruction to branch to the actual function / procedure in the shared library.  Shared libraries have separate data areas for each task that uses them, if a shared library requires a shared memory area for all tasks it must explicitly allocate that area separately as shared memory (what RISC OS would call a dynamic Area that is globally read/write).
+In a bit of a different way around some things, initial Toolset handlers (such as in ROM, also disk loadable) are provided by Toolset files.  This is an idea borrowed from Apple GS/OS, as it makes good sense and simplifies some things traditionally handled by Init's (such as completely replacing a ROM toolset) on the Macintosh.
 
-For a library file the bits in the program header may be used to request a high handle if available.  It is ok to refuse to load if you do not get the high handle you wanted.
+For the time being we are using the Resource type TooL for the code of a Toolset, and for on disk files to be loaded as toolsets we are using the filetype TooL (as it is not used that I can find).  In ROM the format of each toolset is the same as the format of the TooL resource.
 
-The call to register a library is something like:
-
-bc.. LEA (fntable),A0
-  MOVE.L #0, A1
-  MOVE.W #FuncCount, D0
-  JSR #Kern_RegisterLib  ;Defined in the "sys/yaKern.i" include
-  MOVE.L D0, GHandle
-  RTS
-
-p. This is just a generalization of course.  We call Kern_RegisterLib with A0 set to the address immediately after the end of the function table for our library, and D0 set to the number of entries in the table (maximum of 128).  A1 contains a pointer to a name table for the functions, each of which may be up to 11 characters long, and is terminated with a null character, each entry in this name table is exactly 12 bytes, and if the name table is used every function in the call table must have an entry in the name table. In the above example the fntable label would be at the address immediately after the top of the call table.
-
-The name table is in order, the first entry is for the function whose call table entry is at the table base minus , the second entry (12bytes plus name table base) is for the function having the entry of minus 16 bytes into the call table, etc.  This is so that NameToLibIdx can perform the needed translation for programs that use it (not recommended in most cases, prefer headers defining index into call tables).  If A1 is set to 0 on calling Kern_RegisterLib there is not a name table for this library (most do not have a name table).
-
-The function table looks something like:
-
-bc.. .ALIGN 8
-  ;Continue for inserting upwards how many ever functions provided.
-.ALIGN 8
-  JMP fnname2
-.ALIGN 8
-  JMP fnname1
-.ALIGN 8
-  JMP fnname0
-fntable:
- DCB "TestLib", 0
-
-p. You can not get much simpler than that.  Of course details of the ALIGN directive will depend on the assembler, though each entry must be 8-bytes in size.  The label for the call table would be right after the last entry.  It should be self apparent that each function / procedure must end in an RTS instruction, that returns to whoever called the library.
-
-The label for the end of the call table is also the address of a null terminated name for the Library.  The name must be null terminated, and can not exceed 8 bytes including the null termination character.  Names are always in ASCII 8-bit (high bit clear).
-
-The first function in the table is the last entry, entries are by negative offset from the table base.
+The Toolset resource has a format very similar to the data fork of the GS/OS equivalent, just a bit extended to handle the differences of system software needs.  As such each Toolset consists of a series of entry points, begining with some standard entry points that all ToolSets are required to provide.
