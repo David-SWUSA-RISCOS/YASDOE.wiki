@@ -2,6 +2,14 @@ h1. 68K YASDOE Toolset File Format:
 
 In a bit of a different way around some things, initial Toolset handlers (such as in ROM, also disk loadable) are provided by Toolset files.  This is an idea borrowed from Apple GS/OS, as it makes good sense and simplifies some things traditionally handled by Init's (such as completely replacing a ROM toolset) on the Macintosh.
 
+The choice of using a toolset based system was initially chosen so that the OS could be written a little bit at a time.  This made it easy to implement what was needed for each application, by only writing the needed ToolSets and only implementing only the needed Toolbox calls for the application to run completely.  This is a clean and simple means of implementing a clone of an existing OS (take a simple application from the original, implement enough for said application to run, repeat with another application, etc).  Thankfully the nature of the Toolbox made this fairly simple to implement in stages like this.
+
 For the time being we are using the Resource type TooL for the code of a Toolset, and for on disk files to be loaded as toolsets we are using the filetype TooL (as it is not used that I can find).  In ROM the format of each toolset is the same as the format of the TooL resource.
 
 The Toolset resource has a format very similar to the data fork of the GS/OS equivalent, just a bit extended to handle the differences of system software needs.  As such each Toolset consists of a series of entry points, begining with some standard entry points that all ToolSets are required to provide.
+
+All toolsets have there BootInit entry called when the system is booted.  First all RAM based Toolset's are loaded (using the ROM based Boot Volume drivers and related), then each Toolset is called at its BootInit entry point, with RAM based Toolset's taking priority over soft-ROM based Toolset's (simplifying patching).
+
+When an application task requests to use a Toolset it first calls the init for that Toolset, this is where the Toolset should allocate any task specific memory required, and preform any needed initialization needed for the Toolset to run.
+
+Each toolset has a few calls that are explicitly required by the ToolManager.
