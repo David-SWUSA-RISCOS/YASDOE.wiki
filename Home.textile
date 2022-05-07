@@ -23,7 +23,7 @@ Then later experimenting lead to the combination of ARM and 680x0 in a way that 
 
 h2. The API / ABI in brief.
 
-The API and ABI on the 68K side is a fairly large subset of the system we are cloning.  On the ARM side the same API is used for the calls that are A-Line Traps on the 68K we use SWI's with there comment feild having bits 12-24 = 0xA0A0A, and the lower 12 bits as with the A-Line instruction of the 68K.
+The API and ABI on the 68K side is a fairly large subset of the system we are cloning.  On the ARM side the same API is used for the calls that are A-Line Traps on the 68K we use SWI's with there comment feild having bits 12-24 = 0xA0A, and the lower 12 bits as with the A-Line instruction of the 68K.
 
 h2. Source :
 
