@@ -1,0 +1,24 @@
+h1. ARM YASDOE Toolbox File Format:
+
+For ARM Native Toolset Files the format is exactly as it is with the 68K Toolset's, just using ARM Code instead of 68K, so the below is pretty much a copy of the information for the 68K version, just with the few changes related to the difference in CPU.  And yes ARM code Toolsets can provide 68K Traps.  Also all 68K A-Line Traps are accessible on the ARM side as SWI instructions with the high 12 bits of the comment set to 0xA0A, and the low 12 bits containing the A-Line trap number.  There are currently zero existing toolsets that run on the ARM side.
+
+The choice of using a Toolset based system was initially chosen so that the OS could be written a little bit at a time. This made it easy to implement what was needed for each application, by only writing the needed ToolSet's and only implementing only the needed Toolbox calls for the application to run completely. This is a clean and simple means of implementing a clone of an existing OS (take a simple application from the original, implement enough for said application to run, repeat with another application, etc). Thankfully the nature of the Toolbox made this fairly simple to implement in stages like this.
+
+For the time being we are using the Resource type TBXA for the code of a Toolset, and for on disk files to be loaded as toolsets we are using the filetype TBXA (as it is not used that I can find). In ROM the format of each toolset is the same as the format of the TBXA resource, and is stored in the ROM in resources of type TBXA.
+
+The Toolset resource has a format very similar to the data fork of the GS/OS equivalent, just a bit extended to handle the differences of system software needs. As such each Toolset consists of a series of entry points, beginning with some standard entry points that all ToolSets are required to provide. Each Toolset resource may be up to 64KB in size and must start with code that calls the ToolLocator function SetTSPtr (only present in GS/OS and YASDOE) with R0 = ToolSetBase, R1 = CallTbl, R2 = ToolALTbl. The Toolset base is the Toolset number used for direct calling the Toolset functions. The CallTbl is a series of offsets into the code for each function in order, with the first 8 having reserved meanings. ToolALTbl is a a series of A-LINE trap numbers for each of the functions (with an entry of FFFF meaning no A-LINE equivalent for this call). The first 8 Entries in the CallTbl must be (in order):
+
+* 00 = BootInit
+* 01 = Startup
+* 02 = ShutDown
+* 03 = Version
+* 04 = Reset
+* 05 = Status
+* 06 = Reserved (For compatibility with porting from GS/OS).
+* 07 = Reserved (For compatibility with porting from GS/OS).
+
+All Toolsets have there BootInit entry called when the system is booted. First all RAM based Toolset’s are loaded (using the ROM based Boot Volume drivers and related), then each Toolset is called at its BootInit entry point, with RAM based Toolset’s taking priority over soft-ROM based Toolset’s (simplifying patching).
+
+When an application task requests to use a Toolset it first calls the Startup for that Toolset, this is where the Toolset should allocate any task specific memory required, and preform any needed initialization needed for the Toolset to run.
+
+Each Toolset has a few calls that are explicitly required by the ToolManager.
