@@ -30,3 +30,11 @@ The API and ABI on the 68K side is a fairly large subset of the system we are cl
 h2. Source :
 
 The source code of YASDOE is in Pascal, ARM Assembly, 680x0 Assembly.  The 680x0 targeting Pascal code compiles with  ThinkPascal 4.5 on Macintosh System Software or YASDOE compatible OS's.  The ARM Assembly Language is mostly in !Extasm syntax.  The 680x0 Assembly is in Fantasm format.  The ARM Targeting Pascal code will be in a ThinkPascal compatible language (currently all ARM side code is assembly) for which a ARM Targeting Compiler is to come.
+
+h2. An Admission:
+
+I must admit that the things I like most about using the Classic Macintosh System Software (and now YASDOE) are the simplicity of emulating the Atari TOS Systems, the similarities with Atari TOS GEM, the similarity to GS/OS, the ease of emulating GS/OS, and the compatibility with ProDOS FS and HFS for exchanging with the IIgs.  Even said though I did a lot natively on the Macintosh.
+
+Of these those things that could be done in QuickDraw on the IIgs and Macintosh were true keepers.   The ability to write programs in Pascal or BASIC and have them compile natively on both the Macintosh and IIgs was very helpful.  And I enjoyed playing in HyperCard on the IIgs (never really got into HyperCard on the Macintosh).
+
+So the existence of YASDOE can be attributed as much to my use of Apple IIgs GS/OS and Atari TOS as it can be to my use of Macintosh System Software.
