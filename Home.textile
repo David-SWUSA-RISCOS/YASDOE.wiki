@@ -16,6 +16,12 @@ The Window manager provides for dynamic focus (window in focus can be anywhere i
 Drag and drop is everywhere in YASDOE, this being mostly inspired by the way RISC OS 3.1 through modern 5.2x versions do drag and drop. 
 
 
+h2. NOTE of Other:
+
+The YASDOE name was initially given to a different Operating System that was more Amiga OS like in nature.  This other Operating System does not currently have a name since the YASDOE name was transferred to the System Software Clone.  Both of these Operating Systems (YASDOE and the other one) share the same MicroKernel, both also share the same 68K Emulator (which is to be in a separate Repo), and there is a significant amount of shared code between the two Operating Systems.
+
+To this point it is likely that some of the functionality of the Other OS will end up in YASDOE, it is also likely that the other OS will still be released at some point and that some of the functionality of YASDOE will end up in it.
+
 
 h2. Why 68K? :
 
