@@ -7,6 +7,7 @@ CONTENTS:
 * Working with Windows, and Dynamic Focus:
 * Menus, More than Expected:
 * The FilerShell, your Desktop Environment:
+* Saving Files the Easy way:
 * Introducing the CLI, a concept not in the old:
 * Alternate CLI, beyond System Software:
 * Getting Stubborn Programs to run:
