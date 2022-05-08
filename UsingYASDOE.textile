@@ -1,0 +1,15 @@
+h2. YASDOE User Documentation:
+
+YASDOE System Software is very much like the OS it clones.  That said there are some features of YASDOE that make using it more powerful, and may need some explanation.  This documentation is to cover what needs to be known, and may not be perfect for someone that has never used a similar OS.
+
+CONTENTS:
+* Running a program:
+* Working with Windows, and Dynamic Focus:
+* Menus, More than Expected:
+* The FilerShell, your Desktop Environment:
+* Introducing the CLI, a concept not in the old:
+* Alternate CLI, beyond System Software:
+* Getting Stubborn Programs to run:
+* The Control Panels:
+* Advanced Management of Resources:
+* Managing System Extension's, INIT's, and CDEV's:
