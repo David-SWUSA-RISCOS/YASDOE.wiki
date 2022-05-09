@@ -26,3 +26,15 @@ Then there is the fact that some of the biggest limitations of the System Softwa
 * Free Memory heap fragmentation (can be resolved by using the PMMU if present, definitely core part of any good clone OS).
 * Low Memory Global's and tasking (can be eased with the aid of the PMMU, still somewhat a problem).
 * Some sizes being limited to 16-bits where larger would have been better.  Sometimes this is resolvable, depending on area of the System.
+
+
+h2. The Things Running On the System:
+
+There are a number of technologies from the Macintosh System Software world that are either positive in themselves, or of great potential.  Of these few have been cloned in a useful form, and many are lost to time.   Of the good things that ran on the System Software we have in part:
+* MacPaint : The first complete paint program in the modern form.
+* HyperCard :
+* OpenDoc  :
+
+Then of core technologies that were great, and not on the system software list above we have:
+* Edition Manager:
+* fffff
