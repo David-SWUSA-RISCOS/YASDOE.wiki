@@ -1,0 +1,25 @@
+h1. Why is Macintosh System Software Great?
+
+Being an early implementation in its first form, there are many areas of the Macintosh System Software that fall short, so one may wonder what is so great about this OS in my view.
+
+There are many things that the were done better in the Macintosh System Software than in those that followed, and the limits can be worked around to have something even better.  Some of the positives of the System Software include:
+* Regions for drawing and clipping, much more capable and easier to work with than rectangles or masks.
+* In multitasking versions, grouping windows together by application / task.
+* The avoidance of Modal Operation as much as could be seen at the time (can be improved on now while keeping compatibility).
+* A clear, clean API implementation using toolsets as the primary means of implementation, and simple A-Line instructions to implement calls.
+* Aesthetics, an area that is well known.
+* The HW it ran on was relatively fast, especially in the order of video frame buffer and expansion devices, made for better software available.
+* Resource overiding, that is any resource is looked for first in the current documents resource fork open in the application, then in the in the applications resource fork, then in the System resource fork, and finally in the ROM.  This means that any resource can be easily overridden by locality if it is used locally.
+* Simple clear rules on patching the System.
+* And of course the huge range of software written for the Macintosh System Software.
+
+Then there is the fact that some of the biggest limitations of the System Software can be resolved fairly easily, especially when writing a clone OS.  Some of the shortcomings that can be overcome by extensions and/or when implementing a new clone of the System Software include:
+* Menus stop multitasking (easy to work around, some extensions exist and multitasking menus can be built into a clone OS).
+* Menu Bar at top only (can have popup access to application menu bar menus (some extensions exist)).
+* No Command Line (some say CLI not needed, though there are options if you want one).
+* Modal Standard File Package (can be replaced with drag and drop file operations, design still requires pausing foreground task).
+* Window Focus to front of stack (Dynamic Focus can be implemented without effecting compatibility in most cases).
+* Two different means of theming the OS, one for System 1 through 7.6.1, the other for OS 8 and later.  No solution, though stick with what works best (the System 1 through 7.6.1 method of using WDEF resources and system patching).
+* Dialogs are modal and stop multitasking (can be made multitasking, some extensions already exist and should be core to a clone OS).
+* Free Memory heap fragmentation (can be resolved by using the PMMU if present, definitely core part of any good clone OS).
+* Low Memory Global's and tasking (can be eased with the aid of the PMMU, still somewhat a problem).
