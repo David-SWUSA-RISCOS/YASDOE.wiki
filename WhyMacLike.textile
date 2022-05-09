@@ -6,6 +6,7 @@ There are many things that the were done better in the Macintosh System Software
 * Regions for drawing and clipping, much more capable and easier to work with than rectangles or masks.
 * In multitasking versions, grouping windows together by application / task.
 * Resource Forks, a unique and well thought means of managing many different aspects of the system, not only what other systems call resources, much more is handled as resources on the System Software.
+* File Type and Creator Type for documents and applications.  Allowing different documents of the same kind to be opened with different applications (depending on creator type) thus simplifying life for multiple uses of documents and applications.
 * The avoidance of Modal Operation as much as could be seen at the time (can be improved on now while keeping compatibility).
 * A clear, clean API implementation using toolsets as the primary means of implementation, and simple A-Line instructions to implement calls.
 * Aesthetics, an area that is well known.
