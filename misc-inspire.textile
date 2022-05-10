@@ -31,6 +31,11 @@ The project I was going to call YASDOE before the current YASDOE also helped to 
 And here we are today!!
 
 ***
+h2. The Other OS:
+
+YASDOE on the Raspberry Pi was actually a secondary to start with.  The other OS is more Amiga Like and still likely to be seen.  I am looking for a better host than GitHub for this and for YASDOE.  Version control repositories, belong on local computer or a computer on the local only LAN, not as part of a remote internet accessed system.  To this effect I am thinking about rereading the NEOCITIES EULA to determine if they are an appropriate place for this, or if I need to search elsewhere.
+
+***
 h2. TODO :
 
 Need to add the information on some of what the systems listed as inspiration have contributed to YASDOE in the form it is moving forward.
