@@ -20,7 +20,11 @@ _Note: This documentation will be added in the order listed, so as to make it ea
 ** 68K TRAP's:
 ** Interrupts:
 ** Privileged Operation:
-** CoreCLI:
+* Resource Manager:
+** About Resources:
+** Resource Forks:
+** Using Resources:
+** Much More:
 * Filesystems:
 ** How Filesystems are Implemented:
 ** Image Filing Systems:
