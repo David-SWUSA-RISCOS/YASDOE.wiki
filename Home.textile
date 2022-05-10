@@ -6,6 +6,8 @@ Developer Documentation is at: "Programming Docs":https://github.com/David-SWUSA
 
 Take a glance at the "User Documentation:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/UsingYASDOE
 
+Here is a note on the difficulty of implementing "Preemptive Multitasking on YASDOE:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Design.Preemptive.Multitasking
+
 The *YASDOE* (Yet Another Simple Desktop Operating Environment) is a simple Operating System designed to run 68K programs that originally ran on the Macintosh System Software 7.1 and earlier.  The internal archetectuer of YASDOE is quite unique, being microkernel based in nature while still providing for the LINEA toolbox implementation and supporting many of the features of the OS it intends to clone.
 
 We take some inspiration from others as well, increased Drag and Drop from RISC OS, dynamic focus from Amiga OS, some unique extensions to the Window Manager inspired by Amiga OS, a touch of *nix taken from Atari MiNT for inspiration, etc.
