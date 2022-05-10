@@ -23,6 +23,8 @@ h2. The Solutions:
 **Timing**
 As the solutions do add a little overhead to task switches, we have to think about timing to minimize the impact of this.  As such YASDOE performs up to one task switch for each TaskTime (by default 120 times per second), and executes the foreground process as every other switch (thus half the time).  By knowing that a particular task is executed more often things can be optimized a little bit to improve the situation.  Also if the foreground task seems to be busy the system will wait two TaskTime's between swapping tasks.  If YASDOE is ported to run on significantly slow systems (16MHz 68020 or slower) the TaskTime should be made less frequent.
 
+We also still implement **SystemTask** and **WaitNextEvent**, so that we know how busy a task really is.  It is still expected that programs be written to use these calls.
+
 
 **Low Memory Globals**
 It turns out that swapping the pages out for low memory globals fixes most of the issue.  Just need to keep a few changes updated that share information between tasks.  So the PMMU to the rescue.
