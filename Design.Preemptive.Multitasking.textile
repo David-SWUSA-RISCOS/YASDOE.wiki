@@ -37,3 +37,7 @@ For every task we have a separate A-Line Trap Dispatch Table.  This may take mor
 **Non-Reentrant System Calls**
 This is a two part solution: First is to make as many of the OS calls reentrant as possible.  Second is to automatically suspend task switching when any non-reentrant call is in progress, as well as when any call is patched by potentially non-reentrant code.
 
+
+h2. PMMU Not Required:
+
+While the best situation as mentioned above is to use the PMMU to do a lot of the work for us, it still works without a PMMU.  Without a PMMU it just takes a little longer to preform the switch as everything needs to be copied.
