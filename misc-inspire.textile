@@ -35,6 +35,16 @@ h2. The Other OS:
 
 YASDOE on the Raspberry Pi was actually a secondary to start with.  The other OS is more Amiga Like and still likely to be seen.  I am looking for a better host than GitHub for this and for YASDOE.  Version control repositories, belong on local computer or a computer on the local only LAN, not as part of a remote internet accessed system.  To this effect I am thinking about rereading the NEOCITIES EULA to determine if they are an appropriate place for this, or if I need to search elsewhere.
 
+This other OS was where I began on OS writing for the ARM based RPi computer in 2012.  This OS also means a lot to me, especially as it relates to being Amiga like in very many ways, and at the same time taking some inspiration from Atari TOS, and the Macintosh System Software in positive ways.
+
+
+***
+h2. Inspiration for Simplified API:
+
+In addition to the obvious API YASDOE also has some features to simplify working with the WindowManager and related components.  These simplifications are primarily inspired by AmigaBASIC, and by proxy thereof by MS-QuickBASIC for the Macintosh, these BASIC implementations had very simple means of dealing with Windows, Colors, common Controls, Menus, Icons, etc.
+
+This simplification also brought with it a unique feature, that being the dual state Icons (inspired from Amiga) in aICN resources.  These are color Icons of any size that have a different image when selected than when not selected, and are used by default if available in the FilerShell of YASDOE.
+
 ***
 h2. TODO :
 
