@@ -45,6 +45,21 @@ In addition to the obvious API YASDOE also has some features to simplify working
 
 This simplification also brought with it a unique feature, that being the dual state Icons (inspired from Amiga) in aICN resources.  These are color Icons of any size that have a different image when selected than when not selected, and are used by default if available in the FilerShell of YASDOE.
 
+
+***
+h2. Amiga Inspired us:
+
+Obviously the AmigaOS was the main inspiration for the other OS, and thus effected YASDOE ending up on the RPi SBC.  Though there are a number of other features of AmigaOS that have inspired YASDOE.  These include the already mentioned simplified API and aICN changing state Icons.
+
+The MicroKernel that is shared between YASDOE and the other OS was very much inspired by Exec on the Amiga.
+
+The ability to use callbacks to deliver WindowManager Events to applications also has its inspiration in AmigaOS with Intuition.
+
+The ability to have windows in focus regardless of position in the stack comes from Amiga Intuition, as do the standard window controls.
+
+The FilerShell program that provides the default Desktop Environment in YASDOE is heavily influenced by Amiga Workbench.  The DirectorManager File Manager is inspired by DM2 (Disk Manager 2) on the Amiga.
+
+
 ***
 h2. TODO :
 
