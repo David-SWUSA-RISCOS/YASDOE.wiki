@@ -5,7 +5,6 @@ _Note: This documentation will be added in the order listed, so as to make it ea
 * "Binary Format Executable 68K:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFile68K
 * "Binary Executable Format PowerPC:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFilePowerPC
 * "Calling Conventions:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Calling.Convention
-* The 680x0 Emulation Layer.
 * ToolManager (Core of the API):
 ** About the Toolbox:
 ** Using Tools:
