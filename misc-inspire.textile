@@ -1,9 +1,10 @@
 h1. Inspiration For YASDOE:
 
 ***
+THIS PAGE BEING UPDATED
+***
 
-While it is obvious that YASDOE is inspired by the OS that it partially clones, there are other inspirations that have lead to some features of YASDOE not in the system clones, as well as to some details of low level implementation that are unseen by the YASDOE user.
-
+Some of the low level inspiration for yasdoe comes from:
 The inspirations come from:
 * Atari TOS:
 * "Amiga OS:":https://classicwb.abime.net/
@@ -13,54 +14,3 @@ The inspirations come from:
 * PlayerKit:
 * "Macintosh System Software:":https://main.system7today.com/
 
-Before we get into what inspiration these provided, lets look at some of the prehistory of YASDOE.
-
-***
-h2. YASDOE Prehistory:
-
-From a background of using Amiga and Atari TOS computers at home I learned to program quite young.  At school I was introduced to the Macintosh, as they had 4 to 10 Macintosh computers in every classroom.  Thus in the late 1980s and early 1990s I got a lot of exposure to Macintosh computers, and learned a lot about what they are capable of, how easy they are to program, etc.
-
-I ended up adding Macintosh Computers to what I use at home in the early 1990s.  At first second hand Macintosh IIci, later an LC, then a real Macintosh II.  Eventually I did add PowerPC Macintosh's as well, and even a couple Compact Macs (black and white 9 inch display).  I enjoyed learning how to do a lot on these computers, they were never as talked about as the Amiga, Atari, and Acorn computers, though in retrospect I realize that the Macintosh was likely the most used computer line in my home by me, at least through the 1990s.
-
-Then came a time in 1999 that it was very clear that Apple, inc really did intend to replace the Macintosh System Software (by then called Mac OS) with a NeXTSTEP based OS that looked like it would loose much of what made the Macintosh great (and it has).  At that time I reached out to Apple asking permission to write a Clone of the Macintosh System Software using only available documentation, including there documentation of the System.  They granted such permission and even pointed me towards resources I never knew existed, proving further that the real Macintosh System Software was about to come to an end of support.  This also drove home how different a company Apple Inc is from the company that it replaced (Apple Computer Inc), and ever since I have clearly distinguish the two, the great Apple Computer that will be remembered forever, and the do nothing, just remarket other peoples tech at higher price with more flash Apple Inc.
-
-I did start working on writing a replacement for QuickDraw (as that is the core), even made some progress and shared it on a Geocities Web Page.  The OS that I was calling Light OS at the time (no relation to the Light OS that otherwise exists, and I did not know about then) vanished along with GeoCities.  That is OK, as I still had the source of what I had been working on, and that source is now in YASDOE.
-
-The project I was going to call YASDOE before the current YASDOE also helped to evolve the clone of the Macintosh System Software, and gave me a good target of the Raspberry Pi SBC.
-
-And here we are today!!
-
-***
-h2. The Other OS:
-
-YASDOE on the Raspberry Pi was actually a secondary to start with.  The other OS is more Amiga Like and still likely to be seen.  I am looking for a better host than GitHub for this and for YASDOE.  Version control repositories, belong on local computer or a computer on the local only LAN, not as part of a remote internet accessed system.  To this effect I am thinking about rereading the NEOCITIES EULA to determine if they are an appropriate place for this, or if I need to search elsewhere.
-
-This other OS was where I began on OS writing for the ARM based RPi computer in 2012.  This OS also means a lot to me, especially as it relates to being Amiga like in very many ways, and at the same time taking some inspiration from Atari TOS, and the Macintosh System Software in positive ways.
-
-
-***
-h2. Inspiration for Simplified API:
-
-In addition to the obvious API YASDOE also has some features to simplify working with the WindowManager and related components.  These simplifications are primarily inspired by AmigaBASIC, and by proxy thereof by MS-QuickBASIC for the Macintosh, these BASIC implementations had very simple means of dealing with Windows, Colors, common Controls, Menus, Icons, etc.
-
-This simplification also brought with it a unique feature, that being the dual state Icons (inspired from Amiga) in aICN resources.  These are color Icons of any size that have a different image when selected than when not selected, and are used by default if available in the FilerShell of YASDOE.
-
-
-***
-h2. Amiga Inspired us:
-
-Obviously the AmigaOS was the main inspiration for the other OS, and thus effected YASDOE ending up on the RPi SBC.  Though there are a number of other features of AmigaOS that have inspired YASDOE.  These include the already mentioned simplified API and aICN changing state Icons.
-
-The MicroKernel that is shared between YASDOE and the other OS was very much inspired by Exec on the Amiga.
-
-The ability to use callbacks to deliver WindowManager Events to applications also has its inspiration in AmigaOS with Intuition.
-
-The ability to have windows in focus regardless of position in the stack comes from Amiga Intuition, as do the standard window controls.
-
-The FilerShell program that provides the default Desktop Environment in YASDOE is heavily influenced by Amiga Workbench.  The DirectorManager File Manager is inspired by DM2 (Disk Manager 2) on the Amiga.
-
-
-***
-h2. TODO :
-
-Need to add the information on some of what the systems listed as inspiration have contributed to YASDOE in the form it is moving forward.
