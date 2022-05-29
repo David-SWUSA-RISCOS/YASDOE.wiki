@@ -8,18 +8,6 @@ _Note: This documentation will be added in the order listed, so as to make it ea
 * "Binary Executable Format PowerPC:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFilePowerPC
 * "Calling Conventions:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Calling.Convention
 * The 680x0 Emulation Layer.
-* The MicroKernel (A different method):
-** Libraries:
-** Memory Allocation:
-** Memory Mapping:
-** Task Management:
-** Services:
-** Lists, Lists, and Lists:
-** 68K A-Line Instructions:
-** ARM SWIs:
-** 68K TRAP's:
-** Interrupts:
-** Privileged Operation:
 * ToolManager (Core of the API):
 ** About the Toolbox:
 ** Using Tools:
@@ -49,7 +37,6 @@ _Note: This documentation will be added in the order listed, so as to make it ea
 ** Clipping (windows need not be rectangles):
 ** Messages, messages, and messages:
 ** Drag And Drop is everywhere:
-** The Clipboard is Different and Easier:
 * The Desktop Filer:
 ** A desktop Shell:
 ** Filer services:
@@ -57,7 +44,6 @@ _Note: This documentation will be added in the order listed, so as to make it ea
 ** The Filer and Drag and Drop.
 * Sound System, very versatile, very easy to work with:
 ** Sound Basics:
-** Builtin Waveform Creation:
 ** The Sound Buffers and Mixing:
 ** Setting a rate:
 ** About getting Sound input, more buffers:
