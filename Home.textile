@@ -1,48 +1,9 @@
 h1. YASDOE HOME:
 
-For news on YASDOE please refer to: "YASDOE News":https://github.com/David-SWUSA-RISCOS/YASDOE/blob/main/docs/md/news.md
 
-Developer Documentation is at: "Programming Docs":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation
+"Programming Docs":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation
 
-Take a glance at the "User Documentation:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/UsingYASDOE
-
-Here is a note on the difficulty of implementing "Preemptive Multitasking on YASDOE:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Design.Preemptive.Multitasking
-
-The *YASDOE* (Yet Another Simple Desktop Operating Environment) is a simple Operating System designed to run 68K programs that originally ran on the Macintosh System Software 7.1 and earlier.  The internal archetectuer of YASDOE is quite unique, being microkernel based in nature while still providing for the LINEA toolbox implementation and supporting many of the features of the OS it intends to clone.
-
-We take some inspiration from others as well, increased Drag and Drop from RISC OS, dynamic focus from Amiga OS, some unique extensions to the Window Manager inspired by Amiga OS, a touch of *nix taken from Atari MiNT for inspiration, etc.
-
-YASDOE does have a CLI with command syntax inspired by Amiga OS, though using the Mac native directory separator (the colon ":").
-The Window manager provides for dynamic focus (window in focus can be anywhere in the stack), multiple virtual screens, full theamabilty, and a very responsive User Interface.
-
-Drag and drop is everywhere in YASDOE, this being mostly inspired by the way RISC OS 3.1 through modern 5.2x versions do drag and drop. 
+"User Documentation:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/UsingYASDOE
 
 
-h2. NOTE of Other:
-
-The YASDOE name was initially given to a different Operating System that was more Amiga OS like in nature.  This other Operating System does not currently have a name since the YASDOE name was transferred to the System Software Clone.  Both of these Operating Systems (YASDOE and the other one) share the same MicroKernel, both also share the same 68K Emulator (which is to be in a separate Repo), and there is a significant amount of shared code between the two Operating Systems.
-
-To this point it is likely that some of the functionality of the Other OS will end up in YASDOE, it is also likely that the other OS will still be released at some point and that some of the functionality of YASDOE will end up in it.
-
-
-h2. Why 68K? :
-
-Because it can be done.  Well there was a lot of talk about Atari and Amiga execution environments for the RPi in the early time of this project, and the author likes 680x0 programming almost as much as ARM.  As such it seemed a good challenge to create a 680x0 emulation layer that is fast and does not emulate any other part of a system, thus allowing a 680x0 system to natively run on the host HW.
-
-Then later experimenting lead to the combination of ARM and 680x0 in a way that allows running code native to either CPU.
-
-h2. The API / ABI in brief.
-
-The API and ABI on the 68K side is a fairly large subset of the system we are cloning.  On the ARM side the same API is used for the calls that are A-Line Traps on the 68K we use SWI's with there comment feild having bits 12-24 = 0xA0A, and the lower 12 bits as with the A-Line instruction of the 68K.
-
-h2. Source :
-
-The source code of YASDOE is in Pascal, ARM Assembly, 680x0 Assembly.  The 680x0 targeting Pascal code compiles with  ThinkPascal 4.5 on Macintosh System Software or YASDOE compatible OS's.  The ARM Assembly Language is mostly in !Extasm syntax.  The 680x0 Assembly is in Fantasm format.  The ARM Targeting Pascal code will be in a ThinkPascal compatible language (currently all ARM side code is assembly) for which a ARM Targeting Compiler is to come.
-
-h2. An Admission:
-
-I must admit that the things I like most about using the Classic Macintosh System Software (and now YASDOE) are the simplicity of emulating the Atari TOS Systems, the similarities with Atari TOS GEM, the similarity to GS/OS, the ease of emulating GS/OS, and the compatibility with ProDOS FS and HFS for exchanging with the IIgs.  Even said though I did a lot natively on the Macintosh.
-
-Of these those things that could be done in QuickDraw on the IIgs and Macintosh were true keepers.   The ability to write programs in Pascal or BASIC and have them compile natively on both the Macintosh and IIgs was very helpful.  And I enjoyed playing in HyperCard on the IIgs (never really got into HyperCard on the Macintosh).
-
-So the existence of YASDOE can be attributed as much to my use of Apple IIgs GS/OS and Atari TOS as it can be to my use of Macintosh System Software.
+Do to the change in direction, with a focus on a single system running only on 68K and PowerPC computers, and providing one consistent API the documentation is in flux at this time.
