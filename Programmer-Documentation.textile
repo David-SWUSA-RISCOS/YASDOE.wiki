@@ -1,11 +1,11 @@
-The API and ABI of YASDOE is intended to be easy to program for and with.  While the core API / ABI is modeled after the earlier Macintosh System Software YASDOE also provides for simpler calling mechinisms for many things.
+The API and ABI of YASDOE is intended to be easy to program for and with.  The core API / ABI is modeled after the earlier Macintosh System Software, YASDOE will also provide for a simpler calling mechanisms for many things.
 
 YASDOE is infinitely extendable, both by adding new libraries as well as being able to override existing calls (even on a per task or task instance basis).  There are a few rules to follow, though nothing too difficult to work with if you are familiar with other Operating Systems designed for Desktop Computing.
 
 _Note: This documentation will be added in the order listed, so as to make it easy to tell what is done and what is to be done_
 
 * "Binary Format Executable 68K:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFile68K
-* "Binary Executable Format ARM:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFileARM
+* "Binary Executable Format PowerPC:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFilePowerPC
 * "Calling Conventions:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Calling.Convention
 * The 680x0 Emulation Layer.
 * The MicroKernel (A different method):
