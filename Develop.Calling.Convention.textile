@@ -1,11 +1,3 @@
 h1. Calling Conventions:
 
-Almost everything in the OS uses a Pascal calling convention, with parameters on the stack.  This may not be the most efficient in the world, though it works well and is a good choice considering the time it was originally implemented.
-
-Most calls to the OS are made by calling routines provided by Tools.  These are called by putting the correct values in the parameters then executing an A-Line Instruction.  When an A-Line instruction is executed on a 68K CPU the CPU dispatches the A-Line Emulator trap handler, which is responsible for doing something with the instruction.  In the case of the YASDOE and the system YASDOE clones the A-Line Emulator Trap handler is part of the tool manager, and calls the correct toolset code for the A-Line instruction in question.
-
-Details on the usage of A-Line Instruction calls are provided in the chapter on the ToolManager.
-
-We will speak about libraries briefly in the section on the MicroKernel.  These libraries are not used very much in YASDOE, indeed YASDOE only has three of these kind of libraries (the ToolManager, the WindowManagerEnhancer, and the MicroKernel itself).  Though it is quite likely that future versions of YASDOE will make more use of libraries, so it is still important to understand them and the section on Libraries in the MicroKernel chapter of the documentation is important reading.
-
-There is the application local calling as well.  The only rules there are to do System calls correctly, and the rules on inter-segment calling already covered in the chapter on the 68K Binary Executable Format.
+Need to rewrite this page to speak about the A-Line trap calling conventions as well as the (TOC) oriented PowerPC calling convention, and the mixed mode manager.
