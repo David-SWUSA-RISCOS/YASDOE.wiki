@@ -2,6 +2,6 @@
 
 ***
 
-h1. PEF PowerPC Prefered Executable Format.
+h1. PEF PowerPC Preferred Executable Format.
 
-For PowerPC Code the code is stored in the Data Fork in PEF format.
+For PowerPC Code the code is stored in the Data Fork in PEF format.  A PEF can contain 68K code as well, though this is only useful in the context of a program that uses the CFM Runtime Environment and thus not of much use for 68K native only programs.
