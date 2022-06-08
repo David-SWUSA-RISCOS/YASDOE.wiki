@@ -1,0 +1,7 @@
+"Programming Documentation Index":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation
+
+***
+
+h1. ProDOS Executables:
+
+The 65816 executable format is little more than a flat binary, with a specific load address.  These files may, and often do, have a resource fork, though this is not required.  The main thing is maintaining compatibility with GS/OS for binary applications.
