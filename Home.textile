@@ -9,6 +9,4 @@ YASDOE is an Operating System that is a partial clone of the 680x0 Macintosh Sys
 
 ---
 
-Do to the change in direction, with a focus on a single system running only on 68K and 65816 computers, and providing one consistent API the documentation is in flux at this time.  Do not worry too much, much of the code from the original is still being used, thus reducing total time to usable.  Also the documentation is still the biggest holdup in releasing some code.
-
 NOTE: Macintosh, Macintosh System Software, GS/OS, IIgs, Apple II, Apple IIgs, ProDOS, QuickDraw, and AppleDOS are trademarks belonging to Apple Computer Inc.  WDC65C816S is a trademark of Western Design Center.  There may be mention of other trademarks within the content herein, effort is made to note owners here if I am aware of having used such within this WiKi.
