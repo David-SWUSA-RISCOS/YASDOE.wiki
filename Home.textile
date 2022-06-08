@@ -6,4 +6,4 @@ h1. YASDOE HOME:
 "User Documentation:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/UsingYASDOE
 
 
-Do to the change in direction, with a focus on a single system running only on 68K and PowerPC computers, and providing one consistent API the documentation is in flux at this time.
+Do to the change in direction, with a focus on a single system running only on 68K and 65816 computers, and providing one consistent API the documentation is in flux at this time.  Do not worry too much, much of the code from the original is still being used, thus reducing total time to usable.  Also the documentation is still the biggest holdup in releasing some code.
