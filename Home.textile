@@ -5,7 +5,10 @@ h1. YASDOE HOME:
 
 "User Documentation:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/UsingYASDOE
 
+YASDOE is an Operating System that is a partial clone of the 680x0 Macintosh System Software, as well as of the GS/OS on the 65816 based computers.  YASDOE is unique in that 65816 binaries can be run natively in the 680x0 version of YASDOE do to the inclusion of an emulation layer, there are some limits to this do to some HW that is not emulated.  On 65816 based computers YASDOE runs natively, and is able to support 680x0 software if the system has a 680x0 card (as were available for the Apple II series of computers), with an appropriate driver.
+
+---
 
 Do to the change in direction, with a focus on a single system running only on 68K and 65816 computers, and providing one consistent API the documentation is in flux at this time.  Do not worry too much, much of the code from the original is still being used, thus reducing total time to usable.  Also the documentation is still the biggest holdup in releasing some code.
 
-NOTE: Macintosh, Macintosh System Software, GS/OS, IIgs, ProDOS, QuickDraw, and AppleDOS are trademarks belonging to Apple Computer Inc.  WDC65C816S is a trademark of Western Design Center.  There may be mention of other trademarks within the content herein, effort is made to note owners here if I am aware of having used such within this WiKi.
+NOTE: Macintosh, Macintosh System Software, GS/OS, IIgs, Apple II, Apple IIgs, ProDOS, QuickDraw, and AppleDOS are trademarks belonging to Apple Computer Inc.  WDC65C816S is a trademark of Western Design Center.  There may be mention of other trademarks within the content herein, effort is made to note owners here if I am aware of having used such within this WiKi.
