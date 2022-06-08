@@ -1,3 +1,3 @@
 h1. Calling Conventions:
 
-Need to rewrite this page to speak about the A-Line trap calling conventions as well as the (TOC) oriented PowerPC calling convention, and the mixed mode manager.
+Need to rewrite this page to speak about the A-Line trap calling conventions as well as the direct call through Tool Manager calling of the 65816 version.
