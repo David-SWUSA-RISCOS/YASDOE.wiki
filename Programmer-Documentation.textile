@@ -1,7 +1,5 @@
 The API and ABI of YASDOE is intended to be easy to program for and with.  The core API / ABI is modeled after the earlier Macintosh System Software and GS/OS, YASDOE will also provide for a simpler calling mechanisms for many things.  Where there are needed differences between the 65816 and 680x0 versions, the differences will be noted along with the reason (often for compatibility with the original OS being cloned as it is implemented on that CPU).
 
-_Note: This documentation will be added in the order listed, so as to make it easy to tell what is done and what is to be done_
-
 * "Binary Format Executable 68K:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFile68K
 * "Binary Executable Format 65816:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFile65816
 * "Calling Conventions:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Calling.Convention
