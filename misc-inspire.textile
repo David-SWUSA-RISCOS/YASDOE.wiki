@@ -7,7 +7,7 @@ THIS PAGE BEING UPDATED
 Some of the low level inspiration for yasdoe comes from:
 The inspirations come from:
 * Atari TOS:
-* "Amiga OS:":https://classicwb.abime.net/
+* "Amiga OS:":http://wiki.amiga.org/index.php?title=Main_Page
 * "RISC OS:":https://www.riscosopen.org/content/
 * "Ancient Unix:":https://minnie.tuhs.org/UnixTree/
 * Zerro-GUI:
