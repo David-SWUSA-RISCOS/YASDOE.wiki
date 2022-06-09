@@ -15,3 +15,5 @@ The functions provided by the Microkernel cover include:
 These functions are all that is needed at this low of a level.
 
 Thanks to the direction of development, it is possible that a future version of the system may be more efficient without this MicroKernel, and potentially even simpler than it currently is.  There has been consideration to putting the relevant functionality into the appropriate high level toolbox (making them low level) components, this could potentially simplify the overall codebase in the future.
+
+Keep in mind the reason that we are currently using a Microkerenl at all is to help keep every component as simple as possible, thus improving the odds of reducing bugs and improving performance on a per component basis.  Smaller codebase equals better probability of improvement in a positive direction (so long as the codebase is kept small with the improvements).
