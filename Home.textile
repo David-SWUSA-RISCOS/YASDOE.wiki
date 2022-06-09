@@ -31,7 +31,7 @@ As it stands the best 680x0 CPU for extreme long term computing is the M68000S S
 
 It should be noted that despite this being a project that started life on the 680x0, there is going to be a significant amount of focus on the 65816 version, with the 65816 version being the primary.
 
-It should also be noted that there are likely to be ports to other CPU's over time.  This may include the ARMv2, CDP1802, eZ80, and others, depending on how things evolve after the 65816 version is 100%.
+It should also be noted that there are likely to be ports to other CPU's over time.  This may include the ARMv2, CDP1802, eZ80, and others, depending on how things evolve after the 65816 version is 100%.  It is unlikely that a port will ever exist for the 80x86 series, do to the complexities of the 80x86 series.
 
 ---
 h2. Footnotes:
