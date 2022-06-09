@@ -21,6 +21,13 @@ It is intended to eventually expand the library support to include higher level 
 The Window Manager, while appearing to applications to be the event polling system of the OS's being cloned, is actually a thread to itself, an provides its function by using direct signal style callbacks into the handlers (which for applications from the OS's cloned means providing a separate handler to fake the poll replies).  This does mean that more advanced software may be written for YASDOE, that is able to respond to events even when the main program is too busy, though it also means that poorly written software originally written for Macintosh or GS/OS, may be more noticeable do to going zombie more noticeably.
 
 ---
+h2. Reason for 680x0 support:
+
+Given that the 65816 is a better CPU when considering extremely long term computing, one may wonder why the 680x0 side of YASDOE exists at all.  The answers are very simple, the project started out as a 680x0 only project before I really understood the importance of extremely long term computing, the Macintosh System Software has a huge base of applications, games, and other software available for it, and there is a potential for a better 680x0 CPU to exist in the future (in terms of extreme long term operation).  That and I know the Macintosh and Amiga computers quite well, so nature being as it is...
+
+As it stands the best 680x0 CPU for extreme long term computing is the M68000S Static core, which is better suited than others of the series, though less suited to our needs than the 65816.  Also cycle for cycle the 65816 is capable of outperforming the 68000 in any workload (often by more than twice over) given equal effort of optimizing the code in both cases.
+
+---
 h2. Footnotes:
 
 NOTE: Macintosh, Macintosh System Software, GS/OS, IIgs, Apple II, Apple IIgs, ProDOS, QuickDraw, and AppleDOS are trademarks belonging to Apple Computer Inc.  WDC65C816S is a trademark of Western Design Center.  Amiga, AmigaDOS, AmigaOS, and Amiga OS are trademarks of there current owners (sorry lost track changed too many times). There may be mention of other trademarks within the content herein, effort is made to note owners here if I am aware of having used such within this WiKi.
