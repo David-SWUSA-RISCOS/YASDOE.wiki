@@ -1,3 +1,5 @@
+h1. The Microkernel:
+
 The core of the entire Operating System is a simple Microkernel that is largely modeled after the **Exec** Microkernel.  All the higher level API's are implemented in Libraries that are native to the Microkernel, including A-Line traps, 2gs style tool manager calls and even the support for extensions of the types supported by both systems (eg INIT 31 hack extensions, and GS/OS INIT's and CDEV's).
 
 The functions provided by the Microkernel cover include:
