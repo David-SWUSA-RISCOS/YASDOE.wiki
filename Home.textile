@@ -14,6 +14,8 @@ h2. Base Architecture  of YASDOE:
 
 YASDOE is quite different at the lowest levels than the OS's it clones.  With a MicroKernel that provides some resource tracking, preemptive multitasking, and other helpful low level functions at its core, this is a more maintainable OS than those it clones.  There is also a system of library support provided at the low level, that is in part used to implement the handlers used for the higher level API of the Operating Systems being cloned.
 
+YASDOE is a preemptive multitasking, flat memory model, Microkernel based Operating System.  This may seem an odd way to clone the Operating Systems at hand, though it ends up making many things simpler.  There are occasionally issues in task management do to the differences between cooperative and preemptive multitasking, though these are all resolvable with sufficient thought given to each problem.
+
 It is intended to eventually expand the library support to include higher level function support, for new software and to provide some minimal support for some Amiga software.
 
 The Window Manager, while appearing to applications to be the event polling system of the OS's being cloned, is actually a thread to itself, an provides its function by using direct signal style callbacks into the handlers (which for applications from the OS's cloned means providing a separate handler to fake the poll replies).  This does mean that more advanced software may be written for YASDOE, that is able to respond to events even when the main program is too busy, though it also means that poorly written software originally written for Macintosh or GS/OS, may be more noticeable do to going zombie more noticeably.
