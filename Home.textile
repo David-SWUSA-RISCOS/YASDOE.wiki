@@ -11,4 +11,4 @@ All development is hosted on 690x0 and 65816 based computers.
 
 ---
 
-NOTE: Macintosh, Macintosh System Software, GS/OS, IIgs, Apple II, Apple IIgs, ProDOS, QuickDraw, and AppleDOS are trademarks belonging to Apple Computer Inc.  WDC65C816S is a trademark of Western Design Center.  There may be mention of other trademarks within the content herein, effort is made to note owners here if I am aware of having used such within this WiKi.
+NOTE: Macintosh, Macintosh System Software, GS/OS, IIgs, Apple II, Apple IIgs, ProDOS, QuickDraw, and AppleDOS are trademarks belonging to Apple Computer Inc.  WDC65C816S is a trademark of Western Design Center.  Amiga and Amiga OS are trademarks of there current owners (sorry lost track changed too many times). There may be mention of other trademarks within the content herein, effort is made to note owners here if I am aware of having used such within this WiKi.
