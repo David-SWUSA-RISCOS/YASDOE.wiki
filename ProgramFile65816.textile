@@ -5,3 +5,10 @@
 h1. ProDOS Executables:
 
 The 65816 executable format is little more than a flat binary, with a specific load address.  These files may, and often do, have a resource fork, though this is not required.  The main thing is maintaining compatibility with GS/OS for binary applications.
+
+---
+h2. Another Side:
+
+There are, by the nature of the OS, two kinds of libraries on the 65816 side of YASDOE.  These both have the same format, even though they are used quite differently.  The format is that of the 2gs Tool, as used by the 2gs Toolmanager.  This goes for both in ROM and on disk libraries.
+
+Even though the microkernel uses these a little differently than does the Tool Manager, the format is able to remain identical between the two.  Do to the nature of this format, an extended big endian format was considered for the 680x0 before deciding to use Hunk format binaries for libraries on that side.
