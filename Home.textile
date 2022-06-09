@@ -29,6 +29,10 @@ Given that the 65816 is a better CPU when considering extremely long term comput
 
 As it stands the best 680x0 CPU for extreme long term computing is the M68000S Static core, which is better suited than others of the series, though less suited to our needs than the 65816.  Also cycle for cycle the 65816 is capable of outperforming the 68000 in any workload (often by more than twice over) given equal effort of optimizing the code in both cases.
 
+It should be noted that despite this being a project that started life on the 680x0, there is going to be a significant amount of focus on the 65816 version, with the 65816 version being the primary.
+
+It should also be noted that there are likely to be ports to other CPU's over time.  This may include the ARMv2, CDP1802, eZ80, and others, depending on how things evolve after the 65816 version is 100%.
+
 ---
 h2. Footnotes:
 
