@@ -23,7 +23,9 @@ The Window Manager, while appearing to applications to be the event polling syst
 ---
 h2. Reason for 680x0 support:
 
-Given that the 65816 is a better CPU when considering extremely long term computing, one may wonder why the 680x0 side of YASDOE exists at all.  The answers are very simple, the project started out as a 680x0 only project before I really understood the importance of extremely long term computing, the Macintosh System Software has a huge base of applications, games, and other software available for it, and there is a potential for a better 680x0 CPU to exist in the future (in terms of extreme long term operation).  That and I know the Macintosh and Amiga computers quite well, so nature being as it is...
+Given that the 65816 is a better CPU when considering extremely long term computing, one may wonder why the 680x0 side of YASDOE exists at all.  The answers are very simple, the project started out as a 680x0 only project before I really understood the importance of extremely long term computing, the Macintosh System Software has a huge base of applications, games, and other software available for it, and there is a potential for a better 680x0 CPU to exist in the future (in terms of extreme long term operation).  That and I know the Macintosh and Amiga computers quite well, so nature being as it is we have the 680x0.
+
+There is also the hope to figure out how to make an Amiga like API (much better suited in my opinion) with clipping regions that are non-rectangular and keep it working with existing software.  I do prefer the Amiga in many things, hence the OS design being based around a Microkernel that is heavily modeled after Exec.
 
 As it stands the best 680x0 CPU for extreme long term computing is the M68000S Static core, which is better suited than others of the series, though less suited to our needs than the 65816.  Also cycle for cycle the 65816 is capable of outperforming the 68000 in any workload (often by more than twice over) given equal effort of optimizing the code in both cases.
 
