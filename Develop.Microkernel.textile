@@ -13,3 +13,5 @@ The functions provided by the Microkernel cover include:
 * Preemptive Multitasking, including call-out to helper when needed by high level API.
 
 These functions are all that is needed at this low of a level.
+
+Thanks to the direction of development, it is possible that a future version of the system may be more efficient without this MicroKernel, and potentially even simpler than it currently is.  There has been consideration to putting the revelent functionality into the appropriate high level toolbox (making them low level) components, this could potentially simplify the overall codebase in the future.
