@@ -9,13 +9,24 @@ YASDOE is an Operating System that is a partial clone of the 680x0 Macintosh Sys
 
 All development is hosted on 690x0 and 65816 based computers.
 
-NOTE: **The 68K version of YASDOE only runs on Amiga and Atari Computers**.  This is do to the fact that the Macintosh 680x0 Hardware is not very well documented, and the Amiga and Atari 68K computers are easy to get a hold of and are very well documented in every detail of there Hardware, and very consistent.  As YASDOE has been developed primarily on an Atari TT computer this decision was fairly easy to make.  This choice was made while I was trying to find enough good documentation of at least the earlier Color Macintosh Computers (Macintosh II series, LC, Color Classic, and same time frame pre-System Software 7 machines), and realizing that this was not an easy target (especially once looking into the IOP as well as IWM/SWIM chips). 
+---
+h2. Supported Computers:
+
+h3. The 68K version of YASDOE only runs on Amiga and Atari Computers.
+
+Because the Macintosh 680x0 Hardware is not very well documented, and modern clones of the Amiga and Atari 68K computers are easy to get a hold of and are very well documented in every detail of there Hardware, and very consistent.  As YASDOE has been developed primarily on an Atari TT computer this decision was fairly easy to make.  This choice was made while I was trying to find enough good documentation of at least the earlier Color Macintosh Computers (Macintosh II series, LC, Color Classic, and same time frame pre-System Software 7 machines), and realizing that this was not an easy target (especially once looking into the IOP as well as IWM/SWIM chips). 
 
 The reason for supporting Amiga HW is that new 68K Amiga systems are still available.  Specifically we have very low end Amigas (NATAMI, MINIMIG, etc) and extremely high end (Vampire Stand Alone based on the modern Apollo 68080 CPU).  As such the Amiga HW must be supported if we are going to have extremely high end systems to run 68K Macintosh programs on.
 
-NOTE: **I May Have to Drop Macintosh System Software Compatibility**.  I am researching the validity of a complaint recieved, if valid I will have to stick with only 2gs compatibility for the main branch.  The complaint claims to be from a person representing Apple Inc about not wanting some technologies to be cloned (even with a name change), which could be an IP issue.
+There are also some decent high end Atari Falcon clones that are a bit more modern, hopefully with more to come.  There are also some decent modern STE clones out there, covering the low end.
 
-If I have to abandon the Macintosh side of the project, I will likely go to an Atari TOS style API in its place, I will still be able to use much of the existing code I have written, with some omissions and additions.  Likely an API that implements the base TOS API with multitasking API extensions as seen in Geneva, and perhaps a few from the world of MagiC (perhaps, not a MagiC fan).
+I would like to get YASDOE running on Macintosh 68K HW of course, though that may require a good deal of time.   I do intend on eventually at least getting YASDOE to run on the Macintosh Plus, Macintosh SE, Macintosh SE/30, Macintosh II, Macintosh IIci, Macintosh LC, and Macintosh LC II, though that is a lot of different HW to implement support for.  Why Apple decided to have such radical differences between HW in the Macintosh line of computers is a choice I will likely never fully understand.
+
+h3. The 65816 Version for the IIgs HW and more:
+
+The primary target for the 65816 version of YASDOE is obviously the Apple IIgs.  Do to the requirement of 640x200 or higher resolution graphics the IIgs is the only current HW target for the 65816 version of YASDOE, though there is also the integration into the 68K version of YASDOE by use of an emulator that emultates the CPU, enough of the VDC, and the ES5503 sound.  The VDC Emulation on the 68K version only supports the Super High Resolution modes of the IIgs (the LFB 640x200 and 320x200 modes), as well as a few higher resolution higher color modes that are unknown on the real IIgs except with VGA/SVGA video cards (and have never been supported by the GS/OS).
+
+On the IIgs with a video card that supports higher resolutions and depths, there is the bonus of being able to use higher resolutions in YASDOE while running GS/OS targeted programs that are well behaved, and use higher color depths.  To this end YASDOE will come with drivers for some of these cards, some of the drivers may be untested as there is only so much HW available.
 
 ---
 h2. Base Architecture  of YASDOE:
