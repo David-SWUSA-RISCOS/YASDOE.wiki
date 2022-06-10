@@ -13,7 +13,9 @@ NOTE: **The 68K version of YASDOE only runs on Amiga and Atari Computers**.  Thi
 
 The reason for supporting Amiga HW is that new 68K Amiga systems are still available.  Specifically we have very low end Amigas (NATAMI, MINIMIG, etc) and extremely high end (Vampire Stand Alone based on the modern Apollo 68080 CPU).  As such the Amiga HW must be supported if we are going to have extremely high end systems to run 68K Macintosh programs on.
 
-NOTE: **I May Have to Drop Macintosh System Software Compatibility**.  I am researching the validity of a complaint recieved, if valid I will have to stick with only 2gs compatibility for the main branch.  The complaint claims to be from a person representing Apple Inc about not wanting QuickDraw to be cloned (even with a name change), which could be an IP issue (even though the patent has long since expired).  This came as a surprise, because even the QuickDraw compatibility libraries in 'Mac OS X' have been marked as deprecated for at least 17 years now, so Apple is no longer making any profit from this technology.
+NOTE: **I May Have to Drop Macintosh System Software Compatibility**.  I am researching the validity of a complaint recieved, if valid I will have to stick with only 2gs compatibility for the main branch.  The complaint claims to be from a person representing Apple Inc about not wanting some technologies to be cloned (even with a name change), which could be an IP issue.
+
+If I have to abandon the Macintosh side of the project, I will likely go to an Atari TOS style API in its place, I will still be able to use much of the existing code I have written, with some omissions and additions.  Likely an API that implements the base TOS API with multitasking API extensions as seen in Geneva, and perhaps a few from the world of MagiC (perhaps, not a MagiC fan).
 
 ---
 h2. Base Architecture  of YASDOE:
