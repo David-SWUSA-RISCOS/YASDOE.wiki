@@ -11,6 +11,8 @@ The code in each CODE segment must be completely position independent, as it cou
 ---
 h2. Another Executable:
 
+To improve the avaialble tools, there is support for Atari TOS Executables.  That is the executable file format, not the API (at least not at this time).  This is done to allow for the extremely good 680x0 programming tools available that run on Atari TOS (AHCC, PureC, DevPAc, etc).
+
 ---
 h2. Libraries
 
