@@ -9,6 +9,9 @@ The code format for each code resource is just a flat binary, except for CODE re
 The code in each CODE segment must be completely position independent, as it could be loaded at any given address.  Now that we are no longer severely limited on memory capacity it is best to request enough memory to load all CODE segments into memory at the startup of a program, and keep them in place though the run of the program.  This does require considering how much the combination of all code and data space will be needed in the applications primary heap.
 
 ---
-h2. The Other side:
+h2. Another Executable:
 
-Do to the core of the OS running atop a simplified microkernel that works in the world of libraries, there is support for an executable format known as Hunk.  The Hunk file format originates with the Amiga OS, and is a great format for libraries, and other executables that directly interact with the libraries.  While this is only for core OS support at this point in time, it is likely that this will evolve to be more useful in the future.
+---
+h2. Libraries
+
+Do to the core of the OS running atop a simplified microkernel that works in the world of libraries, there is support for a library format based heavily on that of the 2gs ToolSet.  It is essentially a 2gs ToolSet using 68K long addresses, in big endian.
