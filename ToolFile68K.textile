@@ -19,6 +19,6 @@ The Toolset resource has a format very similar to the data fork of the GS/OS equ
 
 All Toolsets have there BootInit entry called when the system is booted.  First all RAM based Toolset's are loaded (using the ROM based Boot Volume drivers and related), then each Toolset is called at its BootInit entry point, with RAM based Toolset's taking priority over soft-ROM based Toolset's (simplifying patching).
 
-When an application task requests to use a Toolset it first calls the Startup for that Toolset, this is where the Toolset should allocate any task specific memory required, and preform any needed initialization needed for the Toolset to run.
+When an application task requests to use a Toolset it first calls the Startup for that Toolset, this is where the Toolset should allocate any task specific memory required, and preform any initialization needed for the Toolset to run.
 
 Each Toolset has a few calls that are explicitly required by the ToolManager.
