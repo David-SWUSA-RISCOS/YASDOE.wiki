@@ -35,5 +35,5 @@ There are a number of technologies from the Macintosh System Software world that
 * HyperCard :
 
 Then of core technologies that were great, and not on the system software list above we have:
-* QuickDraw
-* etc
+* QuickTime, a video player with a native video format that allows it to play on a 16MHz 68020 with a 16-bit system bus, at decent resolutions.
+* (There are others, brain locking up on me).
