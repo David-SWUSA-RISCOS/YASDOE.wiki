@@ -16,7 +16,7 @@ To improve the avaialble tools, there is support for Atari TOS Executables.  Tha
 ---
 h2. Libraries
 
-*NOTE: The Library handling is in the process of getting updated to be better suited to future expansion*, as such do not yet rely on this section as it will change in the near future.  At minimal this will change to use negative offsets instead of positive offsets for libraries, making them slightly different from normal ToolFiles.
+*NOTE: The Library handling is in the process of getting updated to be better suited to future expansion*, as such do not yet rely on this section as it will change in the near future.  At minimal this will change to use negative offsets instead of positive offsets for libraries, making them slightly different from normal ToolFiles.  These changes are being made before the release of the initial source code for YASDOE so that they do not effect compatibility between versions of YASDOE as used outside my computers and emulators.
 
 Do to the core of the OS running atop a simplified microkernel that works in the world of libraries, there is support for a library format based heavily on that of the 2gs ToolSet.  It is essentially a 2gs ToolSet using 68K long addresses, in big endian.  In fact in the release form the format of a library is identical to that of a "68K ToolFile.":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ToolFile68K
 
