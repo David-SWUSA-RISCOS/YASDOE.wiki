@@ -7,10 +7,3 @@ h1. ProDOS Executables:
 The 65816 executable format is little more than a flat binary, with a specific load address.  These files may, and often do, have a resource fork, though this is not required.  The main thing is maintaining compatibility with GS/OS for binary applications.
 
 There are also Library files described below in this section.  Then there are ToolSet files as described in the "65816 ToolBox File Format":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Libraries#65816-yasdoe-toolbox-file-format section, these are largely the same as there GS/OS equivalents (and are compatible).
-
----
-h2. Another Side:
-
-*NOTE: The Library format is being slightly tweaked*, to use negative offsets and be a series of branching instructions, this is to simplify porting libraries and programs from the AmigaOS, as well as allowing for better future expansion and simplification.
-
-The Libraries have a long branch table, that is patched for the load address at initial load of the library.  This table is a table of long branch instructions to the code of each function in the library, each entry being at a negative offset from the set "Base Address" for the library.  The set Base Address is actually 30 bytes higher than the highest address of the branch table, thus allowing for multiple copies of the table, and easy patching as needed (even on a per task basis).
