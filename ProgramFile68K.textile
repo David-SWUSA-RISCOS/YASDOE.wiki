@@ -22,8 +22,7 @@ The difference is in the way libraries are called, which is by getting there bas
 
 bc.. #include <sys/ykernel.h>
 
-typedef int (*myLib[])(long arg0, ...);
-myLib MyLib;
+LibraryT MyLib;
 
 /* whatever other code (likely including a main) .... */
 
@@ -33,13 +32,13 @@ int aFunc(void){
   /* Other code if applicable */
 
   /* Open our library, return an error if failed to open) */
-  if (!(MyLib = OpenLibrary("myLibrary.library",01)) return -1;
+  if (!(MyLib = (*LibraryT)OpenLibrary("myLibrary.library",01)) return -1;
 
   /* Call function 11 in our open library. */
-  Result = MyLib[11](parametera, parameterb);
+  Result = MyLib->fn[11](parametera, parameterb);
 
   /* If library is open close it. */
-  if (MyLib) CloseLibrary(MyLib);
+  if (MyLib) CloseLibrary((LibraryT)MyLib);
 
   /* Other code if applicable */
 
