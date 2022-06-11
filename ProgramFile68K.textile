@@ -19,9 +19,10 @@ h2. Libraries
 Do to the core of the OS running atop a simplified microkernel that works in the world of libraries, there is support for a library format based heavily on that of the 2gs ToolSet.  It is essentially a 2gs ToolSet using 68K long addresses, in big endian.  In fact in the release form the format of a library is identical to that of a "68K ToolFile.":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ToolFile68K
 
 The difference is in the way libraries are called, which is by getting there base from a call to the Kernel, then using the address at the offset of your call number times four from the base for that library.  That is (in C) you could (to call function number 11):
+
 bc.
 #include <sys/ykernel.h>
-typedef int (*myLib[20])(long arg0, ...);
+typedef int (*myLib[])(long arg0, ...);
 myLib MyLib;
 /* whatever other code (likely including a main) .... */
 int aFunc(void){
