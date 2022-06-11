@@ -18,35 +18,6 @@ h2. Libraries
 
 *NOTE: The Library handling is in the process of getting updated to be better suited to future expansion*, as such do not yet rely on this section as it will change in the near future.  At minimal this will change to use negative offsets instead of positive offsets for libraries, making them slightly different from normal ToolFiles.  These changes are being made before the release of the initial source code for YASDOE so that they do not effect compatibility between versions of YASDOE as used outside my computers and emulators.
 
-Do to the core of the OS running atop a simplified microkernel that works in the world of libraries, there is support for a library format based heavily on that of the 2gs ToolSet.  It is essentially a 2gs ToolSet using 68K long addresses, in big endian.  In fact in the release form the format of a library is identical to that of a "68K ToolFile.":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ToolFile68K
+Do to the core of the OS running atop a simplified microkernel that works in the world of libraries, there is support for a library format based heavily on that as seen in AmigaOS.  That is that it uses a table of branch instructions with a negative offset from a defined base for the library, with each entry being a long branch to the desired function.  If a program patches a libraries call table, then the program gets a base address for that library that is a copy  of the branch table with the patches inserted as needed.
 
-The difference is in the way libraries are called, which is by getting there base from a call to the Kernel, then using the address at the offset of your call number times four from the base for that library.  That is (in C) you could (to call function number 11):
-
-bc.. #include <sys/ykernel.h>
-
-LibraryT MyLib;
-
-/* whatever other code (likely including a main) .... */
-
-int aFunc(void){
-  long result;
-
-  /* Other code if applicable */
-
-  /* Open our library, return an error if failed to open) */
-  if (!(MyLib = (*LibraryT)OpenLibrary("myLibrary.library",01))) return -1;
-
-  /* Call function 11 in our open library. */
-  Result = MyLib->fn[11](parametera, parameterb);
-
-  /* If library is open close it. */
-  if (MyLib) CloseLibrary((LibraryT)MyLib);
-
-  /* Other code if applicable */
-
-  return 0;
-}
-
-p. The above code assumes that all functions in the library return an *long* type value.  Normally you would use a struct of function pointers, and defined function names provided in a header so you can use normal function names in C, this is just to show how it works behind the scenes.  So normally you would have the needed function definitions in a header to just call the functions in your library after opening it, without having to know the behind the scenes details.
-
-The functions *OpenLibrary* and *CloseLibrary* are provided by our microkernel, and defined in the default header *ykernel.h* .  Behind the scenes these are called relative to the base of the always open microkernel which is itself a library.
+Each library provides a few standard functions called by the microkernel at certain times to allow for the library to allocate global resources, tack local resources, prepare itself, and cleanup after itself.  This is fairly common in good implementations of library management systems, and allows for cleaner implementations of preemptive multitasking, as well as memory management.  This also allows the kernel to maintain some resource tracking on each library loaded.
