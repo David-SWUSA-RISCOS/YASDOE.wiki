@@ -32,7 +32,7 @@ int aFunc(void){
   /* Other code if applicable */
 
   /* Open our library, return an error if failed to open) */
-  if (!(MyLib = (*LibraryT)OpenLibrary("myLibrary.library",01)) return -1;
+  if (!(MyLib = (*LibraryT)OpenLibrary("myLibrary.library",01))) return -1;
 
   /* Call function 11 in our open library. */
   Result = MyLib->fn[11](parametera, parameterb);
