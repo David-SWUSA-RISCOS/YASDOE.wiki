@@ -48,4 +48,4 @@ int aFunc(void){
 
 p. The above code assumes that all functions in the library return an **int** type value, and that the first argument for all functions is of type **long** in both cases as defined by the compiler being used.  Normally you would use a struct of function pointers, and defined function names provided in a header so you can use normal function names in C, this is just to show how it works behind the scenes.  So normally you would have the needed function definitions in a header to just call the functions in your library after opening it, without having to know the behind the scenes details.
 
-The function *OpenLibrary* and *CloseLibrary* are provided by our microkernel, and defined in the default header *ykernel.h* .  Behind the scenes these are called relative to the base of the always open microkernel which is itself a library.
+The functions *OpenLibrary* and *CloseLibrary* are provided by our microkernel, and defined in the default header *ykernel.h* .  Behind the scenes these are called relative to the base of the always open microkernel which is itself a library.
