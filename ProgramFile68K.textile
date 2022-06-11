@@ -16,7 +16,7 @@ To improve the avaialble tools, there is support for Atari TOS Executables.  Tha
 ---
 h2. Libraries
 
-*NOTE: The Library handling is in the process of getting updated to be better suited to future expansion*, as such do not yet rely on this section as it will change in the near future.  At minimal this will change to use negative offsets instead of positive offsets for libraries, making them slightly different from normal ToolFiles.  These changes are being made before the release of the initial source code for YASDOE so that they do not effect compatibility between versions of YASDOE as used outside my computers and emulators.
+*NOTE: The Library handling is in the process of getting updated to be better suited to future expansion*, as such this section is now a *WIP Work In Progress*.  While it does describe the updated implementation, it needs the details again do to the changes made to the Library mechanism.
 
 Do to the core of the OS running atop a simplified microkernel that works in the world of libraries, there is support for a library format based heavily on that as seen in AmigaOS.  That is that it uses a table of branch instructions with a negative offset from a defined base for the library, with each entry being a long branch to the desired function.  If a program patches a libraries call table, then the program gets a base address for that library that is a copy  of the branch table with the patches inserted as needed.
 
