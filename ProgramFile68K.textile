@@ -26,16 +26,23 @@ typedef int (*myLib[])(long arg0, ...);
 myLib MyLib;
 
 /* whatever other code (likely including a main) .... */
+
 int aFunc(void){
   int result;
+
   /* Other code if applicable */
+
   /* Open our library, return an error if failed to open) */
   if (!(MyLib = OpenLibrary("myLibrary.library",01)) return -1;
+
   /* Call function 11 in our open library. */
   Result = MyLib[11](parametera, parameterb);
+
   /* If library is open close it. */
   if (MyLib) CloseLibrary(MyLib);
+
   /* Other code if applicable */
+
   return 0;
 }
 
