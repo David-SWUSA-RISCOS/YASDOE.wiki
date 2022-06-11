@@ -9,7 +9,7 @@ The 65816 executable format is little more than a flat binary, with a specific l
 ---
 h2. Another Side:
 
-*NOTE: While toolsets will remain as described here, the Library format is being slightly tweaked*, to use negative offsets, this is to simplify porting libraries and programs from the AmigaOS, as well as allowing for better future expansion and simplification.
+*NOTE: While toolsets will remain as described here, the Library format is being slightly tweaked*, to use negative offsets and be a series of branching instructions, this is to simplify porting libraries and programs from the AmigaOS, as well as allowing for better future expansion and simplification.
 
 There are, by the nature of the OS, two kinds of libraries on the 65816 side of YASDOE.  These both have the same format, even though they are used quite differently.  The format is that of the 2gs Tool, as used by the 2gs Toolmanager.  This goes for both in ROM and on disk libraries.
 
