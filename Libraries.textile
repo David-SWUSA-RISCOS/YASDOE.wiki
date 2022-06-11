@@ -1,3 +1,11 @@
+---
+h2. 65816 Libraries:
+
+*NOTE: The Library format is being slightly tweaked*, to use negative offsets and be a series of branching instructions, this is to simplify porting libraries and programs from the AmigaOS, as well as allowing for better future expansion and simplification.
+
+The Libraries have a long branch table, that is patched for the load address at initial load of the library.  This table is a table of long branch instructions to the code of each function in the library, each entry being at a negative offset from the set "Base Address" for the library.  The set Base Address is actually 30 bytes higher than the highest address of the branch table, thus allowing for multiple copies of the table, and easy patching as needed (even on a per task basis).
+
+---
 h1. 68K YASDOE Toolset File Format:
 
 In a bit of a different way around some things, initial Toolset handlers (such as in ROM, also disk loadable) are provided by Toolset files.  This is an idea borrowed from Apple GS/OS, as it makes good sense and simplifies some things traditionally handled by Init's (such as completely replacing a ROM toolset) on the Macintosh.
