@@ -20,7 +20,7 @@ Do to the core of the OS running atop a simplified microkernel that works in the
 
 The difference is in the way libraries are called, which is by getting there base from a call to the Kernel, then using the address at the offset of your call number times four from the base for that library.  That is (in C) you could (to call function number 11):
 
-notextile..
+pre..
 #include <sys/ykernel.h>
 typedef int (*myLib[])(long arg0, ...);
 myLib MyLib;
