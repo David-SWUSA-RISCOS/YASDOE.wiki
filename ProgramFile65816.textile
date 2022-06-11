@@ -6,7 +6,7 @@ h1. ProDOS Executables:
 
 The 65816 executable format is little more than a flat binary, with a specific load address.  These files may, and often do, have a resource fork, though this is not required.  The main thing is maintaining compatibility with GS/OS for binary applications.
 
-There are also Library files described below in this section.  Then there are ToolSet files as described in the "65816 ToolBox File Format:https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Libraries#65816-yasdoe-toolbox-file-format section, these are largely the same as there GS/OS equivalents (and are compatible).
+There are also Library files described below in this section.  Then there are ToolSet files as described in the "65816 ToolBox File Format":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Libraries#65816-yasdoe-toolbox-file-format section, these are largely the same as there GS/OS equivalents (and are compatible).
 
 ---
 h2. Another Side:
