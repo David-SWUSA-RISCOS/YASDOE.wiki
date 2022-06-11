@@ -16,4 +16,35 @@ To improve the avaialble tools, there is support for Atari TOS Executables.  Tha
 ---
 h2. Libraries
 
-Do to the core of the OS running atop a simplified microkernel that works in the world of libraries, there is support for a library format based heavily on that of the 2gs ToolSet.  It is essentially a 2gs ToolSet using 68K long addresses, in big endian.
+Do to the core of the OS running atop a simplified microkernel that works in the world of libraries, there is support for a library format based heavily on that of the 2gs ToolSet.  It is essentially a 2gs ToolSet using 68K long addresses, in big endian.  In fact in the release form the format of a library is identical to that of a "68K ToolFile.":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ToolFile68K
+
+The difference is in the way libraries are called, which is by getting there base from a call to the Kernel, then using the address at the offset of your call number times four from the base for that library.  That is (in C) you could (to call function number 11):
+bc..
+#include <sys/ykernel.h>
+
+typedef int (*myLib[20])(long arg0, ...);
+myLib MyLib;
+
+/* whatever other code (likely including a main) .... */
+
+int aFunc(void)
+{
+  int result;
+
+  /* Other code if applicable */
+
+  /* Open our library, return an error if failed to open) */
+  if (!(MyLib = OpenLibrary("myLibrary.library",01)) return -1;
+
+  /* Call function 11 in our open library. */
+  Result = MyLib[11](parametera, parameterb);
+
+  /* If library is open close it. */
+  if (MyLib) CloseLibrary(MyLib);
+
+  /* Other code if applicable */
+
+  return 0;
+}
+
+p. The above code assumes that all functions in the library return an **int** type value, and that the first argument for all functions is of type **long** in both cases as defined by the compiler being used.  Normally you would use a struct of function pointers, and defined function names provided in a header so you can use normal function names in C, this is just to show how it works behind the scenes.  So normally you would have the needed function definitions in a header to just call the functions in your library after opening it, without having to know the behind the scenes details.
