@@ -1,21 +1,23 @@
-h1. The Microkernel:
+h1. The OS Level Libraries:
 
-*The below is no longer completely accurate*.  Library handling still holds true.  I managed to get a clean compile of a working system that breaks up the functionality of the microkernel into smaller libraries, that are able to simultaneously host some of the normal OS/ToolBox calls with the same code thus simplifying the system, and improving the system by simplifying it.  As such this page is going to have to be rewritten significantly.
+*No more MicroKernel*.  I managed to get a clean compile of a working system that breaks up the functionality of the microkernel into smaller libraries, that are able to simultaneously host some of the normal OS/ToolBox calls with the same code thus simplifying the system, and improving the system by simplifying it.
 
--The core of the entire Operating System is a simple Microkernel that is largely modeled after the **Exec** Microkernel.  All the higher level API's are implemented in Libraries that are native to the Microkernel, including A-Line traps, 2gs style tool manager calls and even the support for extensions of the types supported by both systems (eg INIT 31 hack extensions, and GS/OS INIT's and CDEV's).-
+Originally the core system was based on a MicroKernel in the true sense, now this has been simplified greatly to instead be a series of even more simple libraries that provide functionality that does not fit in the normal ToolSets.  This page persists as it is already referenced by too many other pages to remove the page, so the page quickly covers the OS level libraries that are beyond the ToolSets.
 
-The functions provided by the Microkernel cover include (each in its own Library):
-* -Low level memory allocations and tracking-.
-* -Memory mapping (on systems with supported PMMU)-.
-* -Trap handling dispatching and registering-.
-* -List Management-.
-* Library initialization and management.
-* Call to task type signal callbacks.
-* Preemptive Multitasking, including call-out to helper when needed by high level API.
+Again, these Libraries are only ones that provide functionality not provided by the OS ToolSets.
 
-These functions are all that is needed at this low of a level.
+The libraries that provide extended low level function, at an OS level include:
+* *Library Manager* : Library initialization and management.
+* *Task Core* Preemptive Multitasking, including call-out to helper when needed by high level API.
+* *CallBack* : Call to task type signal callbacks.
+* *Window Manager* : The Core Window Manager, a task in a library that is the core of the Window Manager (and called by the Window Manager ToolBox routines).
 
-The MicroKernel is called as a library with, with the difference that it is always open, and it always has a library handle number of $01.  This allows the Microkernel to always be available.  Note the library management functions, while technically part of the MicroKernel are called by the other always open library known as the Library Manager, and always having a library handle of $00.
+
+
+---
+h2. Library Manager:
+
+The Library Manager is always Open and always has a library handle of $00, this is needed as the Library manager is required to access any other library.  The standard headers append an LM to the beginning of each function name in the Library Manager to prevent name conflicts in source code that uses both the Library Manager and the Tool Locator (as the two have very similar functionality).
 
 The functions of the Library Manager are (see the page on Libraries for more detail):
 * BootInit
@@ -29,3 +31,19 @@ The functions of the Library Manager are (see the page on Libraries for more det
 * GetFuncPtr
 * GetLibPtr
 * SetLibPtr
+* GetWAP
+* SetWAP
+
+
+
+---
+h2. Task Core:
+
+As we have Preemptive Multitasking, some component must provide the actual task switching code, and provide a means for managing tasks.  This component is the Task Core Library.
+
+
+
+---
+h2. CallBack:
+
+The CallBack library provides an easy way to implement inter task callbacks that can be used for things like passing events, some IPC, and other things.  This is primarily used by the Window Manager in implementing asynchronous events.
