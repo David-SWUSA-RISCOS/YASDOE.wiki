@@ -1,0 +1,53 @@
+h1. FastGraph:
+
+FastGraph is the YASDOE Graphics library, and implements a subset of the functions found in the GS/OS equilivent. These functions cover drawing, blitting, and clipping operations as well as some manipulation operations.
+
+As a note:  The routines that start with the letters FG, in most cases the libraries available with existing compilers will use QD instead of FG (do to the legacy name of the Graphics Library being cloned).
+
+
+
+---
+h2. Standard Housekeeping:
+
+As with all ToolSets we need to have some standard HouseKeeping routines.  For FastGraph these are:
+
+* $0104 : FGBootInit
+* $0204 : FGStartup
+* $0304 : FGShutDown
+* $0404 : FGVersion
+* $0504 : FGReset
+* $0604 : FGStatus
+* $0704 : Reserved
+* $0804 : Reserved
+
+
+
+---
+h2. Text Output and Fonts:
+
+
+
+---
+h2. Drawng Functions:
+
+
+
+---
+h2. Painting:
+
+
+
+---
+h2. Blitting:
+
+
+
+---
+h2. Regions and Clipping:
+
+
+
+---
+h2. The GraphPort:
+
+............
