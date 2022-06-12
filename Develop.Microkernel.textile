@@ -14,6 +14,17 @@ The functions provided by the Microkernel cover include:
 
 These functions are all that is needed at this low of a level.
 
-Thanks to the direction of development, it is possible that a future version of the system may be more efficient without this MicroKernel, and potentially even simpler than it currently is.  There has been consideration to putting the relevant functionality into the appropriate high level toolbox (making them low level) components, this could potentially simplify the overall codebase in the future.
+The MicroKernel is called as a library with, with the difference that it is always open, and it always has a library handle number of $01.  This allows the Microkernel to always be available.  Note the library management functions, while technically part of the MicroKernel are called by the other always open library known as the Library Manager, and always having a library handle of $00.
 
-Keep in mind the reason that we are currently using a Microkerenl at all is to help keep every component as simple as possible, thus improving the odds of reducing bugs and improving performance on a per component basis.  Smaller codebase equals better probability of improvement in a positive direction (so long as the codebase is kept small with the improvements).
+The functions of the Library Manager are (see the page on Libraries for more detail):
+* BootLibrary
+* OpenLibrary
+* CloseLibrary
+* PatchLibrary
+* ShutdownLibrary
+
+
+The functions of the MicroKernel are(WIP, very long list):
+* $00 : *Supervisor*
+* $10 : *Schedule*
+* $11 : *Switch*
