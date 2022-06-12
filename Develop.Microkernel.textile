@@ -2,14 +2,13 @@ h1. The Microkernel:
 
 *The below is no longer completely accurate*.  Library handling still holds true.  I managed to get a clean compile of a working system that breaks up the functionality of the microkernel into smaller libraries, that are able to simultaneously host some of the normal OS/ToolBox calls with the same code thus simplifying the system, and improving the system by simplifying it.  As such this page is going to have to be rewritten significantly.
 
-The core of the entire Operating System is a simple Microkernel that is largely modeled after the **Exec** Microkernel.  All the higher level API's are implemented in Libraries that are native to the Microkernel, including A-Line traps, 2gs style tool manager calls and even the support for extensions of the types supported by both systems (eg INIT 31 hack extensions, and GS/OS INIT's and CDEV's).
+-The core of the entire Operating System is a simple Microkernel that is largely modeled after the **Exec** Microkernel.  All the higher level API's are implemented in Libraries that are native to the Microkernel, including A-Line traps, 2gs style tool manager calls and even the support for extensions of the types supported by both systems (eg INIT 31 hack extensions, and GS/OS INIT's and CDEV's).-
 
-The functions provided by the Microkernel cover include:
-* Low level memory allocations and tracking.
-* Memory mapping (on systems with supported PMMU).
-* CPU Resource allocation.
-* Trap handling dispatching and registering.
-* List Management.
+The functions provided by the Microkernel cover include (each in its own Library):
+* -Low level memory allocations and tracking-.
+* -Memory mapping (on systems with supported PMMU)-.
+* -Trap handling dispatching and registering-.
+* -List Management-.
 * Library initialization and management.
 * Call to task type signal callbacks.
 * Preemptive Multitasking, including call-out to helper when needed by high level API.
@@ -24,9 +23,3 @@ The functions of the Library Manager are (see the page on Libraries for more det
 * CloseLibrary
 * PatchLibrary
 * ShutdownLibrary
-
-
-The functions of the MicroKernel are(WIP, very long list):
-* $00 : *Supervisor*
-* $10 : *Schedule*
-* $11 : *Switch*
