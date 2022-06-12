@@ -1,10 +1,25 @@
 h1. Libraries and ToolSets.
 
+In YASDOE there are two kinds of libraries supported at the low level.  One is the "ToolSet" this is used to implement the API's that clone the two Operating Systems being cloned.  Then there is a the Library, which is a bit less restricted than the ToolSet, though also less native in nature.
+
+There was consideration, and the beginning of a bit of work to change the library format, until some of the advantages of our original were realized to be worth keeping the original format of Libraries, which is based on the format of the ToolSet and allows for more easily dynamically patching without issues.  In many ways a library is just a ToolSet with a larger range of ToolManager than a standard ToolSet.
+
+
+---
+h1. 680x0 Libraries:
+
+The
+
+
+
+---
 h1. 65816 Libraries:
 
-*NOTE: The Library format is being slightly tweaked*, to use negative offsets and be a series of branching instructions, this is to simplify porting libraries and programs from the AmigaOS, as well as allowing for better future expansion and simplification.
+*WIP*:
 
-The Libraries have a long branch table, that is patched for the load address at initial load of the library.  This table is a table of long branch instructions to the code of each function in the library, each entry being at a negative offset from the set "Base Address" for the library.  The set Base Address is actually 30 bytes higher than the highest address of the branch table, thus allowing for multiple copies of the table, and easy patching as needed (even on a per task basis).
+The 65816 Library files are largely the same as the 65816 ToolSet files, though the libraries do not specify a library/ToolSet number unlike ToolSets.  Libraries are called much the same way as ToolSets, the only difference being the entry point address (bank $08 instead of E0).
+
+
 
 ---
 h1. 68K YASDOE Toolset File Format:
