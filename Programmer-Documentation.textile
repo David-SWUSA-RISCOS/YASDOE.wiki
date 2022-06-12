@@ -22,7 +22,7 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 ** Resource Forks:
 ** Using Resources:
 ** Much More:
-* FastGraph Quickly Drawing with Dynamic Clipping.:
+* "FastGraph Quickly Drawing with Dynamic Clipping:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.FastGraph
 ** Basic Drawing Operations:
 ** Raster Graphics operations:
 ** Region based Clipping:
