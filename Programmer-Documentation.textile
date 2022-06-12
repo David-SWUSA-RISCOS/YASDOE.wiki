@@ -3,13 +3,11 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 * "Binary Format Executable 68K:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFile68K
 * "Binary Executable Format 65816:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFile65816
 * "Calling Conventions:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Calling.Convention
-* "MicroKernel":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel
-** Lists.
-** Memory Management:
-** Memory Mapping:
-** Trap Dispatching (including A-Line):
+* "Core Libraries":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel
 ** Library Mangement:
-** Tasking Callbacks:
+** Task Management
+** Callbacks:
+** Core Window Manager:
 * ToolManager (Core of the API):
 ** About the Toolbox:
 ** Using Tools:
