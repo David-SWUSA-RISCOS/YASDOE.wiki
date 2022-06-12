@@ -5,21 +5,6 @@ In YASDOE there are two kinds of libraries supported at the low level.  One is t
 There was consideration, and the beginning of a bit of work to change the library format, until some of the advantages of our original were realized to be worth keeping the original format of Libraries, which is based on the format of the ToolSet and allows for more easily dynamically patching without issues.  In many ways a library is just a ToolSet with a larger range of ToolManager than a standard ToolSet.
 
 
----
-h1. 680x0 Libraries:
-
-The
-
-
-
----
-h1. 65816 Libraries:
-
-*WIP*:
-
-The 65816 Library files are largely the same as the 65816 ToolSet files, though the libraries do not specify a library/ToolSet number unlike ToolSets.  Libraries are called much the same way as ToolSets, the only difference being the entry point address (bank $08 instead of E0).
-
-
 
 ---
 h1. 68K YASDOE Toolset File Format:
@@ -49,6 +34,21 @@ Each Toolset has a few calls that are explicitly required by the ToolManager.
 
 
 ---
-h1. 65816 YASDOE Toolbox File Format:
+h1. 65816 Toolset File Format:
+
+
+---
+h1. 680x0 Libraries:
+
+The
+
+
+
+---
+h1. 65816 Libraries:
+
+*WIP*:
+
+The 65816 Library files are largely the same as the 65816 ToolSet files, though the libraries do not specify a library/ToolSet number unlike ToolSets.  Libraries are called much the same way as ToolSets, the only difference being the entry point address (bank $08 instead of E0).
 
 
