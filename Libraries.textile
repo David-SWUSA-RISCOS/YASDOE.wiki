@@ -51,6 +51,6 @@ h1. 65816 Libraries:
 
 *WIP*:
 
-The 65816 Library files are largely the same as the 65816 ToolSet files, though the libraries do not specify a library/ToolSet number unlike ToolSets.  Libraries are called much the same way as ToolSets, the only difference being the entry point address (bank $08 instead of E0).
+The 65816 Library files are largely the same as the 65816 ToolSet files, though the libraries do not specify a library/ToolSet number unlike ToolSets.  Libraries are called much the same way as ToolSets, the only difference being the entry point address (bank $08 instead of E0), and using the handle number returned by the Library Manager when the library was opened by the task.
 
 
