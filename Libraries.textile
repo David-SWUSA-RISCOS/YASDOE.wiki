@@ -4,6 +4,8 @@ In YASDOE there are two kinds of libraries supported at the low level.  One is t
 
 There was consideration, and the beginning of a bit of work to change the library format, until some of the advantages of our original were realized to be worth keeping the original format of Libraries, which is based on the format of the ToolSet and allows for more easily dynamically patching without issues.  In many ways a library is just a ToolSet with a larger range of ToolManager than a standard ToolSet.
 
+The reason for using the same format for both ToolSets and extended Libraries is to reduce the total codebase, by sharing some of the handler code.  Also having a call through point makes it simpler to handle patching of functions.
+
 
 
 ---
@@ -40,7 +42,7 @@ h1. 65816 Toolset File Format:
 ---
 h1. 680x0 Libraries:
 
-The
+Libraries on the 680x0 are the same format as the 680x0 ToolSet's, though they are called through a direct call through the entry point at $1C20, with parameter either as per register calling convention or as per Pascal Calling convention, depending on needs of the library and routine being called.  When a Library is called the low byte of D7 contains the Library handle number, and the byte in bits 8 through 15 contains the function call number within the library.  This makes for a simple direct call implementation.  The handle number is assigned when the Library is Opened by an application calling the LibraryManagers OpenLibrary() function.
 
 
 
