@@ -47,3 +47,10 @@ As we have Preemptive Multitasking, some component must provide the actual task 
 h2. CallBack:
 
 The CallBack library provides an easy way to implement inter task callbacks that can be used for things like passing events, some IPC, and other things.  This is primarily used by the Window Manager in implementing asynchronous events.
+
+
+
+---
+h2. Window Manager:
+
+As YASDOE provide for a Window Manager running in its own thread, and able to deliver events asyncronously to other tasks, this is too much different from the OS's cloned by YASDOE, so we have a new Window Manager.  This is the real Window Manager in YASDOE, the API's that clone the other WM's Call this Window Manager to perform there work.
