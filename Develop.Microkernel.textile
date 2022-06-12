@@ -18,8 +18,14 @@ These functions are all that is needed at this low of a level.
 The MicroKernel is called as a library with, with the difference that it is always open, and it always has a library handle number of $01.  This allows the Microkernel to always be available.  Note the library management functions, while technically part of the MicroKernel are called by the other always open library known as the Library Manager, and always having a library handle of $00.
 
 The functions of the Library Manager are (see the page on Libraries for more detail):
-* BootLibrary
-* OpenLibrary
-* CloseLibrary
-* PatchLibrary
-* ShutdownLibrary
+* BootInit
+* Startup
+* Shutdown
+* Version
+* Reset
+* LoadLib
+* LoadOneLib
+* UnloadOneTool
+* GetFuncPtr
+* GetLibPtr
+* SetLibPtr
