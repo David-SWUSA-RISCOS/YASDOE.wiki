@@ -12,12 +12,3 @@ The code in each CODE segment must be completely position independent, as it cou
 h2. Another Executable:
 
 To improve the avaialble tools, there is support for Atari TOS Executables.  That is the executable file format, not the API (at least not at this time).  This is done to allow for the extremely good 680x0 programming tools available that run on Atari TOS (AHCC, PureC, DevPAc, etc).
-
----
-h2. Libraries
-
-*NOTE: The Library handling is in the process of getting updated to be better suited to future expansion*, as such this section is now a *WIP Work In Progress*.  While it does describe the updated implementation, it needs the details again do to the changes made to the Library mechanism.
-
-Do to the core of the OS running atop a simplified microkernel that works in the world of libraries, there is support for a library format based heavily on that as seen in AmigaOS.  That is that it uses a table of branch instructions with a negative offset from a defined base for the library, with each entry being a long branch to the desired function.  If a program patches a libraries call table, then the program gets a base address for that library that is a copy  of the branch table with the patches inserted as needed.
-
-Each library provides a few standard functions called by the microkernel at certain times to allow for the library to allocate global resources, tack local resources, prepare itself, and cleanup after itself.  This is fairly common in good implementations of library management systems, and allows for cleaner implementations of preemptive multitasking, as well as memory management.  This also allows the kernel to maintain some resource tracking on each library loaded.
