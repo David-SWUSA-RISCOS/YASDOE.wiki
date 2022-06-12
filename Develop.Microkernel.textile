@@ -1,5 +1,7 @@
 h1. The Microkernel:
 
+*The below is no longer completely accurate*.  Library handling still holds true.  I managed to get a clean compile of a working system that breaks up the functionality of the microkernel into smaller libraries, that are able to simultaneously host some of the normal OS/ToolBox calls with the same code thus simplifying the system, and improving the system by simplifying it.  As such this page is going to have to be rewritten significantly.
+
 The core of the entire Operating System is a simple Microkernel that is largely modeled after the **Exec** Microkernel.  All the higher level API's are implemented in Libraries that are native to the Microkernel, including A-Line traps, 2gs style tool manager calls and even the support for extensions of the types supported by both systems (eg INIT 31 hack extensions, and GS/OS INIT's and CDEV's).
 
 The functions provided by the Microkernel cover include:
