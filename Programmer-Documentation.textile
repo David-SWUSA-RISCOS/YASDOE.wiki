@@ -3,6 +3,10 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 * "Binary Format Executable 68K:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFile68K
 * "Binary Executable Format 65816:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/ProgramFile65816
 * "Calling Conventions:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Calling.Convention
+* "CoreDOS:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.CoreDOS
+** "The CoreDOS MLI:"":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.CoreDOS#the-mli
+** "FS Support:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.CoreDOS#filesystem-support
+** "Extending CoreDOS:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.CoreDOS#extending-coredos
 * "Core Libraries":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel
 ** "Library Manger:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#library-manager
 ** "Task Core:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#task-core
