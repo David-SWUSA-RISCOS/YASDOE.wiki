@@ -12,6 +12,8 @@ All development is hosted on 690x0 and 65816 based computers.
 ---
 h2. Supported Computers:
 
+*UPDATE*: A successful boot on a 6502 computer with 256KB bank swiched RAM has been done.  This may help shape the future direction of YASDOE, potentially without the limits of only supporting 65816 and 68K.
+
 h3. The 68K version of YASDOE only runs on Amiga and Atari Computers.
 
 Because the Macintosh 680x0 Hardware is not very well documented, and modern clones of the Amiga and Atari 68K computers are easy to get a hold of and are very well documented in every detail of there Hardware, and very consistent.  As YASDOE has been developed primarily on an Atari TT computer this decision was fairly easy to make.  This choice was made while I was trying to find enough good documentation of at least the earlier Color Macintosh Computers (Macintosh II series, LC, Color Classic, and same time frame pre-System Software 7 machines), and realizing that this was not an easy target (especially once looking into the IOP as well as IWM/SWIM chips). 
