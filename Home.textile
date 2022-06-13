@@ -12,7 +12,7 @@ All development is hosted on 690x0 and 65816 based computers.
 ---
 h2. Supported Computers:
 
-*UPDATE*: The ARM Version is back.  I like the real ARM ISA too much not to continue that branch.
+*UPDATE*: The ARM Version is back.  I like the real ARM ISA (ARMv2 through ARMv4 32-bit ARM ISA, subset of ARMv5 and ARMv6) too much not to continue that branch.
 
 *UPDATE*: A successful boot on a 6502 computer with 256KB bank swiched RAM has been done.  This may help shape the future direction of YASDOE, potentially without the limits of only supporting 65816 and 68K.
 
