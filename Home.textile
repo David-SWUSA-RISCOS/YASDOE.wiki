@@ -9,7 +9,7 @@ h1. YASDOE HOME:
 
 I messed up, and my mess up has caused me to revamp a lot of code, and rewrite a lot of documentation, just to have to undo these changes once I realized my mistake. Though it does have the advantage that YASDOE is a lot better than it would have been, no more central kernel, everything a lot simpler instead. I am still trying to improve the use of region based clipping in a WIMP style Windowing System (takes some work), as the WIMP API, and programs that use it assume multiple rectangle clipping.
 
-Everything here is wrong at the time of this update.  I will be working on reverting the documentation to be correct, including the things that have improved since the side track.
+_Most information in this wiki is wrong_ at the time of this update.  I will be working on reverting the documentation to be correct, including the things that have improved since the side track.
 
 ---
 
