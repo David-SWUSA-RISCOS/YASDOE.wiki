@@ -5,6 +5,14 @@ h1. YASDOE HOME:
 
 "User Documentation:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/UsingYASDOE
 
+I apologize I apologize to anyone waiting to see YASDOE. I repeated a mistake I had made before, the mistake of attempting to move awayfrom ARM and RISC OS, this mistake has delayed things in the release of YASDOE. The Wiki needs a lot of rewriting to get back to the version as it was initialy to be released (an Amiga Like library based calling convention OS, that is preemptive multitasking, and has a RISC OS like API).
+
+I messed up, and my mess up has caused me to revamp a lot of code, and rewrite a lot of documentation, just to have to undo these changes once I realized my mistake. Though it does have the advantage that YASDOE is a lot better than it would have been, no more central kernel, everything a lot simpler instead. I am still trying to improve the use of region based clipping in a WIMP style Windowing System (takes some work), as the WIMP API, and programs that use it assume multiple rectangle clipping.
+
+Everything here is wrong at the time of this update.  I will be working on reverting the documentation to be correct, including the things that have improved since the side track.
+
+---
+
 YASDOE is an Operating System that is a partial clone of the 680x0 Macintosh System Software, as well as of the GS/OS on the 65816 based computers.  YASDOE is unique in that 65816 binaries can be run natively in the 680x0 version of YASDOE do to the inclusion of an emulation layer, there are some limits to this do to some HW that is not emulated.  On 65816 based computers YASDOE runs natively, and is able to support 680x0 software if the system has a 680x0 card (as were available for the Apple II series of computers), with an appropriate driver.
 
 All development is hosted on 690x0 and 65816 based computers.
