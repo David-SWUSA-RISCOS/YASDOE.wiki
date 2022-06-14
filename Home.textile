@@ -20,31 +20,22 @@ YASDOE is a Preemptive Multitasking, Highly Modular, ARM based Operating System 
 ---
 h2. Supported Computers:
 
-YASDOE is back to being an "ARM":../blob/main/docs/WhatIsARM.md targeting OS.  For best usage and simplicity the targets are those of the true ARM
+YASDOE is back to being an "ARM":../blob/main/docs/WhatIsARM.md targeting OS.  For best usage and simplicity the targets are those using "true ARM":../blob/main/docs/WhatIsARM.md and directly in the line of the original ARM Computers.  That is to say we are targetting Acorn Archimedes A-Series, Acorn RiscPC, Acorn A7000, and Raspberry Pi 1B/1A/Zero/ZeroW/1B+/1A+ computers, as well as decent clones thereof (those that correctly implement compatible HW, mostly clones of the Acorn era computers).  This includes some computers built around the Amber Core (usually in FPGA, implementing the Archimedes ARM Chipset (ARM, IOC, MEMC, VIDC)), and some others.   I am not including the IYONIX, as as far as I know these were never available for purchase in the USA.
+
+This means that the code base is mostly complete, partially thanks to the code that was ready a couple months ago, and partly do to the enhancements that are easy to integrate that have been made in the process of attempting to leave the "ARM":../blob/main/docs/WhatIsARM.md and RISC OS World (something I know will never work for me, I am an ARM and RISC OS user through and through).
 
 ---
 h2. Base Architecture  of YASDOE:
 
-YASDOE is quite different at the lowest levels than the OS's it clones.  With a MicroKernel that provides some resource tracking, preemptive multitasking, and other helpful low level functions at its core, this is a more maintainable OS than those it clones.  There is also a system of library support provided at the low level, that is in part used to implement the handlers used for the higher level API of the Operating Systems being cloned.
+YASDOE may look a bit strange from the view of RISC OS programmers at first.  This is do to the core Operating System being made of quickly callable libraries, somewhat modeled after GS/OS ToolSets, and somewhat modeled after Amiga OS libraries.  Though the familiar SWI calling method can be grafted on top of these libraries, as YASDOE still supports RISC OS Modules (including SWI chunks).  The API provided by these libraries is heavily modeled after that of RISC OS, to every call.  Do to closely modeling after RISC OS (with some extras to improve life), YASDOE is still missing some things that take a bit more time to make optimal (like an optimal Draw Module library) that are part of the RISC OS API.
 
-YASDOE is a preemptive multitasking, flat memory model, Microkernel based Operating System.  This may seem an odd way to clone the Operating Systems at hand, though it ends up making many things simpler.  There are occasionally issues in task management do to the differences between cooperative and preemptive multitasking, though these are all resolvable with sufficient thought given to each problem.
-
-It is intended to eventually expand the library support to include higher level function support, for new software and to provide some minimal support for some Amiga software.  Exporting the normal functions of the OS that are cloned from the two OS's being cloned make some things quite a bit simpler for software that uses the library system, such as issues related to handling A-Line Traps not being needed.
-
-The Window Manager, while appearing to applications to be the event polling system of the OS's being cloned, is actually a thread to itself, and provides its events to applications by using direct signal style callbacks into the handlers (which for applications from the OS's cloned means providing a separate handler to fake the poll replies).  This does mean that more advanced software may be written for YASDOE, that is able to respond to events even when the main program is too busy, though it also means that poorly written software originally written for Macintosh or GS/OS, may be more noticeable do to going zombie more noticeably.
-
-The cleanest version will be that on the 65816, do to the nature of the CPU and OS being cloned.  The GS/OS already has a fairly clean method of library calling (with libraries called ToolSets).  This will be the version that shall be ported to other platforms in the future, it is also the core of the 680x0 version.
+YASDOE is written about 94% in ARM Assembly, about 1% in C (trying to convert this to Assembly) and about 5% in BASIC V.
 
 ---
 h2. Reason for 680x0 support:
 
-Given that the 65816 is a better CPU when considering extremely long term computing, one may wonder why the 680x0 side of YASDOE exists at all.  The answers are very simple, the project started out as a 680x0 only project before I really understood the importance of extremely long term computing, the Macintosh System Software has a huge base of applications, games, and other software available for it, and there is a potential for a better 680x0 CPU to exist in the future (in terms of extreme long term operation).  That and I know the Macintosh and Amiga computers quite well, so nature being as it is we have the 680x0.
+Like the ARM, the 680x0 CPU series is one I enjoy coding for, and now that we have the Apollo 68080 CPU it continues to have a future.  As such the 680x0 emulation layer in YASDOE provides for a bit of fun.  This includes the enjoyment of using the API of an OS that was explicitly designed around a RISC CPU on a CISC CPU :) .
 
-As it stands the best 680x0 CPU for extreme long term computing is the M68000S Static core, which is better suited than others of the series, though less suited to our needs than the 65816.  Also cycle for cycle the 65816 is capable of outperforming the 68000 in any workload (often by more than twice over) given equal effort of optimizing the code in both cases.
-
-It should be noted that despite this being a project that started life on the 680x0, there is going to be a significant amount of focus on the 65816 version, with the 65816 version being the primary.
-
-It should also be noted that there are likely to be ports to other CPU's over time.  This may include the ARMv2, CDP1802, eZ80, and others, depending on how things evolve after the 65816 version is 100%.  It is unlikely that a port will ever exist for the 80x86 series, do to the complexities of the 80x86 series.
 
 ---
 h2. Footnotes:
