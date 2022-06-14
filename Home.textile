@@ -13,32 +13,14 @@ Everything here is wrong at the time of this update.  I will be working on rever
 
 ---
 
-YASDOE is an Operating System that is a partial clone of the 680x0 Macintosh System Software, as well as of the GS/OS on the 65816 based computers.  YASDOE is unique in that 65816 binaries can be run natively in the 680x0 version of YASDOE do to the inclusion of an emulation layer, there are some limits to this do to some HW that is not emulated.  On 65816 based computers YASDOE runs natively, and is able to support 680x0 software if the system has a 680x0 card (as were available for the Apple II series of computers), with an appropriate driver.
+YASDOE is an Operating System for ARM Based Computers, with some 68K and 65816 support, that implements an API that is modeled after that of RISC OS, though uses a library calling convention based on that of GS/OS in many ways, with some similarities to Amiga OS.
 
-All development is hosted on 690x0 and 65816 based computers.
+YASDOE is a Preemptive Multitasking, Highly Modular, ARM based Operating System that does not have a static component that could be called the kernel.  The closest thing to a kernel is the Library Manager, maybe the Call Manager (that handles non-library calls (like SWI's and signals), though even these are not really a kernel as it were.  Separate modules handle Memory Mapping (and allocation), Interrupt assignment, HW resource allocation, low level I/O, Clocks, etc (the things normally handled by a MicroKernel are spread across multiple modules).
 
 ---
 h2. Supported Computers:
 
-*UPDATE*: The ARM Version is back.  I like the real ARM ISA (ARMv2 through ARMv4 32-bit ARM ISA, subset of ARMv5 and ARMv6) too much not to continue that branch.  This time the ARM version is 100% ARM native code, it still includes the 680x0 emulation layer for running code for YASDOE 680x0, though the ARM version is written 100% native ARM code.  There will also be the addition of a 65816 Emulation Layer and a 6502 Emulation Layer.
-
-*UPDATE*: A successful boot on a 6502 computer with 256KB bank swiched RAM has been done.  This may help shape the future direction of YASDOE, potentially without the limits of only supporting 65816 and 68K.
-
-h3. The 68K version of YASDOE only runs on Amiga, Atari, and ARM based Computers.
-
-Because the Macintosh 680x0 Hardware is not very well documented, and modern clones of the Amiga and Atari 68K computers are easy to get a hold of and are very well documented in every detail of there Hardware, and very consistent.  As YASDOE has been developed primarily on an Atari TT computer this decision was fairly easy to make.  This choice was made while I was trying to find enough good documentation of at least the earlier Color Macintosh Computers (Macintosh II series, LC, Color Classic, and same time frame pre-System Software 7 machines), and realizing that this was not an easy target (especially once looking into the IOP as well as IWM/SWIM chips). 
-
-The reason for supporting Amiga HW is that new 68K Amiga systems are still available.  Specifically we have very low end Amigas (NATAMI, MINIMIG, etc) and extremely high end (Vampire Stand Alone based on the modern Apollo 68080 CPU).  As such the Amiga HW must be supported if we are going to have extremely high end systems to run 68K Macintosh programs on.
-
-There are also some decent high end Atari Falcon clones that are a bit more modern, hopefully with more to come.  There are also some decent modern STE clones out there, covering the low end.
-
-I would like to get YASDOE running on Macintosh 68K HW of course, though that may require a good deal of time.   I do intend on eventually at least getting YASDOE to run on the Macintosh Plus, Macintosh SE, Macintosh SE/30, Macintosh II, Macintosh IIci, Macintosh LC, and Macintosh LC II, though that is a lot of different HW to implement support for.  Why Apple decided to have such radical differences between HW in the Macintosh line of computers is a choice I will likely never fully understand.
-
-h3. The 65816 Version for the IIgs HW and more:
-
-The primary target for the 65816 version of YASDOE is obviously the Apple IIgs.  Do to the requirement of 640x200 or higher resolution graphics the IIgs is the only current HW target for the 65816 version of YASDOE, though there is also the integration into the 68K version of YASDOE by use of an emulator that emultates the CPU, enough of the VDC, and the ES5503 sound.  The VDC Emulation on the 68K version only supports the Super High Resolution modes of the IIgs (the LFB 640x200 and 320x200 modes), as well as a few higher resolution higher color modes that are unknown on the real IIgs except with VGA/SVGA video cards (and have never been supported by the GS/OS).
-
-On the IIgs with a video card that supports higher resolutions and depths, there is the bonus of being able to use higher resolutions in YASDOE while running GS/OS targeted programs that are well behaved, and use higher color depths.  To this end YASDOE will come with drivers for some of these cards, some of the drivers may be untested as there is only so much HW available.
+YASDOE is back to being an "ARM":../blob/main/docs/WhatIsARM.md targeting OS.  For best usage and simplicity the targets are those of the true ARM
 
 ---
 h2. Base Architecture  of YASDOE:
