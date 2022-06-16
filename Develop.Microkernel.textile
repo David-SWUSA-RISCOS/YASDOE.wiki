@@ -1,56 +1,60 @@
-h1. The OS Level Libraries:
+*No more MicroKernel*.  I managed to get a clean compile of a working system that breaks up the functionality of the microkernel into smaller modules, that are able to simultaneously host some of the normal OS  calls with the same code thus simplifying the system, and improving the system by simplifying it.  There is no longer any single component that you could point at and say that is the kernel.
 
-*No more MicroKernel*.  I managed to get a clean compile of a working system that breaks up the functionality of the microkernel into smaller libraries, that are able to simultaneously host some of the normal OS/ToolBox calls with the same code thus simplifying the system, and improving the system by simplifying it.
+Originally the core system was based on a MicroKernel in the true sense, now this has been simplified greatly to instead be a series of even more simple modules that provide functionality of the lowest level operations.  This page persists as it is already referenced by too many other pages to remove the page.  As such this page quickly goes over the modules that make up the low level functionality that would be expected from a MicroKernel.
 
-Originally the core system was based on a MicroKernel in the true sense, now this has been simplified greatly to instead be a series of even more simple libraries that provide functionality that does not fit in the normal ToolSets.  This page persists as it is already referenced by too many other pages to remove the page, so the page quickly covers the OS level libraries that are beyond the ToolSets.
+h1. The OS Level Modules:
 
-Again, these Libraries are only ones that provide functionality not provided by the OS ToolSets.
-
-The libraries that provide extended low level function, at an OS level include:
-* *Library Manager* : Library initialization and management.
-* *Task Core* Preemptive Multitasking, including call-out to helper when needed by high level API.
+The Modules that provide extended low level function, at an OS level include:
+* *MemoryManager* : Provides the Memory Management calls, including mapping, allocation management, Dynamic Areas, etc.
+* *ModuleManager* : Provides most of the function of OS_Module calls.
+* *TaskManager* Preemptive Multitasking, Task Queue management, and the functions of the traditional TaskManager.
 * *CallBack* : Call to task type signal callbacks.
-* *Window Manager* : The Core Window Manager, a task in a library that is the core of the Window Manager (and called by the Window Manager ToolBox routines).
+* *VectorManager* : Manages all Vectors of all types.
+* *SWIManager* : Manages SWI allocation and calling.
+* *ServiceManager* : Manages the Services, and related calling.
+* *Clock* : Manages clock interrupts.
 
 
 
 ---
-h2. Library Manager:
+h2. ModuleManager:
 
-The Library Manager is always Open and always has a library handle of $00, this is needed as the Library manager is required to access any other library.  The standard headers append an LM to the beginning of each function name in the Library Manager to prevent name conflicts in source code that uses both the Library Manager and the Tool Locator (as the two have very similar functionality).
-
-The functions of the Library Manager are (see the page on Libraries for more detail):
-* BootInit
-* Startup
-* Shutdown
-* Version
-* Reset
-* LoadLib
-* LoadOneLib
-* UnloadOneTool
-* GetFuncPtr
-* GetLibPtr
-* SetLibPtr
-* GetWAP
-* SetWAP
-
+The ModuleManger provides all the services of OS_Module as well as some new ones related to native YASDOE Libraries.
 
 
 ---
-h2. Task Core:
+h2. TaskManager:
 
-As we have Preemptive Multitasking, some component must provide the actual task switching code, and provide a means for managing tasks.  This component is the Task Core Library.
+The TaskManager deals with all levels of Multitasking in YASDOE, not just the desktop stuff.
 
 
 
 ---
 h2. CallBack:
 
-The CallBack library provides an easy way to implement inter task callbacks that can be used for things like passing events, some IPC, and other things.  This is primarily used by the Window Manager in implementing asynchronous events.
+CallBack is a means of providing signal style calling from a foreign task, such as calling into a task to deliver asynchronous events (a feature of the YASDOE Window Manager not in the older OS).
 
 
 
 ---
-h2. Window Manager:
+h2. VectorManager:
 
-As YASDOE provide for a Window Manager running in its own thread, and able to deliver events asyncronously to other tasks, this is too much different from the OS's cloned by YASDOE, so we have a new Window Manager.  This is the real Window Manager in YASDOE, the API's that clone the other WM's Call this Window Manager to perform there work.
+The VectorManager provides all the calls related to managing the OS vectors, CPU vectors,  etc.
+
+
+
+---
+h2. SWIManager:
+
+The SWIManager directly handles SWI Calls, dispatching to the handling modules.  Also SWI allocations are handled by the SWIManager (as called by the ModuleManager in most cases, also for OS_ClaimASWI and friends.).
+
+
+
+---
+h2. ServiceManager:
+
+All those services have to be handled somewhere at the lowest level, to make sure they get out where they go.  This is the job of the Service Manager, handling all the details of sending services to all that are interested in them.
+
+h2 Clock:
+
+A very simple bit, though also very important.  This is the handler of the various clock interrupts that are so important to so many things.
