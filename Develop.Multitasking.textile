@@ -58,3 +58,5 @@ There are also the consideration of things like callbacks setup by a task that m
 h2. Starting a New Task:
 
 To start a Task you just start any program, it is automatically a task.  If it produces screen output and is not ran in a TaskWindow and is not a WIMP TASK, a full screen window will be created to handle the output.  It is still recommended to register a task as a WIMP TASK and follow the normal rules for cooperative multitasking, as this is the only means of priority control in YASDOE.  Any task ran in a TaskWindow or without registering as a WIMP TASK will only get 5 time slices per second of 5 centaseconds each combined total for all such tasks.
+
+The reason for the limited time for all non-WIMP tasks is that most major programs are WIMP tasks, and WIMP TASKs should get the lions share.  That and it is good form to write WIMP TASKs.  We give non-WIMP tasks 20% if running already, this is way more than they should be allocated.
