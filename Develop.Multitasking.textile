@@ -14,7 +14,7 @@ Task scheduling is very simple in YASDOE, taking advantage of the nature of most
 There are 4 task queues:
 * *Active Queue* : Contains tasks currently active.
 * *Event Wait Queue* : Contains tasks waiting for an event.
-* *Time Wait Queue* : Contains tasks waiting to wake on a specific time (such as in a WIMP_PollIdle call), this queue is kept sorted by time left, with soonest at the head of the list.
+* *Time Wait Queue* : Contains tasks waiting to wake on a specific time (such as in a WIMP_PollIdle call), this queue is kept sorted by time remaining, with least time remaining at the head of the list.
 * *Back Wait Queue* : Contains tasks waiting for a background system task that is blocking to that task.
 
 A task may be moved to the Event Wait queue by calling WIMP_Poll or WIMP_PollIdle (either by SWI or by the library call interface).  In the case of WIMP_PollIdle said task is also moved to the Time Wait Queue.
