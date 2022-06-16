@@ -60,6 +60,10 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 ** Raster Graphics operations:
 ** Region based Clipping:
 
+* OS_Byte:
+
+* OS_Word:
+
 * VDU:
 ** Text Streams:
 ** Graphics:
