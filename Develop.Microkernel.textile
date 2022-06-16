@@ -1,3 +1,6 @@
+RETURN TO: "Programming Contents":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation
+
+
 *No more MicroKernel*.  I managed to get a clean compile of a working system that breaks up the functionality of the microkernel into smaller modules, that are able to simultaneously host some of the normal OS  calls with the same code thus simplifying the system, and improving the system by simplifying it.  There is no longer any single component that you could point at and say that is the kernel.
 
 Originally the core system was based on a MicroKernel in the true sense, now this has been simplified greatly to instead be a series of even more simple modules that provide functionality of the lowest level operations.  This page persists as it is already referenced by too many other pages to remove the page.  As such this page quickly goes over the modules that make up the low level functionality that would be expected from a MicroKernel.
