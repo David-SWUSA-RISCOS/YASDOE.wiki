@@ -27,6 +27,15 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 ** Library Call Handling:
 ** CLI Commands:
 
+* "Multitasking Model":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Multitasking#multitasking-overview
+* TaskManager:
+** Overview:
+** SWIs and Library Calls:
+** Getting Task Information:
+** Sending Quit Message:
+** The WIMP UI:
+** CLI Commands:
+
 * CLIHandler:
 ** Handling CLI commands:
 ** The SWI:
@@ -49,6 +58,19 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 ** YFS:
 ** Other FS Tricks:
 
+* The Desktop:
+** What it is:
+** Composed of Multiple Programs:
+** WM Overview:
+** IconBar Overview:
+** PinBoard Overview:
+** TaskManager Overview:
+** DisplayManager Overview:
+** Desktop Filers Overview:
+** Free Overview:
+** Drag and Drop Overview:
+** How it all fits together:
+
 * The Window Manager, core of all UIs on YASDOE:
 ** Basic Concepts:
 ** The Window Block:
@@ -60,8 +82,21 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 ** Window Manager Service Calls.
 ** Clipping (windows need not be rectangles):
 ** Messages, messages, and messages:
-** Drag And Drop is everywhere:
-** CLI Commands:
+** Star Commands:
+
+* DragAObject & DragASprite:
+** Overview:
+** How to start:
+** How to finish:
+** SWIs:
+** Star Commands:
+
+
+* IconBar:
+** Overview:
+** Window Management:
+** SWI Calls:
+** Star Commands:
 
 * The Desktop Filer:
 ** A desktop Shell:
