@@ -21,11 +21,11 @@ A task may be moved to the *Event Wait Queue* by calling *WIMP_Poll* or *WIMP_Po
 
 When a task makes a blocking system call that may take some time it may end up in the *Back Wait Queue* while the call spawns a task of its own to handle the call asynchronously to other tasks.  In some cases part of the time in the Back Wait Queue may be to a call having to complete from other tasks before handling the request of the most recent caller (so there can be multiple levels of blocking).
 
-A task is moved from the Back Wait Queue to the Active Queue when it is no longer blocked.
+A task is moved from the *Back Wait Queue* to the *Active Queue* when it is no longer blocked.
 
-A task is moved from the Event Wait Queue to the Active Queue when it has an event to process.
+A task is moved from the *Event Wait Queue* to the *Active Queue* when it has an event to process.
 
-A task is moved from the Time Wait Queue to the Active Queue when its time to go active has passed (or is present).
+A task is moved from the *Time Wait Queue* to the *Active Queue* when its time to go active has passed (or is present).
 
 
 
