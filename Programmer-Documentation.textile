@@ -8,10 +8,12 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 ** "FS Support:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.CoreDOS#filesystem-support
 ** "Extending CoreDOS:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.CoreDOS#extending-coredos
 * "Core Libraries":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel
-** "Library Manger:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#library-manager
-** "Task Core:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#task-core
+** "ModuleManger:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#modulemanager
+** "Task Manager:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#taskmanager
 ** "Callbacks:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#callback
-** "Core Window Manager:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#window-manager
+** "VectorManager:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#vectormanager
+** "SWIManager:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#swimanager
+** "ServiceManager:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#servicemanager
 * ToolManager (Core of the API):
 ** About the Toolbox:
 ** Using Tools:
