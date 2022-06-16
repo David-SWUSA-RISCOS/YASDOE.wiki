@@ -10,7 +10,7 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 
 * "Core Modules":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#the-os-level-modules
 ** "ModuleManger:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#modulemanager
-** "Task Manager:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#taskmanager
+** "TaskManager:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#taskmanager
 ** "Callbacks:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#callback
 ** "VectorManager:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#vectormanager
 ** "SWIManager:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#swimanager
@@ -27,10 +27,21 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 ** Library Call Handling:
 ** CLI Commands:
 
+* CLIHandler:
+** Handling CLI commands:
+** The SWI:
+
 * "FastGraph Quickly Drawing with Dynamic Clipping:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.FastGraph
 ** Basic Drawing Operations:
 ** Raster Graphics operations:
 ** Region based Clipping:
+
+* VDU:
+** Text Streams:
+** Graphics:
+** Simple Clipping:
+** Printing:
+
 
 * Filesystems:
 ** How Filesystems are Implemented:
