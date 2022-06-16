@@ -16,43 +16,53 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 ** "SWIManager:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#swimanager
 ** "ServiceManager:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.Microkernel#servicemanager
 
-* ToolManager (Core of the API):
-** About the Toolbox:
-** Using Tools:
-** Writing Tools:
-** Patching Tools:
-* Resource Manager:
-** About Resources:
-** Resource Forks:
-** Using Resources:
-** Much More:
+* ModuleManager:
+** About Modules:
+** Library calls:
+** Call Module by SWI:
+** Writing Modules:
+** Service Handlers.
+** SWI Handlers:
+** Applications in Modules:
+** Library Call Handling:
+** CLI Commands:
+
 * "FastGraph Quickly Drawing with Dynamic Clipping:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.FastGraph
 ** Basic Drawing Operations:
 ** Raster Graphics operations:
 ** Region based Clipping:
+
 * Filesystems:
 ** How Filesystems are Implemented:
 ** Image Filing Systems:
 ** YFS:
 ** Other FS Tricks:
+
 * The Window Manager, core of all UIs on YASDOE:
 ** Basic Concepts:
-** Using Windowing Resources:
-** ICON, ICN#, CICN, etc, Graphical Icon Images.
+** The Window Block:
+** Window Templates:
+** The Menu Block:
 ** Working With Windows.
+** On the IconBar:
 ** Handling Events, more ways than one.
 ** Window Manager Service Calls.
 ** Clipping (windows need not be rectangles):
 ** Messages, messages, and messages:
 ** Drag And Drop is everywhere:
+** CLI Commands:
+
 * The Desktop Filer:
 ** A desktop Shell:
 ** Filer services:
 ** Filer Messages:
 ** The Filer and Drag and Drop.
+** CLI Commands:
+
 * Sound System, very versatile, very easy to work with:
 ** Sound Basics:
 ** The Sound Buffers and Mixing:
 ** Setting a rate:
 ** About getting Sound input, more buffers:
+
 * **TODO**, Finish index, link in documents for each section:
