@@ -40,6 +40,7 @@ Some system calls are able to start a background task to perform there operation
 
 In the case of the *Active Queue* being empty the TaskManager will run the task with TaskHandle 0, which is never in a queue and is the Idle task.
 
+A preemptive task switch still has all the overhead of a cooperative task switch.  As such there is a star command to set longer timeslices than the normal one centasecond, to improve performance.  The star command *TaskTimeSlice* followed by a single hexadecimal digit is used to configure the number of centaseconds per time slice, from 1 through 15, a value of 0 degrades to purely cooperative multitasking (except for task windows which are always 5 centasecond time slice no matter what this setting is).
 
 
 ---
@@ -48,3 +49,12 @@ h2. Multiple CPU Cores:
 NOT TESTED AT THIS TIME (had been tested in the past, do not currently have multi Core system to test on).
 
 The only two differences needed with multiple CPU usage are that each task is allocated to the core that has spent the most time in the Idle queue over the last 150 centaseconds.  The other difference is that each CPU will have a different task mapped in at address 0x8000. This gives a level of balance when multiple tasks are running with a lot of active time, and can speed up some workloads.
+
+There are also the consideration of things like callbacks setup by a task that must be catered for with multiple tasks running at the same time on separate CPU's, something that is not as much an issue in cooperative multitasking on one CPU.
+
+
+
+---
+h2. Starting a New Task:
+
+To start a Task you just start any program, it is automatically a task.  If it produces screen output and is not ran in a TaskWindow and is not a WIMP TASK, a full screen window will be created to handle the output.  It is still recommended to register a task as a WIMP TASK and follow the normal rules for cooperative multitasking, as this is the only means of priority control in YASDOE.  Any task ran in a TaskWindow or without registering as a WIMP TASK will only get 5 time slices per second of 5 centaseconds each.
