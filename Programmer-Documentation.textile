@@ -39,6 +39,22 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 ** Handling CLI commands:
 ** The SWI:
 
+* Hardware Support:
+
+* DeviceFS:
+
+* Portable
+** PowerManagement:
+** SpeedManagement:
+** Sensors:
+
+* USB (aarg):
+** The Model:
+** Host Controller:
+** Devices:
+** Endpoints:
+** DeviceFS Access:
+
 * "FastGraph Quickly Drawing with Dynamic Clipping:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Develop.FastGraph
 ** Basic Drawing Operations:
 ** Raster Graphics operations:
@@ -79,7 +95,7 @@ The API and ABI of YASDOE is intended to be easy to program for and with.  The c
 ** On the IconBar:
 ** Handling Events, more ways than one.
 ** Window Manager Service Calls.
-** Clipping (windows need not be rectangles):
+** Clipping:
 ** Messages, messages, and messages:
 ** Star Commands:
 
