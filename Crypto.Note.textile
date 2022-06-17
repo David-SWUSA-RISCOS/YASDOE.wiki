@@ -1,0 +1,36 @@
+I can not talk about my own play in Cryptography do to living in the United States and there being a chance that this will be read in other countries, because the United States has some messed up laws about export of Cryptographic algorithms (if it is developed in the United States it must be explicitly approved for export).
+
+I will however speak about what I feel makes for good encryption.
+
+h1. Good Encryption:
+
+Good encryption should meet a few simple rules:
+* The Algorithm(s) should be simple enough for any Computer User that codes at all to memorize.
+* The encrypted data should 100% indistinguishable from true random data.
+* There should be nothing about the encrypted data that can give away the plaintext (what we call non-encrypted data) in any way.
+* There should not be any way to reverse the plaintext from the encrypted data.
+* The byte order of the encrypted data should not match that of the plaintext.
+* There should not be any way to derive the byte order without knowing the key.
+* In its plaintext form the data encrypted should have some form of message validation.
+
+
+While these may seem a bit obvious on the surface, there unfortunately are not any widely published encryption algorithms that meet all these requirements.  Some come close, though none meet all these points 100%.  Unfortunately the public key private key algorithms are the worse about meeting these requirements.
+
+I have been developing my own encryption algorithms, and working with some good cryptographers to validate them.  I intend to continue to refine my personal understanding of this area of study until I am able to produce at least 4 different cryptographic algorithms that meet all of these requirements.  As cryptography is very important in our world of information, if for no reason other than to have some privacy, I am very hopeful that one day I will be able to share what I come up with (once I manage to meet all the requirements without exception).
+
+
+---
+h2. Then we may need Steganography:
+
+There may be a future where forces attempt to prevent the use of cryptography, in which case we will have to hide our encrypted data (cryptotext) in a way to prevent detection.  This is the art of steganography, and one that should be studied.
+
+The ideals for steganography are:
+* The embedded message must not be detectable by any means to anyone that does not know it is there.
+* Whatever the message is hidden in must be able to be easily and widely distributed.
+* For those that know of the message, the message must accurately contain the cryptotext being delivered.
+
+Fairly simple rules.  Though care must be taken in the choices made.
+
+If you embed it in a noisy lossless digital photograph or other picture file, there must not be any way to detect the data.  This means that the added noise of the message must be believable to someone that can analyze the picture file, the original must no longer exist anywhere on earth (as a comparison would show the differences), etc.
+
+Similar issues for encoding in any media, digital or otherwise.  Care has to be taken to prevent the ability of the cryptotext to be detectable as existing at all in good steganography.  It is possible to use the plaintext, though this does not provide the same usefulness as using a strongly encrypted cryptotext of the data being transmitted.  Using cryptotext has the advantage also of already looking like random noise, and thus being reasonable to embed in something that has a level of true random nature.
