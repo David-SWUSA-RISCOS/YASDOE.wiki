@@ -67,3 +67,14 @@ Many government agencies are already trying to argue that they should be able to
 As an example, even though it is on a computer that is never connected to the internet or any network, I am writing a couple of novels (not all my work is incoherent like this) that I do not yet have proof of copyright for.  So just in case someone else looks at that computer I keep them encrypted using known unbreakable strong encryption, and then they are stored in a manner that takes advantage of strong steganography.  I do this so that I can maintain my Intellectual Property that may have future economic value to me.
 
 There is also the thought, if you are in a courtship (dating) do you really want some stranger reading your correspondence, or listening in on your phone calls with each other?  Or if you are corresponding with your physician about a health problem, do you want to forfeit your privacy (do you know the reason for HIPPA)?  If we allow the any person, organization, government, or other group to have the ability to break our encrypted information we would be saying good bye to protecting our IP, good by to our health care privacy, good bye to our courtship privacy, etc.
+
+---
+h2. A Very Bad Sign:
+
+Today I learned that there is a bill in the United States congress that intends to restrict the use of strong encryption.  This bill attempts to outlaw any encryption for which law enforcement can not break without knowing the password or other key.  This would be a very bad sign.
+
+This is hand in hand with an international group working towards a similar goal.
+
+Both of these claim to be trying to prevent using the internet for criminal activity.  This can NOT work ever.  The issue is that if they do this they are effectively removing the ability for us to maintain needed privacy, and asking us to forfeit our money in total unless it is in physical cash form.
+
+These measures can not be allowed to move forward, they are a hazard to our welfare on a global scale.  Those involved may not realize the repercussions of what they are proposing, this is not an excuse.  We must fight for our right to privacy.
