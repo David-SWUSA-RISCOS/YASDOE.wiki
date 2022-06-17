@@ -71,7 +71,7 @@ There is also the thought, if you are in a courtship (dating) do you really want
 ---
 h2. A Very Bad Sign:
 
-Today I learned that there is a bill in the United States congress that intends to restrict the use of strong encryption.  This bill attempts to outlaw any encryption for which law enforcement can not break without knowing the password or other key.  This would be a very bad sign.
+Today (June 17th, 2022ad)I learned that there is a bill in the United States congress that intends to restrict the use of strong encryption.  This bill attempts to outlaw any encryption for which law enforcement can not break without knowing the password or other key.  This would be a very bad sign.
 
 This is hand in hand with an international group working towards a similar goal.
 
