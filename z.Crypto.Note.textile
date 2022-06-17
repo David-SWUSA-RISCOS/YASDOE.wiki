@@ -79,4 +79,19 @@ Both of these claim to be trying to prevent using the internet for criminal acti
 
 These measures can not be allowed to move forward, they are a hazard to our welfare on a global scale.  Those involved may not realize the repercussions of what they are proposing, this is not an excuse.  We must fight for our right to privacy.
 
+*This single paragraph lost its meaning* , this is my last posting to the internet before disconnecting for the forseable future.
 If either of these gain any momentum I will be off the internet until either they both fail, or for as long as either is in effect if either succeeds.  If either succeeds I will find ways to distribute the information about good cryptography and steganography as widely as possible without using any form of digital communications (no cellular phone, no internet, no BBS, nothing that is effected by there killing acts/bills).
+
+
+---
+h2. The Day we Lost the Internet:
+
+The Internet, a free and open collaboration between many networks and there users for the better of all humanity, is today gone.  Well actually for about a week now.
+
+I had found out about a law being pushed that would cripple our right to open unobstructed communication over the internet.  In researching this act I found that part of it is in effect, pushed in the back end of another bill, and it means open communication over the internet is a thing of the past, as such the intent of the internet is lost forever more.
+
+They are banning strong encryption, unless it has a backdoor for the government to access, and making it lawful for the government to criminally charge any persons and/or organizations/companies that refuse to allow them unrestricted access to otherwise encrypted data that is either sent or available over the internet.
+
+Because of how widely used our network of networks has become we need encryption to ensure our privacy.  We are no longer in the days that only academics and researchers were on the internet, today it is a different world that requires a different outlook, and requires strong encryption that NO ONE can crack.  When I finish typing this, the CAT-5 is being pulled from my computers, never to be plugged in again, as the law is non-reversable.
+
+Good bye internet, good bye first amendment of the US constitution, good bye nation I love.
