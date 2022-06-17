@@ -31,7 +31,7 @@ The ideals for steganography are:
 
 Fairly simple rules.  Though care must be taken in the choices made.
 
-If you embed it in a noisy lossless digital photograph or other picture file, there must not be any way to detect the data.  This means that the added noise of the message must be believable to someone that can analyze the picture file, the original must no longer exist anywhere on earth (as a comparison would show the differences), etc.
+For Example: If you embed it in a noisy lossless digital photograph or other picture file, there must not be any way to detect the data.  This means that the added noise of the message must be believable to someone that can analyze the picture file, the original must no longer exist anywhere on earth (as a comparison would show the differences), etc.
 
 Similar issues for encoding in any media, digital or otherwise.  Care has to be taken to prevent the ability of the cryptotext to be detectable as existing at all in good steganography.  It is possible to use the plaintext, though this does not provide the same usefulness as using a strongly encrypted cryptotext of the data being transmitted.  Using cryptotext has the advantage also of already looking like random noise, and thus being reasonable to embed in something that has a level of true random nature.
 
