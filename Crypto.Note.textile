@@ -35,6 +35,18 @@ If you embed it in a noisy lossless digital photograph or other picture file, th
 
 Similar issues for encoding in any media, digital or otherwise.  Care has to be taken to prevent the ability of the cryptotext to be detectable as existing at all in good steganography.  It is possible to use the plaintext, though this does not provide the same usefulness as using a strongly encrypted cryptotext of the data being transmitted.  Using cryptotext has the advantage also of already looking like random noise, and thus being reasonable to embed in something that has a level of true random nature.
 
+Things need not be encoded with widely used means of stegonography, the only thing that matters is that both the message creator and the intended recipient both know how it is encoded.
+
+In a picture, it could be the low value bit method, or it could be the absolute positions of certain depicted objects in the image, or there relative positions, or the relative angles between objects, the differences of relative angles, etc, etc.  There are many possible ways to hide information, be creative.
+
+In a sound file the difference in pitch could be used, or the low bits of amplitude in white noise, or the exact timing of a particular reoccurring sound or instrument used.  It could even be a combination of multiple of the above.  Again there are many possibilities be creative.
+
+In an animation or movie it could be any of the methods that apply to still pictures, and if the animation / movie has sound it could also be any of the methods that apply to sound.  Then it could also be the rate of change in movement, or the rate of change of acceleration of a movement through multiple frames, or the angle of movement, or the difference in angle of movement, or the difference between the angle of change of multiple objects, or the difference of the rate of change of the rate of change between multiple objects, or any combination of these bits of data.
+
+If using multiple methods for the data, the method of recombining the data once extracted may help in how it is obscured.
+
+Be creative, figure out better ways to keep your cryptotext from being able to be discovered.
+
 
 ---
 h2. Why Here?
