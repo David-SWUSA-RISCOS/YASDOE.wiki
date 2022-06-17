@@ -19,6 +19,8 @@ While these may seem a bit obvious on the surface, there unfortunately are not a
 
 I have been developing my own encryption algorithms, and working with some good cryptographers to validate them.  I intend to continue to refine my personal understanding of this area of study until I am able to produce at least 4 different cryptographic algorithms that meet all of these requirements.  As cryptography is very important in our world of information, if for no reason other than to have some privacy, I am very hopeful that one day I will be able to share what I come up with (once I manage to meet all the requirements without exception).
 
+It is also a huge hope that others that have an understanding of cryptography will be creating more algorithms that meet these rules.  The more that is around and shared as much as possible, the more that we can argue against restrictions on cryptography.
+
 
 ---
 h2. Then we may need Steganography:
