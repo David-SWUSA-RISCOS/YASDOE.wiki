@@ -40,7 +40,7 @@ Like the ARM, the 680x0 CPU series is one I enjoy coding for, and now that we ha
 ---
 h2. TIME ROLLOVER:
 
-As we are using the same time format as RISC OS for most things we do have a roll over issue.  In the year 2248 the 5-byte standard time will roll over, this is in the reasonably near future and as such is a concern.  Thankfully the YASDOE API transparently passes out a 7 byte time, for new applications to use (older applications will still wrap), and giving us enough time to work with, rolling over in the year 22835574.  This should be enough time that it should not pose a huge concern, and applications can be written to use full 8-byte values, and the system in the future extended to support this, and giving more time than humans should exist.
+As we are using the same time format as RISC OS for most things we do have a roll over issue.  In the year 2248 the 5-byte standard time will roll over, this is in the reasonably near future and as such is a concern.  Thankfully the YASDOE API transparently passes out a 7 byte time, for new applications to use (older applications will still only know about the low 5 bytes, and thus wrap), and giving us enough time to work with, rolling over in the year 22835574.  This should be enough time that it should not pose a huge concern, and applications can be written to use full 8-byte values, and the system in the future extended to support this, and giving more time than humans should exist.
 
 So it is that yet another OS was short sighted about the possibility of being used for a significant period of time.  At least RISC OS was not as short sighted as the Unix and its clones were.
 
