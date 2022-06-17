@@ -41,4 +41,4 @@ h2. Why Here?
 
 The reason for putting this note in a Wiki about YASDOE is that any Operating System development should also include thought of what will run on that Operating System.  In the modern world to maintain privacy any personal computer should have good means of encrypting data for transition in some way, and thus this must be thought about as something that will run on an OS being developed by any person or group.
 
-That said encryption should have very little effect on the OS itself, as this is a higher level application than an OS.
+That said encryption should have very little effect on the OS itself, as this is a higher level application than an OS.  Indeed the any applications related to cryptography should be easily removed without have any effect on the operation of the system, in case of some force attempting to eliminate the use of cryptography.
