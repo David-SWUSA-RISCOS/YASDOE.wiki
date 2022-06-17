@@ -11,6 +11,7 @@ Good encryption should meet a few simple rules:
 * There should not be any way to reverse the plaintext from the encrypted data.
 * The byte order of the encrypted data should not match that of the plaintext.
 * There should not be any way to derive the byte order without knowing the key.
+* There should be no information about the key in the cryptotext.
 * In its plaintext form the data encrypted should have some form of message validation.
 
 
