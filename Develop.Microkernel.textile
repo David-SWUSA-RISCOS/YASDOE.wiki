@@ -26,15 +26,15 @@ h2. LibManager:
 The library provides manages getting libraries usable as well as accessing libraries.  This is a component of the OS that could in some ways be viewed as among the lowest level, as it starts all but one of the other libraries (the exception being the ListManager, as the Library Manager uses it so it has to be in a usable state without the services of the library manager).
 
 ---
-h2. TaskManager:
-
-The TaskManager deals with all levels of Multitasking in YASDOE.
-
-
----
 h2. ListManager:
 
 Many parts of the OS rely on lists, a consistent way of managing lists is provided by the ListManager.
+
+
+---
+h2. TaskManager:
+
+The TaskManager deals with all levels of Multitasking in YASDOE.
 
 
 ---
