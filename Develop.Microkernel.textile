@@ -5,15 +5,16 @@ RETURN TO: "Programming Contents":https://github.com/David-SWUSA-RISCOS/YASDOE/w
 
 Originally the core system was based on a MicroKernel in the true sense, now this has been simplified greatly to instead be a series of even more simple modules that provide functionality of the lowest level operations.  This page persists as it is already referenced by too many other pages to remove the page.  As such this page quickly goes over the modules that make up the low level functionality that would be expected from a MicroKernel.
 
+*BACK TO ORIGINAL* : The API has been reverted to that of the originally planned release, so the divisions of this page are to change.
+
 h1. The OS Level Modules:
 
 The Modules that provide extended low level function, at an OS level include:
 * *MemoryManager* : Provides the Memory Management calls, including mapping, allocation management, Dynamic Areas, etc.
-* *ModuleManager* : Provides most of the function of OS_Module calls.
-* *TaskManager* Preemptive Multitasking, Task Queue management, and the functions of the traditional TaskManager.
+* *LibManager* : This core OS library provides support for all other libraries.
+* *TaskManager* Preemptive Multitasking, Task Queue management, and such things.
 * *CallBack* : Call to task type signal callbacks.
 * *VectorManager* : Manages all Vectors of all types.
-* *SWIManager* : Manages SWI allocation and calling.
 * *ServiceManager* : Manages the Services, and related calling.
 * *Clock* : Manages clock interrupts.
 
