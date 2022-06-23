@@ -1,7 +1,6 @@
 h1. FastGraph:
 
-FastGraph is the YASDOE vector graphics library, and clipping support.  In essence FastGraph implements the functionality of OS_Plot calls, as well as clipping including some extensions to clipping support.
-
+FastGraph is the YASDOE vector graphics library, and clipping support.  In many ways it is the equal to the RISC OS OS_Plot, AmigaOS Graphics.library, and the GS/OS graphics library (name omitted for reason) in functionality.
 
 
 ---
@@ -22,6 +21,10 @@ h2. Blitting:
 ---
 h2. Regions and Clipping:
 
+
+
+---
+h2. Text and Font Support:
 
 
 
