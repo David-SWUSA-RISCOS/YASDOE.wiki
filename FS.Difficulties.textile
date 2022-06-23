@@ -10,4 +10,6 @@ h1. SOLUTION FOUND:
 
 A very simple solution is to use slightly updated versions of existing filesystems.  The two primary filesystems are a version of ADFS with the name field extended to 31 characters, though otherwise like classic 10 char name ADFS, and Amiga FFS with a special file in each directory that contains the filetypes in a hash indexed table (using the same hash algorithm as is used for file entries on Amiga FFS).
 
-The Amiga FFS with extension is the preferred filesystem for what should be obvious reasons.
+The Amiga FFS with extension is the preferred filesystem for what should be obvious reasons.  The features of FFS make it a bit more robust than ADFS in most use cases.  Also file lookup time is greatly reduced by the structure of FFS.
+
+Both of these filesystems are designed in such a way as to greatly limit file fragmentation, which was a big part of the decision.
