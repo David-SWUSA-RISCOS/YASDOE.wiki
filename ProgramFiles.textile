@@ -1,18 +1,18 @@
 "Back to Programming Documentation Index":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation
 
-h1. Program Executable File Formats:
+Well we are at it again as it were.  The formats of YASDOE executables and libraries are an important factor, and one that has wavered a bit over time.  To get us back on track, and use a consistent code base (freezing which parts are to be released) we are sticking to using formats based on the Amiga HUNK format, with the additions of sections for Big Endian Data ARM CODE and normal Little Endian data ARM CODE (and little endian 65816 code).
+
+This choice is to make everything consistent, and easily support the required CPU's.  It also means that when PowerPC support is potentially added in a future there is already an executable format that has defined support for PowerPC code.
+
+h1. Hunk BASICS:
 
 
 
 ---
-h2. AIF Header:
+h2. Code Formats:
 
 
 
 ---
-h2. UTIL Type Programs:
+h2. NOTES:
 
-
-
----
-h2. The format of modules:
