@@ -5,60 +5,44 @@ RETURN TO: "Programming Contents":https://github.com/David-SWUSA-RISCOS/YASDOE/w
 
 Originally the core system was based on a MicroKernel in the true sense, now this has been simplified greatly to instead be a series of even more simple modules that provide functionality of the lowest level operations.  This page persists as it is already referenced by too many other pages to remove the page.  As such this page quickly goes over the modules that make up the low level functionality that would be expected from a MicroKernel.
 
-*BACK TO ORIGINAL* : The API has been reverted to that of the originally planned release, so the divisions of this page are to change.
+*BACK TO ORIGINAL* : The API has been reverted to that of the originally planned release, so the divisions of this page are to change.  No more worrying about secondary API's having a low level influence.
 
 h1. The OS Level Modules:
 
 The Modules that provide extended low level function, at an OS level include:
 * *MemoryManager* : Provides the Memory Management calls, including mapping, allocation management, Dynamic Areas, etc.
 * *LibManager* : This core OS library provides support for all other libraries.
+* *ListManager*
 * *TaskManager* Preemptive Multitasking, Task Queue management, and such things.
 * *CallBack* : Call to task type signal callbacks.
 * *VectorManager* : Manages all Vectors of all types.
-* *ServiceManager* : Manages the Services, and related calling.
 * *Clock* : Manages clock interrupts.
 
 
 
 ---
-h2. ModuleManager:
+h2. LibManager:
 
-The ModuleManger provides all the services of OS_Module as well as some new ones related to native YASDOE Libraries.
-
+The library provides manages getting libraries usable as well as accessing libraries.  This is a component of the OS that could in some ways be viewed as among the lowest level, as it starts all but one of the other libraries (the exception being the ListManager, as the Library Manager uses it so it has to be in a usable state without the services of the library manager).
 
 ---
 h2. TaskManager:
 
-The TaskManager deals with all levels of Multitasking in YASDOE, not just the desktop stuff.
+The TaskManager deals with all levels of Multitasking in YASDOE.
 
+
+---
+h2. ListManager:
+
+Many parts of the OS rely on lists, a consistent way of managing lists is provided by the ListManager.
 
 
 ---
 h2. CallBack:
 
-CallBack is a means of providing signal style calling from a foreign task, such as calling into a task to deliver asynchronous events (a feature of the YASDOE Window Manager not in the older OS).
-
-
+CallBack Library provides support for easing implementing of callback type work, such as events passed as part of the WM thread to applications, and similar.
 
 ---
 h2. VectorManager:
 
 The VectorManager provides all the calls related to managing the OS vectors, CPU vectors,  etc.
-
-
-
----
-h2. SWIManager:
-
-The SWIManager directly handles SWI Calls, dispatching to the handling modules.  Also SWI allocations are handled by the SWIManager (as called by the ModuleManager in most cases, also for OS_ClaimASWI and friends.).
-
-
-
----
-h2. ServiceManager:
-
-All those services have to be handled somewhere at the lowest level, to make sure they get out where they go.  This is the job of the Service Manager, handling all the details of sending services to all that are interested in them.
-
-h2 Clock:
-
-A very simple bit, though also very important.  This is the handler of the various clock interrupts that are so important to so many things.
