@@ -1,6 +1,6 @@
 h1. CoreDOS:
 
-Core DOS is the component of YASDOE that provides for device access, and filesystem support.  In this case the DOS part can be looked at *as* meaning Device Operating System.
+Core DOS is the component of YASDOE that provides for device access, and filesystem support.  In this case the DOS part can be looked at as meaning Device Operating System.
 
 
 
