@@ -13,3 +13,7 @@ A very simple solution is to use slightly updated versions of existing filesyste
 The Amiga FFS with extension is the preferred filesystem for what should be obvious reasons.  The features of FFS make it a bit more robust than ADFS in most use cases.  Also file lookup time is greatly reduced by the structure of FFS.
 
 Both of these filesystems are designed in such a way as to greatly limit file fragmentation, which was a big part of the decision.
+
+As a third option for the truly adventurous there is a simplified filesystem that is roughly modeled after the CBM DOS 10.0 filesystem (that of the Commodore 1581 Floppy Disk Drive), extended to use on larger mass storage devices, and using LBA addressing instead of CHS.  This is just so there is a super simple filesystem that is not all that useful.  Subdirectories are supported, more details will be in the description of the SuperDOSFS as I have chosen to call it (Super as in beyond, DOS as it is derived from CBM DOS, FS as it is a file system).
+
+For a strange side of things there is also a unique filesystem included.  This is a filesystem that was developed for use with YASDOE originally, though has a few disadvantages over FFS or ADFS (mostly that it is not readable by any other OS yet).  So the final version of YFS is included in the OS, though it is recommended not to use this FS.
