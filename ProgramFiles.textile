@@ -4,7 +4,7 @@ Well we are at it again as it were.  The formats of YASDOE executables and libra
 
 This choice is to make everything consistent, and easily support the required CPU's.  It also means that when PowerPC support is potentially added in a future there is already an executable format that has defined support for PowerPC code.
 
-h2. Hunk BASICS:
+h2. Hunk Basics:
 
 
 
