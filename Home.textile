@@ -5,22 +5,22 @@ h1. YASDOE HOME:
 
 "User Documentation:":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/UsingYASDOE
 
-*I apologize*: I apologize to anyone waiting to see YASDOE. I repeated a mistake I had made before, the mistake of attempting to move awayfrom ARM and RISC OS, this mistake has delayed things in the release of YASDOE. The Wiki needs a lot of rewriting to get back to the version as it was initialy to be released (an Amiga Like library based calling convention OS, that is preemptive multitasking, and has a RISC OS like API).
+*I apologize*: I apologize to anyone waiting to see YASDOE. I repeated a mistake I had made before, the mistake of attempting to move away from ARM, this mistake has delayed things in the release of YASDOE. The Wiki needs a lot of rewriting to get back to the version as it was initially to be released (an Amiga Like library based calling convention OS, that is preemptive multitasking, and has a RISC OS + AmigaOS + GS/OS like API).
 
 I messed up, and my mess up has caused me to revamp a lot of code, and rewrite a lot of documentation, just to have to undo these changes once I realized my mistake. Though it does have the advantage that YASDOE is a lot better than it would have been, no more central kernel, everything a lot simpler instead. I am still trying to improve the use of region based clipping in a WIMP style Windowing System (takes some work), as the WIMP API, and programs that use it assume multiple rectangle clipping.
 
-_Most information in this wiki is wrong_ at the time of this update.  I will be working on reverting the documentation to be correct, including the things that have improved since the side track.
+_Most information in this wiki is wrong_ at the time of this update.  I will be working on reverting the documentation to be correct, including the things that have improved since the side track.  Slowly things will be corrected, then the missing documentation will be added then I will be able to release the source code.  I never realized how much new documentation was needed to be complete enough for others until I began writing the documentation, it is a lot more involved than just releasing an application or library for an existing Operating System.
 
 ---
 
-YASDOE is an Operating System for ARM Based Computers, with some 68K and 65816 support, that implements an API that is modeled after that of RISC OS, though uses a library calling convention based on that of GS/OS in many ways, with some similarities to Amiga OS.
+YASDOE is an Operating System for ARM Based Computers, 68K Computers, and and one 65816 computer, that implements an API that is modeled after those of RISC OS, AmigaOS, and GS/OS, and uses a library calling convention based on that of GS/OS in many ways, with some similarities to Amiga OS.
 
 YASDOE is a Preemptive Multitasking, Highly Modular, ARM based Operating System that does not have a static component that could be called the kernel.  The closest thing to a kernel is the Library Manager, maybe the Call Manager (that handles non-library calls (like SWI's and signals), though even these are not really a kernel as it were.  Separate modules handle Memory Mapping (and allocation), Interrupt assignment, HW resource allocation, low level I/O, Clocks, etc (the things normally handled by a MicroKernel are spread across multiple modules).
 
 ---
 h2. Supported Computers:
 
-YASDOE is back to being an "ARM":../blob/main/docs/WhatIsARM.md targeting OS.  For best usage and simplicity the targets are those using "true ARM":../blob/main/docs/WhatIsARM.md and directly in the line of the original ARM Computers.  That is to say we are targetting Acorn Archimedes A-Series, Acorn RiscPC, Acorn A7000, and Raspberry Pi 1B/1A/Zero/ZeroW/1B+/1A+ computers, as well as decent clones thereof (those that correctly implement compatible HW, mostly clones of the Acorn era computers).  This includes some computers built around the Amber Core (usually in FPGA, implementing the Archimedes ARM Chipset (ARM, IOC, MEMC, VIDC)), and some others.   I am not including the IYONIX, as as far as I know these were never available for purchase in the USA.
+YASDOE is back to being an "ARM":../blob/main/docs/WhatIsARM.md targeting OS, while still having targets for the 68K series.  For best usage and simplicity the ARM targets are those using "true ARM":../blob/main/docs/WhatIsARM.md and directly in the line of the original ARM Computers.  The 68K targets are Amiga and Atari 68K computers, this to the documentation being very complete on these computers.
 
 This means that the code base is mostly complete, partially thanks to the code that was ready a couple months ago, and partly do to the enhancements that are easy to integrate that have been made in the process of attempting to leave the "ARM":../blob/main/docs/WhatIsARM.md and RISC OS World (something I know will never work for me, I am an ARM and RISC OS user through and through).
 
@@ -29,13 +29,16 @@ h2. Base Architecture  of YASDOE:
 
 YASDOE may look a bit strange from the view of RISC OS programmers at first.  This is do to the core Operating System being made of quickly callable libraries, somewhat modeled after GS/OS ToolSets, and somewhat modeled after Amiga OS libraries.  Though the familiar SWI calling method can be grafted on top of these libraries, as YASDOE still supports RISC OS Modules (including SWI chunks).  The API provided by these libraries is heavily modeled after that of RISC OS, to every call.  Do to closely modeling after RISC OS (with some extras to improve life), YASDOE is still missing some things that take a bit more time to make optimal (like an optimal Draw Module library) that are part of the RISC OS API.
 
-YASDOE is written about 94% in ARM Assembly, about 1% in C (trying to convert this to Assembly) and about 5% in BASIC V.
+ARM YASDOE is written about 94% in ARM Assembly, about 1% in C (trying to convert this to Assembly) and about 5% in BASIC.
+
+68K YASDOE is written in about 92% 68K Assembly, about 5% C (trying to convert this to assembly), and about 3% in BASIC.
 
 ---
 h2. Reason for 680x0 support:
 
-Like the ARM, the 680x0 CPU series is one I enjoy coding for, and now that we have the Apollo 68080 CPU it continues to have a future.  As such the 680x0 emulation layer in YASDOE provides for a bit of fun.  This includes the enjoyment of using the API of an OS that was explicitly designed around a RISC CPU on a CISC CPU :) .
+Like the ARM, the 680x0 CPU series is one I enjoy coding for, and now that we have the Apollo 68080 CPU it continues to have a future.  As such the 680x0 emulation layer in YASDOE provides for a bit of fun.
 
+There is also the nod to the Amiga, which was a huge inspiration for a lot of how YASDOE works.
 
 ---
 h2. TIME ROLLOVER:
