@@ -10,26 +10,54 @@ Regions also provide the means of clipping, which works very simply do to the in
 h2. Drawng Functions:
 
 The primary drawing functions are:
-* DrawRect
-* DrawRoundRect
-* DrawCircle
-* DrawOval
-* DrawRegion
+* LineTo
+* FrameRect
+* FrameRRect
+* FrameCircle
+* FrameOval
+* FrameArc
+* FramePoly
+* FrameRgn
 
 
 
 ---
-h2. Painting:
+h2. Painting and Filling:
 
 When a shape or region is displayed it can be painted, that is filled with a specific color.  This done by simply drawing horizontal lines in each internal span on each scanline.  This is an operation that can be performed very quickly in pure software rendering, and can also be easily accelerated by HW.
 
 The primary paint operations are:
-- PaintRect
-- PaintRoundRect
-- PaintCircle
-- PaintOval
-- PaintRegion
+* PaintRect
+* PaintRRect
+* PaintCircle
+* PaintOval
+* PaintArc
+* PaintPoly
+* PaintRgn
 
+* FillRect
+* FillRRect
+* FillCircle
+* FillOval
+* FillArc
+* FillPoly
+* FillRgn
+
+* EraseRect
+* EraseRRect
+* EraseCircle
+* EraseOval
+* EraseArc
+* ErasePoly
+* EraseRgn
+
+* InvertRect
+* InvertRRect
+* InvertCircle
+* InvertOval
+* InvertArc
+* InvertPoly
+* InvertRgn
 
 
 ---
