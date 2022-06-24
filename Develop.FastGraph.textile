@@ -47,11 +47,13 @@ h2. Regions and Clipping:
 
 Line inversion point clipping for raster graphics goes back at least to the mid 1970's and if implemented well is very effecient.  Until the early 1980's this method was mainly used for sprites.  Inversion point masks can also be used as a means of defining an outline for drawing a complex shape (or even a simple shape).
 
-In the early 1980's Bill Atkinson invented an improved form of inversion point raster graphics definition and clipping.  This improved form is known as regions and was patented, with protection running out in 2006 (so we can use the concept).  The main improvement was on the storage format, which also had the side effect of reducing memory accesses thus speeding up drawing and clipping using inversion points.
+In the early 1980's Bill Atkinson invented an improved form of inversion point raster graphics definition and clipping.  This improved form is known as regions and was patented, with protection running out in 2006 (so we can use the concept).  The main improvement was on the storage format, which also had the side effect of reducing memory accesses thus speeding up drawing and clipping using inversion points.  Bill Atkinson also was the first that I am aware of to define that the inversion points be used directly for drawing to the raster display.  All previous inversion point clipping systems that I am aware of were just used to clip (mask) an image being displayed, and represented every line of the inversion point mask, even lines that were the same.
 
 We use the improved form of inversion point clipping known as regions in FastDraw, as it is difficult to beat.  We use this for both Drawing primitives as well as for clipping
 
 Regions are defined in the form of inversion points, with only lines where the inversion points change needing to be defined.  A region starts with its size, a rectangle defining the absolute bounds, then is the list of scan line inversion points in the rgnData part.  Each scan line that is different from the one above it (including the first scanline obviously) starts with the line number (relative to the bounding rectangle) and contains the position of each inversion (there should be an even number of inversions) terminated by the value $7FFF (largest positive 16-bit signed integer), after the very last scanline that produces changes the structure is terminated by an extra $7FFF.
+
+If a the inversion points defined for a series of scanlines are odd in number (no closing point) then the rectangles left side bounds are used as the final closing position.  This is a rare situation, though none the less one that must be handled.
 
 Yes regions are limited to the range of 16-bit signed integers, this is alright as display resolutions are unlikely to reach such a value.  Traditionally the size of a region is defined as a 16-bit value also, we use a 32-bit value as region data can exceed 65535 bytes in some cases.
 
