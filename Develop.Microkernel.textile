@@ -28,7 +28,7 @@ The library provides manages getting libraries usable as well as accessing libra
 *ALL LIBRARIES* :
 
 All libraries have certain functions needed for housekeeping and keeping everything clean and separate in runtime.  These are the first 8 functions of the library:
-* BootInit  : Called at system boot, or when the library is first loaded.
+* *BootInit*  : Called at system boot, or when the library is first loaded.
 * *StartUp*  : Called by a program to initialize the library for the task before using it.
 * *ShutDown*  : Called to close the library when a program is done using it.
 * *Version*  : Returns the current version of the library.
