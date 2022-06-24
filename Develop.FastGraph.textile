@@ -11,6 +11,7 @@ h2. Drawng Functions:
 
 The primary drawing functions are:
 * LineTo
+* Line
 * FrameRect
 * FrameRRect
 * FrameCircle
