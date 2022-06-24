@@ -25,6 +25,18 @@ h2. LibManager:
 
 The library provides manages getting libraries usable as well as accessing libraries.  This is a component of the OS that could in some ways be viewed as among the lowest level, as it starts all but one of the other libraries (the exception being the ListManager, as the Library Manager uses it so it has to be in a usable state without the services of the library manager).
 
+*ALL LIBRARIES* :
+
+All libraries have certain functions needed for housekeeping and keeping everything clean and separate in runtime.  These are the first 8 functions of the library:
+* BootInit  : Called at system boot, or when the library is first loaded.
+* *StartUp*  : Called by a program to initialize the library for the task before using it.
+* *ShutDown*  : Called to close the library when a program is done using it.
+* *Version*  : Returns the current version of the library.
+* *Reset*  : Called on system reset if library stays persistant.
+* *Status*  : Get the current status of the library.
+* *GetBase*  : Get the base address of the libraries call table.
+* *Reserved*  : This function reserved for future use.
+
 ---
 h2. ListManager:
 
