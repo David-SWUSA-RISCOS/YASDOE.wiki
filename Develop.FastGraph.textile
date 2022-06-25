@@ -20,10 +20,7 @@ The primary drawing functions are:
 * FramePoly
 * FrameRgn
 
-
-
----
-h2. Painting and Filling:
+* *Plot* :  The primary drawing call, for which many of the others are just aliases.
 
 When a shape or region is displayed it can be painted, that is filled with a specific color.  This done by simply drawing horizontal lines in each internal span on each scanline.  This is an operation that can be performed very quickly in pure software rendering, and can also be easily accelerated by HW.
 
@@ -99,6 +96,11 @@ In order to draw to a region you OpenRgn for output then when done you CloseRgn.
 *MULTI REGION OPERATIONS* :
 
 Regions can be combined in many ways, including the boolean Operations *OR* , *AND* , *XOR* ,  and *NOT* .  This allows for quickly creating very complex shapes.
+
+*Operations on Regions:*
+* *XORRgn*
+* *ORRgn*
+* *ANDRgn*
 
 
 
