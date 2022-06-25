@@ -15,7 +15,7 @@ There are 4 task queues:
 * *Time Wait Queue* : Contains tasks waiting to wake on a specific time, this queue is kept sorted by time remaining, with least time remaining at the head of the list.
 * *Back Wait Queue* : Contains tasks waiting for a background system task that is blocking to that task.
 
-A task may be moved to the *Event Wait Queue* by calling *EventWait*.  If a non-zero time is specified said task is also moved to the *Time Wait Queue*.  A task is also moved to the *Event Wait Queue* when it sends a message, in order for all tasks interested to be able to see the message before it makes it back to the sending task.  There are also some Window Manager calls that can cause a task to go to the *Event Wait queue* such as WIMP:Poll and WIMP:PollIdle, in the case of the likes of WIMP:PollIdle the task is also put into the *Time Wait Queue*
+A task may be moved to the *Event Wait Queue* by calling *Task:EventWait*.  If a non-zero time is specified said task is also moved to the *Time Wait Queue*.  A task is also moved to the *Event Wait Queue* when it sends a message, in order for all tasks interested to be able to see the message before it makes it back to the sending task.  There are also some Window Manager calls that can cause a task to go to the *Event Wait queue* such as *WIMP:Poll* and *WIMP:PollIdle* , in the case of the likes of *WIMP:PollIdle* the task is also put into the *Time Wait Queue*
 
 When a task makes a blocking system call that may take some time it may end up in the *Back Wait Queue* while the call spawns a task of its own to handle the call asynchronously to other tasks.  In some cases part of the time in the Back Wait Queue may be to a call having to complete from other tasks before handling the request of the most recent caller (so there can be multiple levels of blocking).
 
@@ -46,7 +46,7 @@ h2. Multiple CPU Cores:
 
 NOT TESTED AT THIS TIME (had been tested in the past, do not currently have multi Core system to test on).
 
--The only two differences needed with multiple CPU usage are that each task is allocated to the core that has spent the most time in the Idle queue over the last 120 vblanks. This gives a level of balance when multiple tasks are running with a lot of active time, and can speed up some workloads.
+-The only two differences needed with multiple CPU usage are that each task is allocated to the core that has spent the most time in the Idle queue over the last 120 vblanks. This gives a level of balance when multiple tasks are running with a lot of active time, and can speed up some workloads- .
 
 There are also the consideration of things like callbacks setup by a task that must be catered for with multiple tasks running at the same time on separate CPU's, something that is not as much an issue in cooperative multitasking on one CPU.
 
