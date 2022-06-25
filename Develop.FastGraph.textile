@@ -10,19 +10,19 @@ Regions also provide the means of clipping, which works very simply do to the in
 h2. Drawng Functions:
 
 The primary drawing functions are:
-* LineTo
-* Line
-* FrameRect
-* FrameRRect
-* FrameCircle
-* FrameOval
-* FrameArc
-* FramePoly
-* FrameRgn
+* *LineTo  :*
+* *Line  :*
+* *FrameRect  :*
+* *FrameRRect  :*
+* *FrameCircle  :*
+* *FrameOval  :*
+* *FrameArc  :*
+* *FramePoly  :*
+* *FrameRgn  :*
 
-* *Plot* :  The primary drawing call, for which many of the others are just aliases.
+* *Plot :*  The primary drawing call, for which many of the others are just aliases.
 
-When a shape or region is displayed it can be painted, that is filled with a specific color.  This done by simply drawing horizontal lines in each internal span on each scanline.  This is an operation that can be performed very quickly in pure software rendering, and can also be easily accelerated by HW.
+When a shape or region is displayed it can be painted, that is filled with a specific color.  This done by simply drawing horizontal lines in each internal span on each scanline.  This is an operation that can be performed very quickly in pure software rendering, and can also be easily accelerated by HW.  It is also possible to use a pattern when performing these operations.
 
 The primary paint operations are:
 * PaintRect
@@ -59,7 +59,7 @@ The primary paint operations are:
 
 
 ---
-h2. Pens and Colors:
+h2. Pens, patterns, and Colors:
 
 
 
@@ -71,9 +71,9 @@ h2. Blitting:
 ---
 h2. Regions and Clipping:
 
-Line inversion point clipping for raster graphics goes back at least to the mid 1970's and if implemented well is very effecient.  Until the early 1980's this method was mainly used for sprites.  Inversion point masks can also be used as a means of defining an outline for drawing a complex shape (or even a simple shape).
+Line inversion point clipping for raster graphics goes back at least to the mid 1970's and if implemented well is very efficient.  Until the early 1980's this method was mainly used for sprites.  Inversion point masks can also be used as a means of defining an outline for drawing a complex shape (or even a simple shape).
 
-In the early 1980's Bill Atkinson invented an improved form of inversion point raster graphics definition and clipping.  This improved form is known as regions and was patented, with protection running out in 2006 (so we can use the concept).  The main improvement was on the storage format, which also had the side effect of reducing memory accesses thus speeding up drawing and clipping using inversion points.  Bill Atkinson also was the first that I am aware of to define that the inversion points be used directly for drawing to the raster display.  All previous inversion point clipping systems that I am aware of were just used to clip (mask) an image being displayed, and represented every line of the inversion point mask, even lines that were the same.
+In the early 1980's Bill Atkinson invented an improved form of inversion point raster graphics definition and clipping.  This improved form is known as regions and was patented, with protection running out in 2006 (so we can now use the concept).  The main improvement was on the storage format, which also had the side effect of reducing memory accesses thus speeding up drawing and clipping using inversion points.  Bill Atkinson also was the first that I am aware of to define that the inversion points be used directly for drawing to the raster display.  All previous inversion point clipping systems that I am aware of were just used to clip (mask) an image being displayed, and represented every line of the inversion point mask, even lines that were the same.
 
 We use the improved form of inversion point clipping known as regions in FastDraw, as it is difficult to beat.  We use this for both Drawing primitives as well as for clipping
 
@@ -86,6 +86,8 @@ Yes regions are limited to the range of 16-bit signed integers, this is alright 
 *CLIPING* :
 
 When used for clipping the regions are applied against the intended output on a per scanline bases, in a way that is much faster than traditional rectangle clipping.
+
+It is also easy to create a clip mask region form the regions that cover the one being clipped.  This is done by starting with the region for the clip mask to be created for, then for each region that is blocking in front of our clipped region XOR it with the clipped region, until all objects forward of the clipped region have been XORed with the clip mask region.  Then the region is easily used as a clipping mask for output to the partially covered region (very useful with windows).  This should help illustrate why Region based clipping is way faster than using a rectangle list.
 
 *DRAW TO REGION* :
 
