@@ -6,6 +6,8 @@ All primitive drawing operations are done by creating regions, and thus allow fo
 
 Regions also provide the means of clipping, which works very simply do to the inversion point nature, as well as the ability to quickly do operations between regions.
 
+Output can be to the screen or to any native raster graphics in RAM.  The native raster graphics format is that of the Sprite in a Sprite Area, this is the same as what is used by RISC OS, and similar blitting abilities exist.
+
 ---
 h2. Drawng Functions:
 
@@ -36,6 +38,8 @@ h2. Pens, patterns, and Colors:
 
 ---
 h2. Blitting:
+
+Blitting is supported with many options.  This can be accomplished with CopyBits, or SpriteOp calls, and can be clipped by a region or by a rectangle.
 
 
 
