@@ -10,52 +10,23 @@ Regions also provide the means of clipping, which works very simply do to the in
 h2. Drawng Functions:
 
 The primary drawing functions are:
-* *LineTo  :*
-* *Line  :*
-* *FrameRect  :*
-* *FrameRRect  :*
-* *FrameCircle  :*
-* *FrameOval  :*
-* *FrameArc  :*
-* *FramePoly  :*
-* *FrameRgn  :*
+* *LineTo  :* Draws a line from the current graphics cursor location to the specified location.
+* *Line  :* Draws a line from one location to another.
+* *FrameRect  :* Draw the outline of a rectangle.
+* *FrameRRect  :* Draw the outline of a rectangle with rounded corners (roundrect).
+* *FrameCircle  :* Draw the outline of a circle.
+* *FrameOval  :* Draw the outline of an Oval.
+* *FrameArc  :*  Draw an arc.
+* *FramePoly  :* Draw a polygon of arbitrary number of sides and shape.
+* *FrameRgn  :* Draw the outline of a region.
 
 * *Plot :*  The primary drawing call, for which many of the others are just aliases.
 
 When a shape or region is displayed it can be painted, that is filled with a specific color.  This done by simply drawing horizontal lines in each internal span on each scanline.  This is an operation that can be performed very quickly in pure software rendering, and can also be easily accelerated by HW.  It is also possible to use a pattern when performing these operations.
 
-The primary paint operations are:
-* PaintRect
-* PaintRRect
-* PaintCircle
-* PaintOval
-* PaintArc
-* PaintPoly
-* PaintRgn
+Any of the drawing functions that begin with frame can be filled, the call names are composed by replacing *Frame* with either *Paint* or *Fill*.  To fill a shape drawn with the background color instead of the foreground you can use *Erase* to replace *Frame*, to invert background and foreground colors in a drawn shape you can replace *Frame* with *Invert*.
 
-* FillRect
-* FillRRect
-* FillCircle
-* FillOval
-* FillArc
-* FillPoly
-* FillRgn
-
-* EraseRect
-* EraseRRect
-* EraseCircle
-* EraseOval
-* EraseArc
-* ErasePoly
-* EraseRgn
-
-* InvertRect
-* InvertRRect
-* InvertCircle
-* InvertOval
-* InvertArc
-* InvertPoly
-* InvertRgn
+In most cases it is a little faster to use the Plot call, though this call does not support Regions at this time.
 
 
 ---
@@ -97,12 +68,14 @@ In order to draw to a region you OpenRgn for output then when done you CloseRgn.
 
 *MULTI REGION OPERATIONS* :
 
-Regions can be combined in many ways, including the boolean Operations *OR* , *AND* , *XOR* ,  and *NOT* .  This allows for quickly creating very complex shapes.
+Regions can be combined in many ways, including the boolean Operations *OR,* *AND,* and *XOR* .  This allows for quickly creating very complex shapes.
 
 *Operations on Regions:*
-* *XORRgn*
-* *ORRgn*
-* *ANDRgn*
+* *XORRgn  :* Takes two regions, produces one region that consists of the parts of the two regions that do not overlap..
+* *ORRgn  :* Takes two regions and produces one region that has the area of both regions.
+* *ANDRgn*  :* Takes two regions and produces one region that is only the area overlapped by both regions.
+
+*Defining Regions:*
 
 
 
