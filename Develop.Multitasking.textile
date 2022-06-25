@@ -36,7 +36,7 @@ If there is a task other than the current task in the active queue when the vbla
 
 Some system calls are able to start a background task to perform there operation, while blocking only the task that expects the call to block.  This is done by calling the library function BackProcess of the TaskManager's library interface, with the call specifying the task handle to block until done.
 
-In the case of the *Active Queue* being empty the TaskManager will run the task with TaskHandle 0, which is never in a queue and is the Idle task.
+In the case of the *Active Queue* being empty the TaskManager will run the task with TaskHandle 0, which is never in a queue and is the Idle task.  Where supported by the CPU the idle task uses a wait type instruction to reduce CPU usage (supported on ARMv4 and newer, also on some 68K CPU's).
 
 A preemptive task switch still has all the overhead of a cooperative task switch.  As such there is a call to set longer timeslices than the normal one vblank, to improve performance.  The star call *TaskTimeSlice* passed single nibble parameter is used to configure the number of vblanks per time slice, from 1 through 15, a value of 0 degrades to purely cooperative multitasking.
 
