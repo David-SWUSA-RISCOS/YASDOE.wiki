@@ -12,6 +12,8 @@ Output can be to the screen or to any native raster graphics in RAM.  The native
 h2. Drawng Functions:
 
 The primary drawing functions are:
+* *Move  :* Moves the graphics cursor (Pen) location to specified point. Implemented as *Plot 68, x, y* .
+* *MoveTo  :* Move the graphics cursor (pen) to location relative to its current position.  Implemented as *Plot 64, x, y*
 * *LineTo  :* Draws a line from the current graphics cursor location to the specified location.  Implemented as *Plot 0, x, y* or if patterned pen *Plot 16, x, y*
 * *Line  :* Draws a line from one location to another.  Implemented as *Plot 68, x1, y1 : Plot 0, x2, y2* or if patterned pen *Plot 68, x1, y1 : Plot 16, x2, y2*
 * *FrameRect  :* Draw the outline of a rectangle.  Implemented as *Plot 68, x1, y1 : Plot 96, x2, y2*
@@ -33,6 +35,24 @@ In most cases it is a little faster to use the Plot call, though this call does 
 
 ---
 h2. Pens, patterns, and Colors:
+
+When you are drawing the color and pattern is set separately.  It is said that you setup the pen to draw with, a symbolic pin as it were.  The drawing mode is also set as part of the pen setup, that is to say if it is drawn by *SET* pixels, *OR* Pixel with previous contents, *XOR* pixels with previous contents, *EOR* the pixels at location, *NOT* the existing pixels, *BIC* the pixel color previous, *NOT OR* the previous content, or *NoDraw* (leave existing content untouched).
+
+The default routine to set the color, pattern, and drawing mode is *Color* also aliased as *Colour* as a nod to those on the other side of the Atlantic creek.  This is very much the same as using *OS_Colour* (which I always defined the alias *OS_Color* for) in the ARM Computer OS.
+
+The primary calls for setting up the pen are:
+* *Color  :* This is the primary call, most of the others convert parameters as needed and call this.
+
+* *HidePen  :* Decreases the pen count and sets the Drawing Mode to *NoDraw* if  pen count is zero.
+* *ShowPen  :* Increment pen count, if pen count was zero before increment restore previous drawing mode.
+* *SetPenMode  :* Transform the parameter, and set the pen mode as requested.
+* *GetPenMode  :* Returns the currently set pen mode.
+* *SetPenPat  :* Set the current pen pattern to use in drawing.
+* *GetPenPat  :* Get the currently set pen pattern.
+* *SetSolidPenPat  :* Set the pen pattern to a solid color.
+* *SetBackPat  :* Set the background pattern for drawing.
+* *GetBackPat  :* Get the currently set background pattern.
+* *SetSolidBackPat  :* Set solid color for background pattern.
 
 
 
