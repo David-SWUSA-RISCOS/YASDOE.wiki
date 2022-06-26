@@ -16,4 +16,4 @@ Our Windowing system has more tricks up its sleeve, as it also provides some ext
 
 In sum the Windowing System should be easy for any programmer to work with, including when porting applications.  For most applications it is extremely unlikely that they can zombie out (so long as they are using callbacks for event handling).
 
-In this document we will cover the YASDOE WIMP in detail, with sections divided by topics covered.
+In this document we will cover programming for the YASDOE WIMP in detail, with sections divided by topics covered.  User documentation is for another document.
