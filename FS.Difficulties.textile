@@ -12,6 +12,8 @@ A very simple solution is to use slightly updated versions of existing filesyste
 
 The Amiga FFS with extension is the preferred filesystem for what should be obvious reasons.  The features of FFS make it a bit more robust than ADFS in most use cases.  Also file lookup time is greatly reduced by the structure of FFS.
 
+The extension of ADFS was chosen as it is just as incompatible with the older ADFS as is the method used by RISC OS 4/6 and 5 for supporting long file names, and it is more robust than the method used in newer RISC OS implementations.  That said it is entirely intended to support the traditional 10 character ADFS implementations and have some level of support for the newer versions.  Our extension also does provide some of the enhancements to better handle larger volume sizes without the allocation unit size (think cluster) getting to large (currently only up to 2TB without exceeding an 8KB allocation unit size).
+
 Both of these filesystems are designed in such a way as to greatly limit file fragmentation, which was a big part of the decision.
 
 As a third option for the truly adventurous there is a simplified filesystem that is roughly modeled after the CBM DOS 10.0 filesystem (that of the Commodore 1581 Floppy Disk Drive), extended to use on larger mass storage devices, and using LBA addressing instead of CHS.  This is just so there is a super simple filesystem that is not all that useful.  Subdirectories are supported, more details will be in the description of the SuperDOSFS as I have chosen to call it (Super as in beyond, DOS as it is derived from CBM DOS, FS as it is a file system).
