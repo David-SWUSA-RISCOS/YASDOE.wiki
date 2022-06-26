@@ -6,7 +6,7 @@ The issue is that it is easy to end up redesigning the FS on disk structure, and
 
 So it is that some things being too easy to accomplish can make these things more difficult.  The FS is not the only place this issue has popped up in the development of YASDOE, though it is a big one.
 
-h1. SOLUTION FOUND:
+h1. THE SOLUTION:
 
 A very simple solution is to use slightly updated versions of existing filesystems.  The two primary filesystems are a version of ADFS with the name field extended to 31 characters, though otherwise like classic 10 char name ADFS, and Amiga FFS with a special file in each directory that contains the filetypes in a hash indexed table (using the same hash algorithm as is used for file entries on Amiga FFS).
 
