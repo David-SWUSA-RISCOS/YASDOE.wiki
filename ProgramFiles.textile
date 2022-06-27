@@ -47,7 +47,7 @@ bc.. OFFSET  |  WHAT
 &40     | Begin of debug init, outside of header.
 &xx     | Zero Init code normally follows header if present.
 
-p. and
+p. It goes without saying that we can determine byte order very easily in the flag word at offset &30 to determine if it is little endian data or big endian data.
 
 
 
