@@ -16,9 +16,11 @@ h2. AIF Support:
 
 An AIF is a flat binary with an executable header.  We take advantage of the flags field of the header (after the final defined branch) to define not only if it is 26-bit ARM or 32-bit ARM, though also if it is little endian or big endian (easy, just look at the byte with the value) as well as if it is 24-bit 68K or 32-bit 68K.  To distinguish a YASDOE executable from a RISC OS equivalent we set bit 8 of the flags word to one (always 0 in RISC OS AIFs).
 
-for ARM based YASDOE AIFs we have the flag word equal to &000000120 for 32-bit PC clean and &00000011C if only runs with a 26 bit effective PC (actually 24 bits though word aligned so effectively a 26 bit byte address range).  It should be noted that on CPU's that support such access to 32-bit address space for data is possible with the PC range stuck to the 26-bit (64MB) address range.
+For ARM based YASDOE AIFs we have the flag word equal to &000000120 for 32-bit PC clean and &00000011C if only runs with a 26 bit effective PC (actually 24 bits though word aligned so effectively a 26 bit byte address range) with combined Status Word.  It should be noted that on CPU's that support such access to 32-bit address space for data is possible with the PC range stuck to the 26-bit (64MB) address range.
 
 For the 68K values we simply have the high bit of the low byte set, and OR that with either 24 or 32 (thus the value is either 0x98 or 0xA0).  Thus the word value for 68K is big endian &00000198 for 24-bit address space only, or &000001A0 for 320bit address space compatible (should run in 24-bit still, or check at start in case it can not).
+
+RISC OS AIF programs are supported so long as they do not need anything RISC OS Specific (except for what matches in YASDOE).  RISC OS AIFs follow the same rule as they do in RISC OS, which is to say there flag word is set to &00000020 if they are 32-bit clean and to either &00000000 or &0000001C if they require a 26-bit PC with combined status word.  AIF formats that do not have a status word, or non-AIF flat binaries are not yet supported, though may be supported in a future version of YASDOE.
 
 
 
