@@ -25,6 +25,7 @@ For the 68K values we simply have the high bit of the low byte set, and OR that 
 RISC OS AIF programs are supported so long as they do not need anything RISC OS Specific (except for what matches in YASDOE).  RISC OS AIFs follow the same rule as they do in RISC OS, which is to say there flag word is set to &00000020 if they are 32-bit clean and to either &00000000 or &0000001C if they require a 26-bit PC with combined status word.  AIF formats that do not have a status word, or non-AIF flat binaries are not yet supported, though may be supported in a future version of YASDOE.
 
 The header of an AIF takes the form:
+
 bc.. OFFSET  |  WHAT
 --------+-------------------------------------
 &00     | Branch to decompress code, NOP if not compressed.
