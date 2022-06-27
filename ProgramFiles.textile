@@ -1,8 +1,10 @@
 "Back to Programming Documentation Index":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation
 
-Well we are at it again as it were.  The formats of YASDOE executables and libraries are an important factor, and one that has wavered a bit over time.  To get us back on track, and use a consistent code base (freezing which parts are to be released) we are sticking to using formats based on the Amiga HUNK format, with the additions of sections for Big Endian Data ARM CODE and normal Little Endian data ARM CODE (and little endian 65816 code).
+-Well we are at it again as it were.  The formats of YASDOE executables and libraries are an important factor, and one that has wavered a bit over time.  To get us back on track, and use a consistent code base (freezing which parts are to be released) we are sticking to using formats based on the Amiga HUNK format, with the additions of sections for Big Endian Data ARM CODE and normal Little Endian data ARM CODE (and little endian 65816 code).-
 
-This choice is to make everything consistent, and easily support the required CPU's.  It also means that when PowerPC support is potentially added in a future there is already an executable format that has defined support for PowerPC code.
+-This choice is to make everything consistent, and easily support the required CPU's.  It also means that when PowerPC support is potentially added in a future there is already an executable format that has defined support for PowerPC code.-
+
+*KISS :* For simplicity it is unlikely to support hunks, as this adds to the codebase and increases the opportunity for a bug to sneak in.  Sp it is realized that to KISS it is better to stick to AIF and module like formats.
 
 Do to the history of development there is still and always will be support for AIF executable files as well.  This includes two modified forms of AIF, one specifying big Endian data (still ARM ISA) and one specifying 68k code (both done in a simple way).  In fact more of the executable files in the system are in AIF format than is in HUNK at this time.
 
