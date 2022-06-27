@@ -1,20 +1,14 @@
 "Back to Programming Documentation Index":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation
 
--Well we are at it again as it were.  The formats of YASDOE executables and libraries are an important factor, and one that has wavered a bit over time.  To get us back on track, and use a consistent code base (freezing which parts are to be released) we are sticking to using formats based on the Amiga HUNK format, with the additions of sections for Big Endian Data ARM CODE and normal Little Endian data ARM CODE (and little endian 65816 code).-
-
--This choice is to make everything consistent, and easily support the required CPU's.  It also means that when PowerPC support is potentially added in a future there is already an executable format that has defined support for PowerPC code.-
-
 *KISS :* For simplicity it is unlikely to support hunks, as this adds to the codebase and increases the opportunity for a bug to sneak in.  Sp it is realized that to KISS it is better to stick to AIF and module like formats.
 
-Do to the history of development there is still and always will be support for AIF executable files as well.  This includes two modified forms of AIF, one specifying big Endian data (still ARM ISA) and one specifying 68k code (both done in a simple way).  In fact more of the executable files in the system are in AIF format than is in HUNK at this time.
-
-Some of the libraries use a format largely modeled after the RISC OS Module format.  This is again do to the development history of YASDOE, and is again a format that will always be supported.  This is at this time a more common library format than hunk is in YASDOE, as is the history of the OS.
+With AIF format it is possible to support multiple CPU's by cheating a little, though only one CPU per executable code file.
 
 
 ---
 h2. AIF Support:
 
-An AIF is a flat binary with an executable header.  We take advantage of the flags field of the header (after the final defined branch) to define not only if it is 26-bit ARM or 32-bit ARM, though also if it is little endian or big endian (easy, just look at the byte with the value) as well as if it is 24-bit 68K or 32-bit 68K.  To distinguish a YASDOE executable from a RISC OS equivalent we set bit 8 of the flags word to one (always 0 in RISC OS AIFs).
+An AIF is a flat binary with an executable header.  We take advantage of the flags field of the header (after the final defined branch) to define not only if it is 26-bit ARM or 32-bit ARM, though also if it is little endian or big endian (easy, just look at the byte with the value) as well as if it is 24-bit 68K or 32-bit 68K.  To distinguish a YASDOE executable from a RISC OS equivalent we set bit 8 of the flags word to one (always 0 in RISC OS AIFs).  The 65816 code places the value &0000010F in the flag word, is always little endian, and usually reuses the 64bytes of space taken by the header for runtime data storage space.
 
 In an AIF the flags word is at offset &30 and is used to determine the addressing mode in RISC OS AIF files.  We also use it to determine the addressing mode, as well as the target platform.
 
