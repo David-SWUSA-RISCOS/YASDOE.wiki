@@ -35,16 +35,19 @@ bc.. OFFSET  |  WHAT
 &10     | Fallback Exit Instruction in case of return (usually SWI &11 (SWI OS_Exit)).
 &14     | Code section size, must be a multiple of 4.
 &18     | Data section size, zero if no separate data section in file.
-&1C     |
-&20     |
-&24     |
-&28     |
-&2C     |
+&1C     | Size of debug area.
+&20     | Size of Zero Initialization.
+&24     | Debug type.
+&28     | Base address of AIF as a flat binary (usually &8000).
+&2C     | Size of relocation workspace.
 &30     | Address mode flags.
-&34     |
-&38     |
-&3C     |
-&40     |
+&34     | Base address for Data, or zero if no separate data section.
+&38     | Reserved, not defined.  Should be 0.
+&3C     | Reserved, not defined.  Should be 0.
+&40     | Begin of debug init, outside of header.
+&xx     | Zero Init code normally follows header if present.
+
+p. and
 
 
 
