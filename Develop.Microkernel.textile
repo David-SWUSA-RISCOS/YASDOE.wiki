@@ -7,15 +7,18 @@ Originally the core system was based on a MicroKernel in the true sense, now thi
 
 *BACK TO ORIGINAL* : The API has been reverted to that of the originally planned release, so the divisions of this page are to change.  No more worrying about secondary API's having a low level influence.
 
+There is one area where the ABI is still subject to change, one that I have been back and forth on the entire last 10 years.  That is that we may end up using SWI calling instead of direct library calling, SWI has always seemed better from my view and it is questionable if the few advantages of direct call are worth the extra overhead of setup and management.
+
 h1. The OS Level Modules:
 
 The Modules that provide extended low level function, at an OS level include:
-* *MemoryManager* : Provides the Memory Management calls, including mapping, allocation management, Dynamic Areas, etc.
-* *LibManager* : This core OS library provides support for all other libraries.
-* *ListManager*
-* *TaskManager* Preemptive Multitasking, Task Queue management, and such things.
-* *CallBack* : Call to task type signal callbacks.
-* *VectorManager* : Manages all Vectors of all types.
+* *MemoryManager :* Provides the Memory Management calls, including mapping, allocation management, Dynamic Areas, etc.
+* *ModuleManager  :* The core of controlling loading and setting up modules, an alternative to libraries.
+* *LibManager  :* This core OS library provides support for all other libraries.
+* *ListManager  :* 
+* *TaskManager  :* Preemptive Multitasking, Task Queue management, and such things.
+* *CallBack :* Call to task type signal callbacks.
+* *VectorManager :* Manages all Vectors of all types.
 * *Clock* : Manages clock interrupts.
 
 
@@ -26,6 +29,8 @@ h2. LibManager:
 The library provides manages getting libraries usable as well as accessing libraries.  This is a component of the OS that could in some ways be viewed as among the lowest level, as it starts all but one of the other libraries (the exception being the ListManager, as the Library Manager uses it so it has to be in a usable state without the services of the library manager).
 
 *ALL LIBRARIES* :
+
+The following assumes that we keep with the library direct call method of making system calls.  It is likely that the following will always apply to some extensions though there is a strong pull to release the simpler low level component of using SWI calls for most system calls.  Otherwise this component will be higher level, and the low level will be a module manager.
 
 All libraries have certain functions needed for housekeeping and keeping everything clean and separate in runtime.  These are the first 8 functions of the library:
 * *BootInit*  : Called at system boot, or when the library is first loaded.
