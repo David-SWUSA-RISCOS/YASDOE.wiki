@@ -6,7 +6,7 @@ This choice is to make everything consistent, and easily support the required CP
 
 Do to the history of development there is still and always will be support for AIF executable files as well.  This includes two modified forms of AIF, one specifying big Endian data (still ARM ISA) and one specifying 68k code (both done in a simple way).  In fact more of the system is in AIF format than is in HUNK at this time.
 
-Some of the libraries use a format largely modeled after the RISC OS Module format.
+Some of the libraries use a format largely modeled after the RISC OS Module format.  This is again do to the development history of YASDOE, and is again a format that will always be supported.  This is at this time a more common library format than hunk is in YASDOE, as is the history of the OS.
 
 
 ---
