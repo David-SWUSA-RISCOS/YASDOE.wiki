@@ -14,13 +14,20 @@ h1. The OS Level Modules:
 The Modules that provide extended low level function, at an OS level include:
 * *MemoryManager :* Provides the Memory Management calls, including mapping, allocation management, Dynamic Areas, etc.
 * *ModuleManager  :* The core of controlling loading and setting up modules, an alternative to libraries.
-* *LibManager  :* This core OS library provides support for all other libraries.
+* *LibManager  :* This OS module provides support for all other libraries.
 * *ListManager  :* 
 * *TaskManager  :* Preemptive Multitasking, Task Queue management, and such things.
 * *CallBack :* Call to task type signal callbacks.
 * *VectorManager :* Manages all Vectors of all types.
-* *Clock* : Manages clock interrupts.
+* *Clock* : Manages clock/timer interrupts.
 
+
+---
+h2. ModuleManager:
+
+The ModuleManager is responsible for initializing modules, allocating there memory requests, and other tasks directly related to modules.  This includes allocating the SWI chunks if present.  As both are possible with the current YASDOE codebase I am debating if the core should be built from libraries or from modules, and if SWI calling should be the primary  means of system calling (the decision comes down to which version of three source files for SWI and Module core, or replacing those three with twelve source files for the library call core setup).
+
+Do to simplicity and maintainability I am very likely to release the Module based version, potentially with a module to add library support as needed.
 
 
 ---
