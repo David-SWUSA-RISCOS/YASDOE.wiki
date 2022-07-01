@@ -13,4 +13,21 @@ Normal commands to CLED are entered by pressing escape (puts you in command mode
 * **SA**  |  Save the current file.
 * **SH**  |  Show current state of CLED.
 
+* **U**   |  Undo changes to current line.
+* **BS**  |  Select block of text.
+* **SB**  |  Scroll so that the selected block starts at the top of the window / file display area.
+* **IB**  |  Copy selected block to location starting on line following cursor.  Equivalent to pressing *ctrl*+c.
+* **DB**  |  Delete selected block.
+* **D**   |  Delete current line.
+
+* **T**   |  Scroll to top of file.
+* **B**   |  Scroll to bottom of file.
+* **M**   |  Scroll to line number.
+* **PD**  |  Scroll down one page (window full).
+* **PU**  |  Scroll up one page.
+
+* **S**   |  Search for string.
+* **BF**  |  Search backwards for string.
+
+
 **TODO: WIP: THIS PAGE STILL BEING CREATED**
