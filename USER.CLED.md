@@ -29,5 +29,16 @@ Normal commands to CLED are entered by pressing escape (puts you in command mode
 | **S**   |  Search for string. |
 | **BF**  |  Search backwards for string. |
 
+More details on each command is below in the Esc Commands section.
+
+Then there are the commands that are accessed by holding down the ctrl key (control) while pressing and releasing another key.  These include:
+
+|  Ctrl+  |    Command             |
+|:-------:|------------------------|
+| **F3**  |  Save current document. |
+| **Spc** |  Start selection (that is space bar). |
+| **X**   |  Cut selection. |
+| **V**   |  Copy selection to cursor. |
+| **C**   |  Move selection to cursor. |
 
 **TODO: WIP: THIS PAGE STILL BEING CREATED**
