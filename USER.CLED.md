@@ -6,26 +6,28 @@ CLED differs from AmigaDOS ED only where needed to be consistent with RISC OS ap
 
 Normal commands to CLED are entered by pressing escape (puts you in command mode) then entering the command.  Again many of these commands have equivalent menu options when running in the WIMP (though not when the WIMP is not running, also not in a taskwindow (when the task can not call the WIMP)).  The normal commands (entered after pressing escape) are (not case sensitive):
 
-* **X**   |  Quits saving the file.
-* **Q**   |  Quits without saving.  Prompts for Y to proceed.
-* **OP**  |  Opens a file replacing the current file in the current window.  Prompts for Y to proceed.
-* **IF**  |  Insert another file into the current file at the cursor.
-* **WB**  |  Write the selected block to specified file.
-* **SA**  |  Save the current file.
-* **SH**  |  Show current state of CLED.
-* **U**   |  Undo changes to current line.
-* **BS**  |  Select block of text.
-* **SB**  |  Scroll so that the selected block starts at the top of the window / file display area.
-* **IB**  |  Copy selected block to location starting on line following cursor.  Equivalent to pressing *ctrl*+c.
-* **DB**  |  Delete selected block.
-* **D**   |  Delete current line.
-* **T**   |  Scroll to top of file.
-* **B**   |  Scroll to bottom of file.
-* **M**   |  Scroll to line number.
-* **PD**  |  Scroll down one page (window full).
-* **PU**  |  Scroll up one page.
-* **S**   |  Search for string.
-* **BF**  |  Search backwards for string.
+| cmd     | What it does |
+|---------|--------------|
+| **X**   |  Quits saving the file. |
+| **Q**   |  Quits without saving.  Prompts for Y to proceed. |
+| **OP**  |  Opens a file replacing the current file in the current window.  Prompts for Y to proceed. |
+| **IF**  |  Insert another file into the current file at the cursor. |
+| **WB**  |  Write the selected block to specified file. |
+| **SA**  |  Save the current file. |
+| **SH**  |  Show current state of CLED. |
+| **U**   |  Undo changes to current line. |
+| **BS**  |  Select block of text. |
+| **SB**  |  Scroll so that the selected block starts at the top of the window / file display area. |
+| **IB**  |  Copy selected block to location starting on line following cursor.  Equivalent to pressing *ctrl*+c. |
+| **DB**  |  Delete selected block. |
+| **D**   |  Delete current line. |
+| **T**   |  Scroll to top of file. |
+| **B**   |  Scroll to bottom of file. |
+| **M**   |  Scroll to line number. |
+| **PD**  |  Scroll down one page (window full). |
+| **PU**  |  Scroll up one page.
+| **S**   |  Search for string. |
+| **BF**  |  Search backwards for string. |
 
 
 **TODO: WIP: THIS PAGE STILL BEING CREATED**
