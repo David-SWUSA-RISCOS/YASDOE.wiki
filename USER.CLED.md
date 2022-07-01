@@ -6,8 +6,8 @@ CLED differs from AmigaDOS ED only where needed to be consistent with RISC OS ap
 
 Normal commands to CLED are entered by pressing escape (puts you in command mode) then entering the command.  Again many of these commands have equivalent menu options when running in the WIMP (though not when the WIMP is not running, also not in a taskwindow (when the task can not call the WIMP)).  The normal commands (entered after pressing escape) are (not case sensitive):
 
-|         |              |
-|---------|--------------|
+| ESC Then |  Command  |
+|:-------:|--------------|
 | **X**   |  Quits saving the file. |
 | **Q**   |  Quits without saving.  Prompts for Y to proceed. |
 | **OP**  |  Opens a file replacing the current file in the current window.  Prompts for Y to proceed. |
