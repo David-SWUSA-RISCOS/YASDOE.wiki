@@ -20,7 +20,7 @@ There are 4 task queues:
 
 A task may be moved to the **Event Wait Queue** by calling **Task:EventWait**.  If a non-zero time is specified said task is also moved to the **Time Wait Queue**.  A task is also moved to the **Event Wait Queue** when it sends a message, in order for all tasks interested to be able to see the message before it makes it back to the sending task.  There are also some Window Manager calls that can cause a task to go to the **Event Wait queue** such as **WIMP:Poll** and **WIMP:PollIdle** , in the case of the likes of **WIMP:PollIdle** the task is also put into the **Time Wait Queue**
 
-When a task makes a blocking system call that may take some time it may end up in the *Back Wait Queue* while the call spawns a task of its own to handle the call asynchronously to other tasks.  In some cases part of the time in the Back Wait Queue may be to a call having to complete from other tasks before handling the request of the most recent caller (so there can be multiple levels of blocking).
+When a task makes a blocking system call that may take some time it may end up in the **Back Wait Queue** while the call spawns a task of its own to handle the call asynchronously to other tasks.  In some cases part of the time in the **Back Wait Queue** may be to a call having to complete from other tasks before handling the request of the most recent caller (so there can be multiple levels of blocking).
 
 A task is moved from the **Back Wait Queue** to the **Active Queue** when it is no longer blocked.
 
