@@ -1,7 +1,7 @@
 # YASDOE HOME:
 
 
-[Programming Docs](https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation)
+[Programming Docs](../tree/main/docs/Develop/Index.md)
 
 [User Documentation:](https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/UsingYASDOE)
 
