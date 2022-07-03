@@ -31,7 +31,7 @@ A task is moved from the **Time Wait Queue** to the **Active Queue** when its ti
 
 
 ---
-h2. Task Preemption:
+## Task Preemption:
 
 The TaskManager performs a task switch 60 times per second normally (using the vertical retrace interrupt (vblank)).  Task switching is disabled in the case of being in a non-reentrant library or component.
 
