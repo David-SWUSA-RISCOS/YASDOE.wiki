@@ -22,3 +22,7 @@ FileSystems are separate from the core.  The primary FileSystems that are includ
 
 ---
 h2. Extending CoreDOS:
+
+---
+h2.
+Updating offline.
