@@ -65,6 +65,7 @@ h2. Blitting:
 
 Blitting is supported with many options.  This can be accomplished with CopyBits, or SpriteOp calls, and can be clipped by a region or by a rectangle.
 
+There is also a series of operations that deal with memory based Sprite format bitmaps and blitting in relation to these.
 
 
 ---
