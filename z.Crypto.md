@@ -2,7 +2,7 @@ I can not talk about my own play in Cryptography do to living in the United Stat
 
 I will however speak about what I feel makes for good encryption.
 
-h1. Good Encryption:
+# Good Encryption:
 
 Good encryption should meet a few simple rules:
 * The Algorithm(s) should be simple enough for any Computer User that codes at all to memorize.
@@ -23,7 +23,7 @@ It is also a huge hope that others that have an understanding of cryptography wi
 
 
 ---
-h2. Then we may need Steganography:
+## Then we may need Steganography:
 
 There may be a future where forces attempt to prevent the use of cryptography, in which case we will have to hide our encrypted data (cryptotext) in a way to prevent detection.  This is the art of steganography, and one that should be studied.
 
@@ -52,7 +52,7 @@ Be creative, figure out better ways to keep your cryptotext from being able to b
 
 
 ---
-h2. Why Here?
+## Why Here?
 
 The reason for putting this note in a Wiki about YASDOE is that any Operating System development should also include thought of what will run on that Operating System.  In the modern world to maintain privacy any personal computer should have good means of encrypting data for transition in some way, and thus this must be thought about as something that will run on an OS being developed by any person or group.
 
@@ -60,7 +60,7 @@ That said encryption should have very little effect on the OS itself, as this is
 
 
 ---
-h2. Privacy is Important:
+## Privacy is Important:
 
 Many government agencies are already trying to argue that they should be able to decrypt some data without knowing the key / password.  People forget that just because it is government does not mean there is no corruption.  We have seen members of agencies of our governments abuse there power for personal reasons, or as favors to friends, it is more common place than many wish to admit.  Strong cryptography is already widely known, there is no way take it back and it is needed to maintain privacy in our personal interactions, as well as of our personal property including intellectual property.  Every single case that has been used to argue for allowing access is one where the data did not help over the other intelligence gathered without the data in question.
 
@@ -82,10 +82,4 @@ These measures can not be allowed to move forward, they are a hazard to our welf
 
 
 ---
-h2. The Day we Lost the Internet:
-
-The Internet, a free and open collaboration between many networks and there users for the better of all humanity, is today gone.  Well actually for about a week now.
-
-I will continue to share my works, though the regulations are not for an open network.
-
-We knew this was coming from the moment we first saw people wanting to use "Social Media" (a plague on the web), we knew that those sites would lead to non-computer users over using the internet, and eventually to the fall of the usable internet.
+BLAH
