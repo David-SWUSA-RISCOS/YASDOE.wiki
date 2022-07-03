@@ -1,8 +1,8 @@
-"Return To Programming Documentation Contents":./Programmer-Documentation
+[Return To Programming Documentation Contents]:(./Programmer-Documentation)
 
 This page is still a Work In Progress (WIP).  It will take a little time to complete as this is a large component of the OS.
 
-h1. The Window Manager (WIMP Library):
+# The Window Manager (WIMP Library):
 
 The YASDOE Window Manager (WIMP) is unique in many ways.  Based on familiar API's that are simple to use, and providing abilities that are beyond any of those that inspired YASDOE.
 
