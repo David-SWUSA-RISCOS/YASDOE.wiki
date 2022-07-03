@@ -1,12 +1,12 @@
-"Back to Programming Documentation Index":https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation
+[Back to Programming Documentation Index]:(https://github.com/David-SWUSA-RISCOS/YASDOE/wiki/Programmer-Documentation)
 
-*KISS :* For simplicity it is unlikely to support hunks, as this adds to the codebase and increases the opportunity for a bug to sneak in.  Sp it is realized that to KISS it is better to stick to AIF and module like formats.
+**KISS :** For simplicity it is unlikely to support hunks, as this adds to the codebase and increases the opportunity for a bug to sneak in.  Sp it is realized that to KISS it is better to stick to AIF and module like formats.
 
 With AIF format it is possible to support multiple CPU's by cheating a little, though only one CPU per executable code file.
 
 
 ---
-h2. AIF Support:
+## AIF Support:
 
 An AIF is a flat binary with an executable header.  We take advantage of the flags field of the header (after the final defined branch) to define not only if it is 26-bit ARM or 32-bit ARM, though also if it is little endian or big endian (easy, just look at the byte with the value) as well as if it is 24-bit 68K or 32-bit 68K.  To distinguish a YASDOE executable from a RISC OS equivalent we set bit 8 of the flags word to one (always 0 in RISC OS AIFs).  The 65816 code places the value &0000010F in the flag word, is always little endian, and usually reuses the 64bytes of space taken by the header for runtime data storage space.
 
@@ -20,44 +20,44 @@ RISC OS AIF programs are supported so long as they do not need anything RISC OS 
 
 The header of an AIF takes the form:
 
-bc.. OFFSET  |  WHAT
---------+-------------------------------------
-&00     | Branch to decompress code, NOP if not compressed.
-&04     | branch to Self relocation code, NOP if not self relocating.
-&08     | Branch to zero init code, NOP if none.
-&0C     | Branch to entry point, required.
-&10     | Fallback Exit Instruction in case of return (usually SWI &11 (SWI OS_Exit)).
-&14     | Code section size, must be a multiple of 4.
-&18     | Data section size, zero if no separate data section in file.
-&1C     | Size of debug area.
-&20     | Size of Zero Initialization.
-&24     | Debug type.
-&28     | Base address of AIF as a flat binary (usually &8000).
-&2C     | Size of relocation workspace.
-&30     | Address mode flags.
-&34     | Base address for Data, or zero if no separate data section.
-&38     | Reserved, not defined.  Should be 0.
-&3C     | Reserved, not defined.  Should be 0.
-&40     | Begin of debug init, outside of header.
-&xx     | Zero Init code normally follows header if present.
+| OFFSET  |  WHAT  |
+|:-------:|-------------------------------------
+| &00     | Branch to decompress code, NOP if not compressed. |
+| &04     | branch to Self relocation code, NOP if not self relocating. |
+| &08     | Branch to zero init code, NOP if none. |
+| &0C     | Branch to entry point, required. |
+| &10     | Fallback Exit Instruction in case of return (usually SWI &11 (SWI OS_Exit)). |
+| &14     | Code section size, must be a multiple of 4. |
+| &18     | Data section size, zero if no separate data section in file. |
+| &1C     | Size of debug area. |
+| &20     | Size of Zero Initialization. |
+| &24     | Debug type. |
+| &28     | Base address of AIF as a flat binary (usually &8000). |
+| &2C     | Size of relocation workspace. |
+| &30     | Address mode flags. |
+| &34     | Base address for Data, or zero if no separate data section. |
+| &38     | Reserved, not defined.  Should be 0. |
+| &3C     | Reserved, not defined.  Should be 0. |
+| &40     | Begin of debug init, outside of header. |
+| &xx     | Zero Init code normally follows header if present. |
 
-p. It goes without saying that we can determine byte order very easily in the flag word at offset &30 to determine if it is little endian data or big endian data.
+It goes without saying that we can determine byte order very easily in the flag word at offset &30 to determine if it is little endian data or big endian data.
 
 
 
 ---
-h2. Normal Modules:
+## Normal Modules:
 
 Modules must have the flag word.  For the most part they are the same as there equivalent on RISC OS with only small differences in the rules of usage.
 
 
 ---
-h2. Library Modules:
+## Library Modules:
 
 Library modules are normal Modules that in there initialization code call the library module with a pointer to there library call table.  This makes it possible to mix a Library Module with a normal module in the same module.
 
 
 
 ---
-h2. NOTES:
+## NOTES:
 
