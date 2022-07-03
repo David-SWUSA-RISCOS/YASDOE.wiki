@@ -1,3 +1,5 @@
+[Return To User Documentation Contents]:(./UsingYASDOE)
+
 # The CLED Text Editor.
 
 CLED is a simple text editor that can be used from the CLI without the WIMP/Desktop running or from the WIMP as well.  CLED is a command driven text editor that is heavily modeled after the AmigaDOS ED text editor in its command set.  When ran in the WIMP CLED uses normal windows, and most commands are available through the application menus.
