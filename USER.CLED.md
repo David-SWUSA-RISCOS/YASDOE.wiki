@@ -1,4 +1,4 @@
-[Return To User Documentation Contents]:(./UsingYASDOE)
+[Return To User Documentation Contents](./UsingYASDOE)
 
 # The CLED Text Editor.
 
