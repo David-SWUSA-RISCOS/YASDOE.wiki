@@ -1,2 +1,2 @@
 
-[Please see documentation in the main repo](../tree/main/docs/Develop/CoreDOS.md)
+[Please see documentation in the main repo](../tree/main/docs/Develop/WIMP.md)
