@@ -7,7 +7,7 @@ Originally the core system was based on a MicroKernel in the true sense, now thi
 
 *BACK TO ORIGINAL* : The API has been reverted to that of the originally planned release, so the divisions of this page are to change.  No more worrying about secondary API's having a low level influence.
 
-There is one area where the ABI is still subject to change, one that I have been back and forth on the entire last 10 years.  That is that we may end up using SWI calling instead of direct library calling, SWI has always seemed better from my view and it is questionable if the few advantages of direct call are worth the extra overhead of setup and management.
+
 
 h1. The OS Level Modules:
 
