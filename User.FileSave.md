@@ -1,4 +1,6 @@
-h1. Saving Files the Easy Way:
+[Return To User Documentation Contents](./UsingYASDOE)
+
+# Saving Files the Easy Way:
 
 The standard file package, or standard dialog for saving, or whatever your OS calls it has always been a problem. This is especially true for non-technical users that may not think to pay attention to what directory they are saving things to, YASDOE has a good solution.
 
