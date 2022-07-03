@@ -68,8 +68,10 @@ As an example, even though it is on a computer that is never connected to the in
 
 There is also the thought, if you are in a courtship (dating) do you really want some stranger reading your correspondence, or listening in on your phone calls with each other?  Or if you are corresponding with your physician about a health problem, do you want to forfeit your privacy (do you know the reason for HIPPA)?  If we allow the any person, organization, government, or other group to have the ability to break our encrypted information we would be saying good bye to protecting our IP, good by to our health care privacy, good bye to our courtship privacy, etc.
 
+There is also the detail of your personal financial information, when you make a purchase online.  Do you want random people to be able to access your bank account or credit card because you decided to make an online purchase?  Do you want people to take your money without your permission?  I think that we all want to keep this information as private as humanly possible, this requires encryption on the internet.
+
 ---
-h2. A Very Bad Sign:
+## A Very Bad Sign:
 
 Today (June 17th, 2022ad)I learned that there is a bill in the United States congress that intends to restrict the use of strong encryption.  This bill attempts to outlaw any encryption for which law enforcement can not break without knowing the password or other key.  This would be a very bad sign.
 
