@@ -9,7 +9,7 @@ For a bit on why I like RISC OS, and to better understand why I chose to model m
 [Why RiscOS](https://github.com/David-SWUSA-RISCOS/RISCOSStuff/wiki#why-risc-os)
 
 **I apologize:** 
-<font size=-2>I apologize to anyone waiting to see YASDOE. I repeated a mistake I had made before, the mistake of attempting to move away from ARM, this mistake has delayed things in the release of YASDOE. The Wiki needs a lot of rewriting to get back to the version as it was initially to be released (an Amiga Like library based calling convention OS, that is preemptive multitasking, and has a RISC OS + AmigaOS + GS/OS like API).</font>
+<font size=-3>I apologize to anyone waiting to see YASDOE. I repeated a mistake I had made before, the mistake of attempting to move away from ARM, this mistake has delayed things in the release of YASDOE. The Wiki needs a lot of rewriting to get back to the version as it was initially to be released (an Amiga Like library based calling convention OS, that is preemptive multitasking, and has a RISC OS + AmigaOS + GS/OS like API).</font>
 
 I messed up, and my mess up has caused me to revamp a lot of code, and rewrite a lot of documentation, just to have to undo these changes once I realized my mistake. Though it does have the advantage that YASDOE is a lot better than it would have been, no more central kernel, everything a lot simpler instead. I am still trying to improve the use of region based clipping in a WIMP style Windowing System (takes some work), as the WIMP API, and programs that use it assume multiple rectangle clipping.
 
