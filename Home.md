@@ -23,7 +23,7 @@ YASDOE is a Preemptive Multitasking, Highly Modular, ARM based Operating System 
 ---
 ## Supported Computers:
 
-YASDOE is back to being an "ARM":../blob/main/docs/WhatIsARM.md targeting OS, while still having targets for the 68K series.  For best usage and simplicity the ARM targets are those using "true ARM":../blob/main/docs/WhatIsARM.md and directly in the line of the original ARM Computers.  The 68K targets are Amiga and Atari 68K computers, this to the documentation being very complete on these computers.
+YASDOE is back to being an [ARM](../blob/main/docs/WhatIsARM.md) targeting OS, while still having targets for the 68K series.  For best usage and simplicity the ARM targets are those using "true ARM":../blob/main/docs/WhatIsARM.md and directly in the line of the original ARM Computers.  The 68K targets are Amiga and Atari 68K computers, this to the documentation being very complete on these computers.
 
 This means that the code base is mostly complete, partially thanks to the code that was ready a couple months ago, and partly do to the enhancements that are easy to integrate that have been made in the process of attempting to leave the "ARM":../blob/main/docs/WhatIsARM.md and RISC OS World (something I know will never work for me, I am an ARM and RISC OS user through and through).
 
